@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Download, Inbox, Mail, MessageSquare, Phone, Search, Trash2, UserPlus, Zap } from 'lucide-react';
+import { siteConfig } from '@/lib/seo-config';
+import { Download, Inbox, Mail, MessageSquare, Phone, Search, Star, Trash2, UserPlus, Zap } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { useToast } from '@/hooks/use-toast';
@@ -130,6 +131,17 @@ function LeadDetail({ lead, onClose }: { lead: Lead; onClose: () => void }) {
         Prefers <strong className="text-foreground">{preferred.toLowerCase()}</strong>
         {lead.best_time ? <> · best time: <strong className="text-foreground">{lead.best_time.toLowerCase()}</strong></> : null}
       </p>
+
+      {lead.status === 'won' && (
+        <a
+          href={`mailto:${lead.email}?subject=${encodeURIComponent('A quick favor — Cardinal Consulting')}&body=${encodeURIComponent(
+            `Hi ${lead.name.split(' ')[0]},\n\nThank you again for trusting us with your project. If you have two minutes, would you share your honest experience in a review? It helps other Houston businesses decide who to work with:\n\n${siteConfig.url}/review\n\nThank you,\nHunain`,
+          )}`}
+          className="flex h-11 items-center justify-center gap-2 border border-primary bg-primary/5 text-sm font-semibold text-foreground hover:bg-primary/10"
+        >
+          <Star className="h-4 w-4 text-primary" /> Ask for a review
+        </a>
+      )}
 
       <div>
         <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Stage</p>

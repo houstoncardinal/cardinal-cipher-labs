@@ -33,7 +33,7 @@ export function Hero() {
               is its own balanced block; sizes are tuned so the accent phrase always sits on one line
               (10vw on phones; fixed steps that fit the column above that). */}
           <h1 className="font-display text-[clamp(2.25rem,10vw,3rem)] leading-[1.08] text-foreground md:text-6xl lg:text-[3.375rem] xl:text-[4.25rem]">
-            <motion.span className="mb-8 block font-sans leading-normal" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <motion.span className="mb-8 block font-sans leading-normal" initial={{ y: 12 }} animate={{ y: 0 }} transition={{ duration: 0.6 }}>
               <Eyebrow>Houston web design, app development &amp; SEO</Eyebrow>
             </motion.span>
             <span className="sr-only">: </span>
@@ -46,12 +46,12 @@ export function Hero() {
             </span>
           </h1>
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 16 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.7, delay: 0.5 }}
             className="mt-8 max-w-xl text-lg leading-relaxed text-text-secondary md:text-xl"
           >
-            Websites, apps, brands, and marketing for mid-market and enterprise organizations — delivered by one senior team from our Houston headquarters and measured by business results.
+            A Houston web design company that builds fast, custom websites, apps and marketing for businesses across Greater Houston, delivered by one senior team from our headquarters near the Galleria and measured by business results.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 16 }}

@@ -1530,3 +1530,15 @@
   .ind-ecg, .ind-draw { stroke-dashoffset: 0; }
   .ind-area { opacity: 0.14; }
 }
+
+/* Word-by-word heading entrance (RevealText trigger="mount"): CSS, so it runs before hydration */
+@keyframes cc-rise {
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
+}
+.cc-rise {
+  animation: cc-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-rise { animation: none; }
+}

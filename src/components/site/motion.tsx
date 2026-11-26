@@ -32,14 +32,23 @@ export function RevealText({
         // inline-block is dropped by the browser and the words would run together.
         <Fragment key={i}>
           <span className="inline-block overflow-hidden pb-[0.24em] align-bottom -mb-[0.24em]">
+            {trigger === "mount" ? (
+              // Above-the-fold headings animate with CSS so they play from the very first paint,
+              // without waiting for JavaScript (keeps Largest Contentful Paint fast).
+              <span className={cn("cc-rise inline-block", wordClassName)} style={{ animationDelay: `${delay + i * 0.045}s` }}>
+                {w}
+              </span>
+            ) : (
             <motion.span
               className={cn("inline-block will-change-transform", wordClassName)}
               initial={{ y: "105%" }}
-              {...(trigger === "mount" ? { animate: target } : { whileInView: target, viewport: { once: true, margin: "-40px" } })}
+              whileInView={target}
+              viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.9, ease: EASE, delay: delay + i * 0.045 }}
             >
               {w}
             </motion.span>
+            )}
           </span>
           {i < words.length - 1 && " "}
         </Fragment>

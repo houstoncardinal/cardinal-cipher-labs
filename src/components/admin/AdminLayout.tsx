@@ -14,6 +14,7 @@ import {
   LogOut,
   Menu,
   Search,
+  TrendingUp,
   Users,
   X,
   type LucideIcon,
@@ -39,6 +40,7 @@ const NAV: { section: string; items: NavItem[] }[] = [
     items: [
       { name: 'Services', href: '/admin/services', icon: Layers },
       { name: 'Analytics', href: '/admin/analytics', icon: BarChart3 },
+      { name: 'Search growth', href: '/admin/growth', icon: TrendingUp },
     ],
   },
   {

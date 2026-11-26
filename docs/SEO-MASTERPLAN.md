@@ -67,10 +67,31 @@ The site is ready. Google just needs to see it and trust it.
 
 ---
 
+## 2b. Update 2026-11-25: on-site upgrades for "web design houston"
+
+A competitor gap analysis showed the ranking pages beat us on visible proof, missing keyword variants and a few sections. Shipped:
+
+- **`/houston-web-design`:**
+  - New title: "Web Design Houston | Houston Web Design Company from $3,500".
+  - The H1 now contains both main phrases.
+  - Added "Houston web designers", "web development", "website design" and "agency" naturally.
+  - New sections: Houston industries (linking to each industry page), website redesign without losing rankings, and a buyer's guide on choosing a web design company.
+  - Added client logos, a founder block, and the address plus an embedded Google Map.
+- **New `/houston-small-business-website-design`** for the separate "small business / affordable web design Houston" searches.
+- **New `/website-cost-calculator`.** An interactive estimate built from the published packages. It's a linkable tool, and it's linked from the pricing page, the Houston page and the footer.
+- **Speed.** Hero headings and intros are now visible at first paint instead of fading in after JavaScript loads, which helps LCP on every key page.
+- **Reviews.**
+  - A `/review` page (not indexed) shows every client the same review options, so there's no review gating.
+  - "Ask for a review" button on won leads.
+  - Admin → **Search growth**: review request templates, a client credit-link snippet, a business-listings checklist with copy-ready name/address/phone, and links to the search tools.
+- **Sitewide.** The footer description leads with "Houston web design and app development company", and the footer links the real Facebook and Instagram profiles.
+
+**Found:** Google Maps already shows a listing named **"Cardinal Consulting | Web Design Company"** at 2100 West Loop S Fwy. So a Business Profile exists. Claim or verify it rather than creating a new one, and rename it to the real business name, "Cardinal Consulting". Google's guidelines forbid adding keywords to the business name, and keyword-stuffed names are a common cause of suspension.
+
 ## 3. This week (you, 2–3 hours total)
 
-1. **Google Business Profile.** This is the biggest lever for local searches.
-   1. Create or claim it at business.google.com:
+1. **Google Business Profile.** This is the biggest lever for local searches. A listing already exists; see 2b.
+   1. Claim it at business.google.com:
       - Name: exactly "Cardinal Consulting".
       - Category: "Website designer"; also add "Internet marketing service" and "Software company".
       - Address: 2100 West Loop S Fwy, Houston, TX 77027.

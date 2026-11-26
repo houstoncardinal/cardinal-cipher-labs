@@ -12,6 +12,8 @@ import { Container } from "@/components/site/primitives";
 import { siteConfig } from "@/lib/seo-config";
 import { getService } from "@/lib/services-catalog";
 import { getCaseStudies } from "@/lib/case-studies";
+import { founder, FOUNDER_PATH } from "@/lib/founder-story";
+import { Clients } from "@/components/sections/Clients";
 import { industries } from "@/lib/industries";
 import { faqSchema, webPageSchema, houstonAreaServed, HOUSTON_ENTITY, WEB_DESIGN_ENTITY } from "@/lib/site-schema";
 import { contactHref, rememberService } from "@/lib/contact-intent";
@@ -112,14 +114,14 @@ function Headline({ page, icon: Icon, className }: { page: LandingPage; icon: Lu
   const parts = accent && headline.includes(accent) ? headline.split(accent) : null;
   return (
     <h1>
-      <motion.span initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-100 bg-brand-50 py-1.5 pl-1.5 pr-4 font-sans tracking-normal">
+      <motion.span initial={{ y: 14 }} animate={{ y: 0 }} className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-100 bg-brand-50 py-1.5 pl-1.5 pr-4 font-sans tracking-normal">
         <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-600 text-white">
           <Icon className="h-3.5 w-3.5" />
         </span>
         <span className="text-sm font-semibold text-gray-900">{page.eyebrow}</span>
       </motion.span>
       <span className="sr-only">: </span>
-      <motion.span initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08, duration: 0.7, ease: EASE }} className={cn("block", className)}>
+      <motion.span initial={{ y: 22 }} animate={{ y: 0 }} transition={{ delay: 0.08, duration: 0.7, ease: EASE }} className={cn("block", className)}>
         {parts ? (
           <>
             {parts[0]}
@@ -193,7 +195,7 @@ export function LandingLayout({ page }: { page: LandingPage }) {
                   )}
                 </nav>
                 <Headline page={page} icon={Icon} className="font-display text-4xl leading-[1.08] text-gray-900 sm:text-5xl xl:text-6xl" />
-                <motion.p initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.16, duration: 0.7, ease: EASE }} className="mt-5 max-w-2xl text-lg leading-relaxed text-gray-600">
+                <motion.p initial={{ y: 22 }} animate={{ y: 0 }} transition={{ delay: 0.16, duration: 0.7, ease: EASE }} className="mt-5 max-w-2xl text-lg leading-relaxed text-gray-600">
                   {page.summary}
                 </motion.p>
                 <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.24, duration: 0.7, ease: EASE }} className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -254,6 +256,9 @@ export function LandingLayout({ page }: { page: LandingPage }) {
             </Container>
           </section>
 
+          {/* ── CLIENTS (Houston pages): real client logos as proof ─────────── */}
+          {houston && <Clients />}
+
           {/* ── CHALLENGES ───────────────────────────────────────────────── */}
           <section className="py-14 lg:py-20">
             <Container className="grid gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
@@ -308,6 +313,11 @@ export function LandingLayout({ page }: { page: LandingPage }) {
                       <span className="font-display text-sm font-semibold tabular-nums text-brand-600">{String(i + 1).padStart(2, "0")}</span>
                       <h3 className="mt-3 font-display text-lg font-semibold text-gray-900">{item.title}</h3>
                       <p className="mt-2 text-[15px] leading-relaxed text-gray-600">{item.body}</p>
+                      {item.href && (
+                        <Link to={item.href} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700">
+                          {item.linkLabel ?? "Learn more"} <ArrowRight className="h-4 w-4" />
+                        </Link>
+                      )}
                     </motion.li>
                   ))}
                 </ol>
@@ -448,12 +458,42 @@ export function LandingLayout({ page }: { page: LandingPage }) {
                 <Link to={cta} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand-600 px-7 font-semibold text-white transition-colors hover:bg-brand-700">
                   Get your free quote <ArrowRight className="h-4 w-4" />
                 </Link>
-                <Link to="/pricing" className="inline-flex h-12 items-center justify-center rounded-full border border-gray-200 px-7 font-semibold text-gray-800 transition-colors hover:border-gray-400">
-                  See the full pricing guide
+                <Link to="/website-cost-calculator" className="inline-flex h-12 items-center justify-center rounded-full border border-gray-200 px-7 font-semibold text-gray-800 transition-colors hover:border-gray-400">
+                  Estimate your website cost
                 </Link>
               </div>
             </Container>
           </section>
+
+          {/* ── FOUNDER (Houston pages): the person behind the work ─────────── */}
+          {houston && (
+            <section className="border-t border-gray-100 py-14 lg:py-20">
+              <Container className="grid items-center gap-10 lg:grid-cols-[0.75fr_1.4fr] lg:gap-16">
+                {founder.photo && (
+                  <motion.img
+                    {...fadeUp}
+                    src={founder.photo}
+                    alt={`${founder.name}, founder of ${siteConfig.name}`}
+                    width={1200}
+                    height={1200}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-square w-full max-w-sm rounded-3xl object-cover shadow-[0_40px_80px_-50px_rgba(15,23,42,0.6)]"
+                  />
+                )}
+                <motion.div {...fadeUp}>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">Who you'll work with</p>
+                  <h2 className="mt-3 font-display text-3xl leading-[1.1] text-gray-900 md:text-4xl">Meet the founder of your Houston web design team</h2>
+                  <p className="mt-5 text-lg leading-relaxed text-gray-600">{founder.shortBio}</p>
+                  <blockquote className="mt-6 border-l-2 border-brand-600 pl-5 font-display text-xl leading-snug text-gray-900">“{founder.quote}”</blockquote>
+                  <p className="mt-3 text-sm text-gray-500">{founder.name} · {founder.role}</p>
+                  <Link to={FOUNDER_PATH} className="mt-6 inline-flex items-center gap-1.5 font-semibold text-brand-600 hover:text-brand-700">
+                    Read Hunain's story <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </motion.div>
+              </Container>
+            </section>
+          )}
 
           {/* ── FAQ ──────────────────────────────────────────────────────── */}
           <section className="border-t border-gray-100 bg-gray-50/70 py-14 lg:py-20">
@@ -505,11 +545,29 @@ export function LandingLayout({ page }: { page: LandingPage }) {
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">Areas we serve</p>
                   <h2 className="mt-3 font-display text-2xl text-gray-900 lg:text-3xl">Houston and beyond</h2>
                   <p className="mt-3 text-gray-600">Headquartered at 2100 West Loop S Fwy. We meet clients across greater Houston and work with businesses nationwide.</p>
+                  <address className="mt-5 space-y-1 text-sm not-italic text-gray-700">
+                    <p className="font-semibold text-gray-900">{siteConfig.name}</p>
+                    <p>{siteConfig.contact.address.streetAddress}, {siteConfig.contact.address.addressLocality}, {siteConfig.contact.address.addressRegion} {siteConfig.contact.address.postalCode}</p>
+                    <p><a href="tel:+12819017016" className="hover:text-brand-600">{siteConfig.contact.formattedPhone}</a> · Mon–Fri, 9 AM–6 PM</p>
+                  </address>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {page.neighborhoods.map((n) => (
-                    <span key={n} className="rounded-full border border-gray-200 px-3.5 py-1.5 text-sm text-gray-700 transition-colors hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700">{n}</span>
-                  ))}
+                <div>
+                  <div className="flex flex-wrap gap-2">
+                    {page.neighborhoods.map((n) => (
+                      <span key={n} className="rounded-full border border-gray-200 px-3.5 py-1.5 text-sm text-gray-700 transition-colors hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700">{n}</span>
+                    ))}
+                  </div>
+                  {page.path === "/houston-web-design" && (
+                    <div className="mt-6 overflow-hidden rounded-2xl border border-gray-100">
+                      <iframe
+                        title={`Map: ${siteConfig.name}, ${siteConfig.contact.address.streetAddress}, Houston`}
+                        src={`https://www.google.com/maps?q=${encodeURIComponent(`${siteConfig.name}, ${siteConfig.contact.address.streetAddress}, Houston, TX ${siteConfig.contact.address.postalCode}`)}&output=embed`}
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                        className="block h-72 w-full border-0"
+                      />
+                    </div>
+                  )}
                 </div>
               </Container>
             </section>

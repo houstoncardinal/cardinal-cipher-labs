@@ -35,6 +35,16 @@ export const siteConfig = {
    * "web design Houston" map-pack results. Leave empty until the listing is verified.
    */
   mapsUrl: '',
+  /**
+   * Where clients can leave a review (shown on /review and in admin → Search growth). Paste the
+   * Google review link (Business Profile → "Ask for reviews") as soon as the profile is verified;
+   * add Clutch, Yelp etc. when those profiles exist. Every client sees every option: Google's
+   * policies forbid sending only happy customers to Google ("review gating").
+   */
+  reviewLinks: [
+    { name: 'Google', url: '' },
+    { name: 'Facebook', url: 'https://www.facebook.com/1853073011682492/reviews' },
+  ] as { name: string; url: string }[],
   
   // Only profiles that exist. (twitter.com/cardinalconsult and facebook.com/cardinalconsulting do not.)
   links: {

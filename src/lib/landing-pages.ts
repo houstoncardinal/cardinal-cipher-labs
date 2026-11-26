@@ -36,7 +36,7 @@ export interface LandingPage {
    * Extra long-form sections (process, AI search, why local…). Rendered as numbered cards after
    * the features. Gives the page the depth to answer the whole search, not just the headline.
    */
-  sections?: { id: string; eyebrow: string; title: string; intro?: string; items: { title: string; body: string }[] }[];
+  sections?: { id: string; eyebrow: string; title: string; intro?: string; items: { title: string; body: string; href?: string; linkLabel?: string }[] }[];
   research?: ResearchStat[];
   investment: { label: string; value: string; note: string }[];
   faqs: { question: string; answer: string }[];
@@ -84,18 +84,18 @@ export const landingPages: LandingPage[] = [
   // ─────────────────────────── Houston web design ───────────────────────────
   {
     path: "/houston-web-design",
-    accent: "Houston businesses that want more customers",
+    accent: "want more customers",
     facts: WEBSITE_FACTS,
     neighborhoods: HOUSTON_AREAS,
     kind: "houston",
     name: "Web Design Houston",
-    eyebrow: "Houston web design company",
-    headline: "Web design for Houston businesses that want more customers",
+    eyebrow: "Web design Houston, TX",
+    headline: "Houston web design company for businesses that want more customers",
     summary:
-      "Cardinal Consulting is a Houston web design company headquartered in Uptown near the Galleria. We design and build fast, custom websites for Houston companies — from five-page marketing sites to e-commerce stores and customer portals — set up to rank on Google and to be read and cited by AI search tools like Google AI Overviews and ChatGPT.",
+      "Cardinal Consulting is a Houston web design company and web development agency headquartered in Uptown near the Galleria. Our Houston web designers and developers build fast, custom websites for Houston companies — from five-page marketing sites to e-commerce stores and customer portals — set up to rank on Google and to be read and cited by AI search tools like Google AI Overviews and ChatGPT.",
     primaryService: "web-development",
     atAGlance: [
-      "Custom design — no templates",
+      "Custom website design by senior Houston web designers",
       "Mobile-first and built for Core Web Vitals",
       "Local SEO and AI search setup included",
       "Marketing sites from $3,500, typically live in 72 hours to 2 weeks",
@@ -136,6 +136,20 @@ export const landingPages: LandingPage[] = [
         ],
       },
       {
+        id: "houston-industries",
+        eyebrow: "Who we design for",
+        title: "Website design for Houston industries",
+        intro: "Houston runs on energy, healthcare, construction, professional services and trade. A clinic near the Texas Medical Center, a law firm downtown and a contractor in Katy need different websites, so we design around how each industry's customers choose.",
+        items: [
+          { title: "Law firms", body: "Practice-area pages, attorney profiles and consultation forms built for how clients choose a lawyer.", href: "/houston-law-firm-website-design", linkLabel: "Law firm websites" },
+          { title: "Medical & healthcare", body: "Patient-first sites with clear services, provider pages, online scheduling and privacy-aware forms.", href: "/houston-medical-website-design", linkLabel: "Medical websites" },
+          { title: "Restaurants & hospitality", body: "Menus, reservations, ordering links and location details that work perfectly on a phone.", href: "/houston-restaurant-website-design", linkLabel: "Restaurant websites" },
+          { title: "E-commerce & retail", body: "Shopify, WooCommerce or custom online stores with checkout, payments, shipping and tax, built to convert.", href: "/houston-ecommerce-website-design", linkLabel: "E-commerce websites" },
+          { title: "Real estate", body: "Listings, neighborhood pages and lead capture for agents, brokerages and property managers.", href: "/houston-real-estate-website-design", linkLabel: "Real estate websites" },
+          { title: "Construction & trades", body: "Project galleries, service-area pages and quote requests for contractors and builders.", href: "/industry/construction", linkLabel: "Construction websites" },
+        ],
+      },
+      {
         id: "ai-search",
         eyebrow: "Built for AI search",
         title: "Websites that Google and AI assistants can understand",
@@ -160,6 +174,32 @@ export const landingPages: LandingPage[] = [
           { title: "Accountable after launch", body: "You get a local partner you can call. Care plans keep your site updated, secure, and fast, and you can reach the people who built it." },
         ],
       },
+      {
+        id: "website-redesign",
+        eyebrow: "Website redesign in Houston",
+        title: "Redesign your website without losing what already works",
+        intro: "Most Houston businesses come to us with a website they've outgrown. A redesign should modernize the design and speed without throwing away the search traffic and leads the old site earned.",
+        items: [
+          { title: "Audit before we design", body: "We review your current pages, rankings, traffic and leads so we know what's worth keeping and what's holding you back." },
+          { title: "Keep your Google rankings", body: "Every old page is mapped to its new address with permanent (301) redirects, and content that already ranks is carried over and improved.", href: "/blog/website-redesign-seo-checklist", linkLabel: "Redesign SEO checklist" },
+          { title: "Faster and easier to use", body: "A mobile-first rebuild with modern code, clearer calls to action and pages your team can update themselves." },
+          { title: "Measured after launch", body: "We watch Search Console, speed and conversions after go-live and fix anything that slips." },
+        ],
+      },
+      {
+        id: "how-to-choose",
+        eyebrow: "Buyer's guide",
+        title: "How to choose a web design company in Houston",
+        intro: "Houston has hundreds of web designers, freelancers and agencies. These six questions separate the ones worth hiring, whether or not you choose us.",
+        items: [
+          { title: "Can I see real work?", body: "Ask for live websites and case studies for businesses like yours, not just mockups." },
+          { title: "Is the price fixed and in writing?", body: "A written scope with a fixed price protects you from surprise invoices halfway through." },
+          { title: "Who actually does the work?", body: "Find out whether your project stays with the team you meet or gets handed to subcontractors." },
+          { title: "Do I own everything?", body: "Your domain, content and website files should belong to you, with no lock-in contract." },
+          { title: "Is SEO built in?", body: "Speed, page titles, structured data and redirects should be part of the build, not an upsell after launch." },
+          { title: "What happens after launch?", body: "Ask about support, updates, security and who you call when something breaks.", href: "/blog/how-to-choose-a-web-design-company-in-houston", linkLabel: "Read the full guide" },
+        ],
+      },
     ],
     research: [
       LIGHTHOUSE_SPEED,
@@ -182,13 +222,95 @@ export const landingPages: LandingPage[] = [
     related: ["web-development", "seo-analytics", "ai-automation"],
     caseStudies: ["hda-studio", "hougenpros", "houinc"],
     seo: {
-      title: "Web Design Houston, TX — Custom Websites from $3,500",
-      description: "Houston web design company near the Galleria: custom, mobile-first websites built to rank on Google and in AI search. From $3,500, fixed price.",
-      keywords: ["web design Houston", "Houston web design", "Houston web design company", "website design Houston TX", "Houston web designer", "web design agency Houston", "small business website design Houston", "website redesign Houston", "custom website design Houston", "AI website design Houston"],
+      title: "Web Design Houston | Houston Web Design Company from $3,500",
+      description: "Cardinal Consulting is a Houston web design company near the Galleria. Custom, fast websites built to rank on Google and AI search. Fixed price from $3,500.",
+      keywords: ["web design Houston", "Houston web design", "Houston web design company", "website design Houston TX", "Houston web designer", "web design agency Houston", "small business website design Houston", "website redesign Houston", "custom website design Houston", "AI website design Houston", "Houston web designers", "web development Houston", "web design company in Houston"],
     },
   },
 
   // ─────────────────────────── Law firms ───────────────────────────
+  // ─────────────────────────── Small business ───────────────────────────
+  {
+    path: "/houston-small-business-website-design",
+    accent: "without the agency runaround",
+    facts: WEBSITE_FACTS,
+    neighborhoods: HOUSTON_AREAS,
+    kind: "houston",
+    name: "Small Business Web Design",
+    eyebrow: "Small business website design · Houston",
+    headline: "A professional website for your small business without the agency runaround",
+    summary:
+      "We design custom websites for Houston small businesses — contractors, clinics, salons, law offices, shops and service companies — that look as good as your work, show up on Google, and turn visitors into calls and bookings. One fixed price in writing, from $3,500.",
+    primaryService: "web-development",
+    atAGlance: [
+      "Fixed price in writing, from $3,500",
+      "Live in as little as 72 hours to 2 weeks",
+      "Google Business Profile and local SEO setup",
+      "Edit it yourself, or let us handle updates",
+    ],
+    challenges: [
+      "You're running the business and don't have time to build or manage a website",
+      "A DIY site builder got you online, but it looks like everyone else's and doesn't bring in calls",
+      "You've been burned by a freelancer who disappeared or an agency with surprise invoices",
+      "Customers find competitors on Google Maps before they find you",
+    ],
+    features: [
+      { icon: Paintbrush, title: "Designed around your business", description: "A custom design built from your services, photos and customers — not a template thousands of other businesses use." },
+      { icon: Smartphone, title: "Built for phones first", description: "Most small business customers find you on a phone, so click-to-call, directions and forms are one tap away." },
+      { icon: MapPin, title: "Found in your part of Houston", description: "Service and area pages, structured data and Google Business Profile alignment for the neighborhoods you serve." },
+      { icon: CalendarCheck, title: "Calls, quotes and bookings", description: "Quote requests, online booking and contact forms that send every lead straight to your phone or inbox." },
+      { icon: PenLine, title: "Easy to keep current", description: "Change hours, prices, photos and specials yourself, or have us do it on a care plan from $299 a month." },
+      { icon: ShieldCheck, title: "No surprises", description: "A written scope and fixed price before work starts, 50% at kickoff and 50% at launch, and you own your site." },
+    ],
+    considerations: [
+      { title: "Agency quality at a small business price", body: "You get the same senior team, custom design and SEO setup our larger clients get. The scope is right-sized: up to 10 pages that cover what your customers need." },
+      { title: "Start small, grow later", body: "Begin with a marketing website and add online booking, payments, a store or more pages when the business is ready. Nothing has to be rebuilt." },
+      { title: "You own everything", body: "Your domain, your content and your website files belong to you. No lock-in contracts and no monthly fees you didn't ask for." },
+    ],
+    sections: [
+      {
+        id: "compare",
+        eyebrow: "Your options",
+        title: "DIY builder, freelancer or web design company?",
+        intro: "Every small business owner weighs the same three options. Here's an honest comparison of what each one gets you.",
+        items: [
+          { title: "DIY website builder", body: "The lowest upfront cost, but you supply the design, writing, SEO and upkeep yourself, and many sites end up looking alike. A good fit when budget is the only priority." },
+          { title: "Freelancer", body: "Often affordable and personal. Ask who handles hosting, security and updates if they get busy or move on, and whether the price is fixed in writing." },
+          { title: "Web design company", body: "A team that plans, designs, builds, sets up SEO and supports the site after launch, with a written scope. It costs more than DIY, and should earn it back in leads.", href: "/website-cost-calculator", linkLabel: "Estimate your cost" },
+        ],
+      },
+      {
+        id: "small-business-process",
+        eyebrow: "How it works",
+        title: "Four simple steps from first call to launch",
+        intro: "We keep the process simple so it fits around running your business.",
+        items: [
+          { title: "Free consultation", body: "Tell us about your business, customers and the area you serve. We recommend what the site needs, and what it doesn't." },
+          { title: "Fixed price in writing", body: "You get the page list, features, timeline and one fixed price. Nothing starts until you approve it." },
+          { title: "We design and build", body: "We write the page structure, design the site around your photos and brand, and set up Google-ready SEO. You review it before launch." },
+          { title: "Launch and grow", body: "We launch, connect your Google Business Profile and stay on call. Add booking, payments or pages whenever you're ready." },
+        ],
+      },
+    ],
+    research: [REVIEWS_READ, LIGHTHOUSE_SPEED],
+    investment: websiteInvestment,
+    faqs: [
+      { question: "How much does a small business website cost in Houston?", answer: "Our small business marketing websites start at $3,500 for up to 10 custom pages, including mobile design, lead forms, click-to-call, Google Maps, analytics and an SEO foundation. Sites that need online booking, payments, a store or customer logins are business growth websites, from $6,500. Every project has a fixed price in writing." },
+      { question: "How long does it take to build a small business website?", answer: "Marketing websites typically launch in 72 hours to 2 weeks. The biggest factor is how quickly your photos, details and feedback come together, so we give you a simple checklist up front." },
+      { question: "I don't have photos or written content. Can you help?", answer: "Yes. We give you a page-by-page outline so you know exactly what's needed, and we can include copywriting in your plan. Real photos of your team and work help most; we'll tell you which ones matter." },
+      { question: "Can I update the website myself?", answer: "Yes. You can change text, photos, hours and prices yourself. If you'd rather not, care plans from $299 a month cover updates, backups, security and monitoring." },
+      { question: "Will my small business show up on Google Maps?", answer: "Your website is built to support your Google Business Profile — matching name, address and phone, service-area pages and structured data. Map rankings also depend on your profile, reviews and distance, and we can help with all three." },
+      { question: "Do I have to sign a long contract?", answer: "No. Website projects are one-time, billed 50% at kickoff and 50% at launch. Care plans and SEO are optional and month-to-month." },
+    ],
+    related: ["web-development", "seo-analytics", "website-maintenance"],
+    caseStudies: ["hda-studio", "hougenpros", "houinc"],
+    seo: {
+      title: "Small Business Website Design in Houston | From $3,500",
+      description: "Custom websites for Houston small businesses: mobile-first, found on Google and built to bring in calls and bookings. Fixed price from $3,500, live in weeks.",
+      keywords: ["small business website design Houston", "small business web design Houston", "affordable web design Houston", "website for small business Houston", "Houston small business website", "local business website design Houston"],
+    },
+  },
+
   {
     path: "/houston-law-firm-website-design",
     accent: "generate consultations",

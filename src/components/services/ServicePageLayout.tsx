@@ -238,18 +238,18 @@ export function ServicePageLayout({ service }: { service: ServiceDefinition }) {
                 </nav>
                 {/* The H1 opens with the search phrase (shown as the pill), then the headline */}
                 <h1>
-                  <motion.span initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-100 bg-brand-50 py-1.5 pl-1.5 pr-4 font-sans tracking-normal">
+                  <motion.span initial={{ y: 14 }} animate={{ y: 0 }} className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-100 bg-brand-50 py-1.5 pl-1.5 pr-4 font-sans tracking-normal">
                     <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-600 text-white">
                       <service.icon className="h-3.5 w-3.5" />
                     </span>
                     <span className="text-sm font-semibold text-gray-900">{service.seo.title}</span>
                   </motion.span>
                   <span className="sr-only">: </span>
-                  <motion.span initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08, duration: 0.7, ease: EASE }} className="block font-display text-4xl leading-[1.06] text-gray-900 sm:text-5xl xl:text-6xl">
+                  <motion.span initial={{ y: 22 }} animate={{ y: 0 }} transition={{ delay: 0.08, duration: 0.7, ease: EASE }} className="block font-display text-4xl leading-[1.06] text-gray-900 sm:text-5xl xl:text-6xl">
                     <Headline service={service} />
                   </motion.span>
                 </h1>
-                <motion.p initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.16, duration: 0.7, ease: EASE }} className="service-description mt-5 max-w-xl text-lg leading-relaxed text-gray-600 lg:text-xl">
+                <motion.p initial={{ y: 22 }} animate={{ y: 0 }} transition={{ delay: 0.16, duration: 0.7, ease: EASE }} className="service-description mt-5 max-w-xl text-lg leading-relaxed text-gray-600 lg:text-xl">
                   {service.summary}
                 </motion.p>
                 <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.24, duration: 0.7, ease: EASE }} className="mt-8 flex flex-col gap-3 sm:flex-row">

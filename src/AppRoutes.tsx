@@ -23,6 +23,8 @@ import Pricing from "./pages/Pricing";
 import ServicesPage from "./pages/ServicesPage";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
+import WebsiteCostCalculator from "./pages/WebsiteCostCalculator";
+import ReviewPage from "./pages/ReviewPage";
 
 // The admin app is loaded on demand so public pages never download it.
 const AdminLogin = lazy(() => import("./pages/admin/Login").then((m) => ({ default: m.AdminLogin })));
@@ -34,6 +36,7 @@ const AdminActivityLogs = lazy(() => import("./pages/admin/ActivityLogs").then((
 const AdminSEOSchemas = lazy(() => import("./pages/admin/SEOSchemas").then((m) => ({ default: m.AdminSEOSchemas })));
 const AdminLeads = lazy(() => import("./pages/admin/Leads").then((m) => ({ default: m.AdminLeads })));
 const AdminServices = lazy(() => import("./pages/admin/Services").then((m) => ({ default: m.AdminServices })));
+const AdminGrowth = lazy(() => import("./pages/admin/Growth").then((m) => ({ default: m.AdminGrowth })));
 const AdminAnalytics = lazy(() => import("./pages/admin/Analytics").then((m) => ({ default: m.AdminAnalytics })));
 const AdminLayout = lazy(() => import("@/components/admin/AdminLayout").then((m) => ({ default: m.AdminLayout })));
 
@@ -48,12 +51,14 @@ const staticPages: { path: string; element: JSX.Element }[] = [
   { path: "/blog", element: <Blog /> },
   { path: "/careers", element: <Careers /> },
   { path: "/pricing", element: <Pricing /> },
+  { path: "/website-cost-calculator", element: <WebsiteCostCalculator /> },
+  { path: "/review", element: <ReviewPage /> },
   { path: "/privacy-policy", element: <PrivacyPolicy /> },
   { path: "/terms-of-service", element: <TermsOfService /> },
 ];
 
 /** Pre-rendered but kept out of the sitemap (carry noindex). */
-export const noindexPaths = new Set<string>();
+export const noindexPaths = new Set<string>(["/review"]);
 
 /** Every public URL: drives build-time pre-rendering and sitemap.xml. */
 export const publicPaths: string[] = [
@@ -104,6 +109,7 @@ export function AppRoutes() {
         <Route path="leads" element={<AdminLeads />} />
         <Route path="services" element={<AdminServices />} />
         <Route path="analytics" element={<AdminAnalytics />} />
+        <Route path="growth" element={<AdminGrowth />} />
         <Route path="clients" element={<AdminClients />} />
         <Route path="projects" element={<AdminProjects />} />
         <Route path="documents" element={<AdminDocuments />} />

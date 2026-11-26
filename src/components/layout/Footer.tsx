@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { serviceAreaCities } from "@/lib/seo-config";
+import { serviceAreaCities, siteConfig } from "@/lib/seo-config";
 import { ArrowRight } from "lucide-react";
 import { Logo } from "@/components/layout/Header";
 import { services } from "@/lib/services-catalog";
@@ -14,6 +14,7 @@ const company = [
   { label: "Insights", href: "/blog" },
   { label: "Careers", href: "/careers" },
   { label: "Pricing", href: "/pricing" },
+  { label: "Website Cost Calculator", href: "/website-cost-calculator" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -59,13 +60,17 @@ export function Footer({ showCta = true }: { showCta?: boolean }) {
           <div>
             <Logo inverted />
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-ink-muted">
-              Websites, apps, brands, and growth marketing for mid-market and enterprise organizations. Headquartered in Houston, serving clients nationwide.
+              Houston web design and app development company. Websites, apps, brands and growth marketing for businesses across Greater Houston and nationwide.
             </p>
             <address className="mt-6 space-y-1.5 text-sm not-italic text-ink-foreground/80">
               <p>2100 West Loop S Fwy, Houston, TX 77027</p>
               <p><a href="mailto:Hunain@visitcardinal.com" className="hover:text-ink-foreground">Hunain@visitcardinal.com</a></p>
               <p><a href="tel:281-901-7016" className="hover:text-ink-foreground">(281) 901-7016</a></p>
             </address>
+            <p className="mt-4 flex gap-4 text-sm">
+              <a href={siteConfig.links.facebook} target="_blank" rel="noopener noreferrer me" className="text-ink-foreground/80 hover:text-ink-foreground">Facebook</a>
+              <a href={siteConfig.links.instagram} target="_blank" rel="noopener noreferrer me" className="text-ink-foreground/80 hover:text-ink-foreground">Instagram</a>
+            </p>
             <p className="mt-6 max-w-xs text-xs leading-relaxed text-ink-muted">
               Serving {serviceAreaCities.slice(0, -1).join(", ")} and {serviceAreaCities[serviceAreaCities.length - 1]}, plus clients nationwide.
             </p>

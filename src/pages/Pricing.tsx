@@ -200,8 +200,8 @@ export default function Pricing() {
                   <a href="#overview" className="inline-flex h-12 items-center gap-2 rounded-full bg-brand-600 px-7 font-semibold text-white transition-colors hover:bg-brand-700">
                     Compare all prices <ArrowRight className="h-4 w-4" />
                   </a>
-                  <Link to={contactHref({ from: "pricing" })} className="inline-flex h-12 items-center rounded-full bg-gray-900 px-7 font-semibold text-white transition-colors hover:bg-gray-800">
-                    Get a recommended plan
+                  <Link to="/website-cost-calculator" className="inline-flex h-12 items-center rounded-full bg-gray-900 px-7 font-semibold text-white transition-colors hover:bg-gray-800">
+                    Estimate your website cost
                   </Link>
                 </motion.div>
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.32 }} className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-500">

@@ -175,6 +175,7 @@ const llms = [
   ...homeFaqs.flatMap((f) => [`### ${f.question}`, f.answer, ""]),
   "## More",
   `- Pricing guide: ${SITE}/pricing`,
+  `- Website cost calculator (estimate by pages and features): ${SITE}/website-cost-calculator`,
   `- About: ${SITE}/about`,
   `- Contact: ${SITE}/contact`,
   "",
