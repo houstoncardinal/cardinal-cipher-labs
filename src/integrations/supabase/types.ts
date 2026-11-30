@@ -10,7 +10,32 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.1"
+    PostgrestVersion: "14.18"
+  }
+  graphql_public: {
+    Tables: {
+      [_ in never]: never
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      graphql: {
+        Args: {
+          extensions?: Json
+          operationName?: string
+          query?: string
+          variables?: Json
+        }
+        Returns: Json
+      }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
   }
   public: {
     Tables: {
@@ -41,6 +66,21 @@ export type Database = {
           entity_type?: string | null
           id?: string
           user_id?: string | null
+        }
+        Relationships: []
+      }
+      admin_users: {
+        Row: {
+          created_at: string
+          email: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
         }
         Relationships: []
       }
@@ -133,94 +173,97 @@ export type Database = {
       }
       leads: {
         Row: {
-          id: string
-          created_at: string
-          updated_at: string
-          name: string
-          email: string
-          phone: string | null
-          company: string | null
-          preferred_contact: string | null
           best_time: string | null
-          expedited: boolean
-          service: string | null
-          plan: string | null
-          needs: string | null
-          timeline: string | null
           budget: string | null
-          message: string | null
-          form_name: string | null
-          source_page: string | null
-          landing_page: string | null
-          referrer: string | null
-          utm_source: string | null
-          utm_medium: string | null
-          utm_campaign: string | null
-          status: string
-          value: number | null
-          notes: string | null
           client_id: string | null
+          company: string | null
           contacted_at: string | null
+          created_at: string
+          email: string
+          expedited: boolean
+          form_name: string | null
+          id: string
+          landing_page: string | null
+          message: string | null
+          name: string
+          needs: string | null
+          notes: string | null
+          phone: string | null
+          plan: string | null
+          preferred_contact: string | null
+          referrer: string | null
+          service: string | null
+          source_page: string | null
+          status: string
+          timeline: string | null
+          updated_at: string
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          value: number | null
+          visitor_id: string | null
         }
         Insert: {
-          id?: string
-          created_at?: string
-          updated_at?: string
-          name: string
-          email: string
-          phone?: string | null
-          company?: string | null
-          preferred_contact?: string | null
           best_time?: string | null
-          expedited?: boolean
-          service?: string | null
-          plan?: string | null
-          needs?: string | null
-          timeline?: string | null
           budget?: string | null
-          message?: string | null
-          form_name?: string | null
-          source_page?: string | null
-          landing_page?: string | null
-          referrer?: string | null
-          utm_source?: string | null
-          utm_medium?: string | null
-          utm_campaign?: string | null
-          status?: string
-          value?: number | null
-          notes?: string | null
           client_id?: string | null
+          company?: string | null
           contacted_at?: string | null
+          created_at?: string
+          email: string
+          expedited?: boolean
+          form_name?: string | null
+          id?: string
+          landing_page?: string | null
+          message?: string | null
+          name: string
+          needs?: string | null
+          notes?: string | null
+          phone?: string | null
+          plan?: string | null
+          preferred_contact?: string | null
+          referrer?: string | null
+          service?: string | null
+          source_page?: string | null
+          status?: string
+          timeline?: string | null
+          updated_at?: string
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          value?: number | null
+          visitor_id?: string | null
         }
         Update: {
-          id?: string
-          created_at?: string
-          updated_at?: string
-          name?: string
-          email?: string
-          phone?: string | null
-          company?: string | null
-          preferred_contact?: string | null
           best_time?: string | null
-          expedited?: boolean
-          service?: string | null
-          plan?: string | null
-          needs?: string | null
-          timeline?: string | null
           budget?: string | null
-          message?: string | null
-          form_name?: string | null
-          source_page?: string | null
-          landing_page?: string | null
-          referrer?: string | null
-          utm_source?: string | null
-          utm_medium?: string | null
-          utm_campaign?: string | null
-          status?: string
-          value?: number | null
-          notes?: string | null
           client_id?: string | null
+          company?: string | null
           contacted_at?: string | null
+          created_at?: string
+          email?: string
+          expedited?: boolean
+          form_name?: string | null
+          id?: string
+          landing_page?: string | null
+          message?: string | null
+          name?: string
+          needs?: string | null
+          notes?: string | null
+          phone?: string | null
+          plan?: string | null
+          preferred_contact?: string | null
+          referrer?: string | null
+          service?: string | null
+          source_page?: string | null
+          status?: string
+          timeline?: string | null
+          updated_at?: string
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          value?: number | null
+          visitor_id?: string | null
         }
         Relationships: [
           {
@@ -266,6 +309,53 @@ export type Database = {
             columns: ["project_id"]
             isOneToOne: false
             referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      page_views: {
+        Row: {
+          created_at: string
+          id: number
+          path: string
+          referrer: string | null
+          session_id: string
+          title: string | null
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          visitor_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: number
+          path: string
+          referrer?: string | null
+          session_id: string
+          title?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          visitor_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: number
+          path?: string
+          referrer?: string | null
+          session_id?: string
+          title?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          visitor_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "page_views_visitor_id_fkey"
+            columns: ["visitor_id"]
+            isOneToOne: false
+            referencedRelation: "visitors"
             referencedColumns: ["id"]
           },
         ]
@@ -320,12 +410,157 @@ export type Database = {
           },
         ]
       }
+      visitors: {
+        Row: {
+          browser: string | null
+          city: string | null
+          company: string | null
+          company_domain: string | null
+          country: string | null
+          created_at: string
+          device: string | null
+          email: string | null
+          first_page: string | null
+          first_referrer: string | null
+          id: string
+          identified_at: string | null
+          identity_source: string | null
+          job_title: string | null
+          language: string | null
+          last_page: string | null
+          last_seen: string
+          last_session_id: string | null
+          lead_id: string | null
+          linkedin_url: string | null
+          name: string | null
+          notes: string | null
+          organization: string | null
+          os: string | null
+          pageview_count: number
+          phone: string | null
+          provider_name: string | null
+          provider_payload: Json | null
+          region: string | null
+          status: string
+          timezone: string | null
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          visit_count: number
+        }
+        Insert: {
+          browser?: string | null
+          city?: string | null
+          company?: string | null
+          company_domain?: string | null
+          country?: string | null
+          created_at?: string
+          device?: string | null
+          email?: string | null
+          first_page?: string | null
+          first_referrer?: string | null
+          id: string
+          identified_at?: string | null
+          identity_source?: string | null
+          job_title?: string | null
+          language?: string | null
+          last_page?: string | null
+          last_seen?: string
+          last_session_id?: string | null
+          lead_id?: string | null
+          linkedin_url?: string | null
+          name?: string | null
+          notes?: string | null
+          organization?: string | null
+          os?: string | null
+          pageview_count?: number
+          phone?: string | null
+          provider_name?: string | null
+          provider_payload?: Json | null
+          region?: string | null
+          status?: string
+          timezone?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          visit_count?: number
+        }
+        Update: {
+          browser?: string | null
+          city?: string | null
+          company?: string | null
+          company_domain?: string | null
+          country?: string | null
+          created_at?: string
+          device?: string | null
+          email?: string | null
+          first_page?: string | null
+          first_referrer?: string | null
+          id?: string
+          identified_at?: string | null
+          identity_source?: string | null
+          job_title?: string | null
+          language?: string | null
+          last_page?: string | null
+          last_seen?: string
+          last_session_id?: string | null
+          lead_id?: string | null
+          linkedin_url?: string | null
+          name?: string | null
+          notes?: string | null
+          organization?: string | null
+          os?: string | null
+          pageview_count?: number
+          phone?: string | null
+          provider_name?: string | null
+          provider_payload?: Json | null
+          region?: string | null
+          status?: string
+          timezone?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          visit_count?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "visitors_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      is_admin: { Args: never; Returns: boolean }
+      prune_page_views: { Args: never; Returns: undefined }
+      track_pageview: {
+        Args: {
+          p_browser: string
+          p_city: string
+          p_country: string
+          p_device: string
+          p_language: string
+          p_organization: string
+          p_os: string
+          p_path: string
+          p_referrer: string
+          p_region: string
+          p_session_id: string
+          p_timezone: string
+          p_title: string
+          p_utm_campaign: string
+          p_utm_medium: string
+          p_utm_source: string
+          p_visitor_id: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never
@@ -344,12 +579,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -373,11 +608,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -398,11 +633,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -423,11 +658,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -440,11 +675,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -454,6 +689,9 @@ export type CompositeTypes<
     : never
 
 export const Constants = {
+  graphql_public: {
+    Enums: {},
+  },
   public: {
     Enums: {},
   },

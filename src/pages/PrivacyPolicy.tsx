@@ -121,6 +121,10 @@ However, no method of transmission over the Internet or electronic storage is 10
       title: "Cookies and Tracking Technologies",
       content: `We use cookies and similar tracking technologies to track activity on our services and hold certain information. Cookies are files with a small amount of data that may include an anonymous unique identifier.
 
+**Website analytics we operate ourselves:** When you browse our website, we record the pages you view, when you view them, the website or campaign that referred you, your approximate location (city, region and country, derived from your IP address; we do not store the IP address itself), your device type, browser and language. A random identifier stored in your browser's local storage lets us recognize return visits. If you submit a form on our website, we link that browsing history to your inquiry so we can understand what you are interested in and respond better. We keep these page-view records for up to 13 months.
+
+**Your privacy signals are honored:** If your browser sends a Global Privacy Control (GPC) or "Do Not Track" signal, we do not record your visit in these analytics. You can also clear the identifier at any time by clearing your browser's site data.
+
 **Types of Cookies We Use:**
 - Essential cookies: Required for the operation of our website
 - Analytics cookies: Help us understand how visitors interact with our website
@@ -186,7 +190,7 @@ We will respond to your inquiry as soon as possible.`
     },
   ];
 
-  const lastUpdated = "November 1, 2026";
+  const lastUpdated = "November 30, 2026";
 
   return (
     <>

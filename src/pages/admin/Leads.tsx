@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { siteConfig } from '@/lib/seo-config';
+import { VisitorJourney } from '@/components/admin/VisitorJourney';
 import { Download, Inbox, Mail, MessageSquare, Phone, Search, Star, Trash2, UserPlus, Zap } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
@@ -173,6 +174,12 @@ function LeadDetail({ lead, onClose }: { lead: Lead; onClose: () => void }) {
         <Field label="Form page">{lead.source_page}</Field>
         <Field label="First landing page">{lead.landing_page}</Field>
       </dl>
+      {lead.visitor_id && (
+        <div>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Browsing before and after this request</p>
+          <VisitorJourney visitorId={lead.visitor_id} />
+        </div>
+      )}
       {lead.message && (
         <div>
           <p className="text-xs text-muted-foreground">Message</p>

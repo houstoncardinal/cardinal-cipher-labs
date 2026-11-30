@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { TablesInsert } from "@/integrations/supabase/types";
 import { postNetlifyForm } from "@/lib/contact-options";
 import { captureAttribution, getAttribution } from "@/lib/contact-intent";
+import { getVisitorId } from "@/lib/visitor-tracking";
 
 type LeadFields = Record<string, string | undefined>;
 
@@ -36,6 +37,7 @@ export async function recordLead(fields: LeadFields): Promise<boolean> {
     utm_source: clean(fields.utm_source),
     utm_medium: clean(fields.utm_medium),
     utm_campaign: clean(fields.utm_campaign),
+    visitor_id: getVisitorId(),
   };
   try {
     const { error } = await supabase.from("leads").insert(lead);

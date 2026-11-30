@@ -13,6 +13,7 @@ import {
   Layers,
   LogOut,
   Menu,
+  Radar,
   Search,
   TrendingUp,
   Users,
@@ -31,6 +32,7 @@ const NAV: { section: string; items: NavItem[] }[] = [
     section: 'Pipeline',
     items: [
       { name: 'Leads', href: '/admin/leads', icon: Inbox, badge: 'newLeads' },
+      { name: 'Visitors', href: '/admin/visitors', icon: Radar },
       { name: 'Clients', href: '/admin/clients', icon: Users },
       { name: 'Projects', href: '/admin/projects', icon: FolderKanban },
     ],

@@ -36,6 +36,7 @@ const AdminActivityLogs = lazy(() => import("./pages/admin/ActivityLogs").then((
 const AdminSEOSchemas = lazy(() => import("./pages/admin/SEOSchemas").then((m) => ({ default: m.AdminSEOSchemas })));
 const AdminLeads = lazy(() => import("./pages/admin/Leads").then((m) => ({ default: m.AdminLeads })));
 const AdminServices = lazy(() => import("./pages/admin/Services").then((m) => ({ default: m.AdminServices })));
+const AdminVisitors = lazy(() => import("./pages/admin/Visitors").then((m) => ({ default: m.AdminVisitors })));
 const AdminGrowth = lazy(() => import("./pages/admin/Growth").then((m) => ({ default: m.AdminGrowth })));
 const AdminAnalytics = lazy(() => import("./pages/admin/Analytics").then((m) => ({ default: m.AdminAnalytics })));
 const AdminLayout = lazy(() => import("@/components/admin/AdminLayout").then((m) => ({ default: m.AdminLayout })));
@@ -107,6 +108,7 @@ export function AppRoutes() {
         <Route index element={<Navigate to="/admin/dashboard" replace />} />
         <Route path="dashboard" element={<AdminDashboard />} />
         <Route path="leads" element={<AdminLeads />} />
+        <Route path="visitors" element={<AdminVisitors />} />
         <Route path="services" element={<AdminServices />} />
         <Route path="analytics" element={<AdminAnalytics />} />
         <Route path="growth" element={<AdminGrowth />} />

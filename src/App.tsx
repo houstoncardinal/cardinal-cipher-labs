@@ -15,6 +15,7 @@ import { CursorLabel, PageFade } from "@/components/site/motion";
 import { CardinalFlight } from "@/components/site/CardinalFlight";
 import { ErrorBoundary } from "@/components/site/ErrorBoundary";
 import { SkipLink } from "@/components/site/SkipLink";
+import { VisitorTracker } from "@/components/site/VisitorTracker";
 
 const queryClient = new QueryClient();
 
@@ -46,6 +47,7 @@ export function AppShell() {
     <>
       <SkipLink />
       <ScrollToTop />
+      <VisitorTracker />
       <CursorLabel />
       <CardinalFlight />
       <ErrorBoundary>
