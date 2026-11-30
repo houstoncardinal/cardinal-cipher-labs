@@ -349,6 +349,19 @@ export const landingPages: LandingPage[] = [
       { title: "No attorney-client relationship by accident", body: "Contact forms include clear notices that submitting information doesn't create an attorney-client relationship and that confidential details shouldn't be sent through the form." },
       { title: "Results and reviews", body: "If your firm shows case results or client reviews, we present them with the context and disclaimers your firm approves." },
     ],
+    sections: [
+      {
+        id: "law-firm-guides",
+        eyebrow: "Law firm marketing guides",
+        title: "Free guides for Houston law firms",
+        intro: "Plain-English, sourced guides on the three things that decide how many consultations a firm's website produces.",
+        items: [
+          { title: "Law firm website design", body: "What prospective clients look for, how to structure practice-area pages, and the advertising rules a lawyer's website has to follow.", href: "/blog/law-firm-website-design", linkLabel: "Read the website guide" },
+          { title: "SEO for law firms", body: "How legal search works today, from the map pack and Local Services Ads to AI answers, and a practical plan to rank for your practice areas.", href: "/blog/seo-for-law-firms", linkLabel: "Read the SEO guide" },
+          { title: "Live chat and lead intake", body: "Human chat, AI chatbots or both: how to answer after-hours visitors fast while protecting confidentiality and staying within the ethics rules.", href: "/blog/law-firm-live-chat-intake", linkLabel: "Read the intake guide" },
+        ],
+      },
+    ],
     research: [REVIEWS_READ, LIGHTHOUSE_SPEED],
     investment: websiteInvestment,
     faqs: [

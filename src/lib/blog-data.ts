@@ -8,6 +8,7 @@ import { serviceGuidesBuild } from "./blog-service-guides-build";
 import { serviceGuidesGrow } from "./blog-service-guides-grow";
 import { newsArticles } from "./blog-news";
 import { seoGuides } from "./blog-seo";
+import { legalGuides } from "./blog-legal";
 
 /** "news": timely analysis, marked up as NewsArticle and listed in news-sitemap.xml */
 export type ArticleFormat = "guide" | "news";
@@ -893,7 +894,7 @@ const coreArticles: BlogArticle[] = [
 ];
 
 /** Newest guides first; featured articles fill the blog's top row in this order. */
-export const articles: BlogArticle[] = [...seoGuides, ...newsArticles, ...serviceGuidesBuild, ...serviceGuidesGrow, ...houstonGuides, ...coreArticles];
+export const articles: BlogArticle[] = [...legalGuides, ...seoGuides, ...newsArticles, ...serviceGuidesBuild, ...serviceGuidesGrow, ...houstonGuides, ...coreArticles];
 
 /** Every article's share image and cover (generated from `cover`, or the title when absent). */
 export const coverImage = (a: BlogArticle) => ({
