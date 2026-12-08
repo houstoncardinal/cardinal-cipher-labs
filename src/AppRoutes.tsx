@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate, useParams } from "react-router-dom";
 import { ServicePageLayout } from "@/components/services/ServicePageLayout";
+import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { HoustonClassicLayout, IndustryClassicLayout } from "@/components/services/ClassicLandingLayouts";
 import { services } from "@/lib/services-catalog";
 import { landingPages } from "@/lib/landing-pages";
@@ -103,7 +104,12 @@ export function AppRoutes() {
       <Route path="/admin/login" element={<Suspense fallback={<AdminLoading />}><AdminLogin /></Suspense>} />
       <Route
         path="/admin"
-        element={<Suspense fallback={<AdminLoading />}><AdminLayout /></Suspense>}
+        element={
+          // Every admin page requires a signed-in admin session (PIN login); otherwise → /admin/login
+          <ProtectedRoute>
+            <Suspense fallback={<AdminLoading />}><AdminLayout /></Suspense>
+          </ProtectedRoute>
+        }
       >
         <Route index element={<Navigate to="/admin/dashboard" replace />} />
         <Route path="dashboard" element={<AdminDashboard />} />

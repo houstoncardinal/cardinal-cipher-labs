@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Link, Outlet, useLocation } from 'react-router-dom';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Activity,
   BarChart3,
@@ -119,6 +119,13 @@ export function AdminLayout() {
   const [drawer, setDrawer] = useState(false);
   const location = useLocation();
   const { signOut } = useAuth();
+  const navigate = useNavigate();
+  const qc = useQueryClient();
+  const handleSignOut = async () => {
+    await signOut();
+    qc.clear(); // drop cached admin data from memory
+    navigate('/admin/login', { replace: true });
+  };
   const current = ALL.find((n) => location.pathname.startsWith(n.href));
 
   useEffect(() => setDrawer(false), [location.pathname]);
@@ -163,7 +170,7 @@ export function AdminLayout() {
           <ThemeToggle />
           <button
             type="button"
-            onClick={() => void signOut()}
+            onClick={() => void handleSignOut()}
             className="inline-flex h-9 items-center gap-2 border border-border px-3 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
           >
             <LogOut className="h-4 w-4" /> <span className="hidden sm:inline">Sign out</span>
