@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowRight, ArrowUpRight, CalendarClock, FolderKanban, Inbox, Trophy, Users, Zap, type LucideIcon } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Building2, CalendarClock, FolderKanban, Globe2, Inbox, Radio, Trophy, UserCheck, Users, Zap, type LucideIcon } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { cn } from '@/lib/utils';
 import { LEAD_STAGES, money, OPEN_STAGES, serviceName, stageOf, timeAgo, useLeads } from '@/lib/admin';
@@ -50,6 +50,20 @@ export function AdminDashboard() {
     queryFn: async () => {
       const { data } = await supabase.from('milestones').select('id, name, due_date, project_id, projects(name)').eq('completed', false).not('due_date', 'is', null).order('due_date').limit(5);
       return (data ?? []) as { id: string; name: string; due_date: string | null; projects: { name: string } | null }[];
+    },
+  });
+  const { data: visitors = [] } = useQuery({
+    queryKey: ['dashboard-visitors'],
+    refetchInterval: 60_000,
+    queryFn: async () => {
+      const since = new Date(Date.now() - 7 * DAY).toISOString();
+      const { data } = await supabase
+        .from('visitors')
+        .select('id, last_seen, name, company, organization, organization_domain, network_type, identity_source, city, region, last_page, pageview_count')
+        .gte('last_seen', since)
+        .order('last_seen', { ascending: false })
+        .limit(1000);
+      return data ?? [];
     },
   });
   const { data: activity = [] } = useQuery({
@@ -147,6 +161,51 @@ export function AdminDashboard() {
         </Panel>
 
         <div className="space-y-6">
+          <Panel title="Website visitors · 7 days" action={<Link to="/admin/visitors" className="inline-flex items-center gap-1 text-sm font-medium text-primary">All visitors <ArrowRight className="h-3.5 w-3.5" /></Link>}>
+            {(() => {
+              const real = visitors.filter((v) => v.network_type !== 'hosting' || v.identity_source);
+              const orgNet = (v: (typeof real)[number]) => v.network_type === 'business' || v.network_type === 'education' || v.network_type === 'government';
+              const company = (v: (typeof real)[number]) => v.company || (orgNet(v) ? v.organization : null);
+              const live = real.filter((v) => Date.now() - new Date(v.last_seen).getTime() < 5 * 60_000).length;
+              const notable = real.filter((v) => v.identity_source || company(v) || v.pageview_count >= 6).slice(0, 5);
+              return (
+                <>
+                  <dl className="grid grid-cols-4 border-b border-border text-center">
+                    {[
+                      { label: 'Live now', value: live },
+                      { label: 'Visitors', value: real.length },
+                      { label: 'Identified', value: real.filter((v) => v.identity_source).length },
+                      { label: 'Companies', value: new Set(real.map((v) => (v.organization_domain && orgNet(v) ? v.organization_domain : company(v) ?? '').toLowerCase()).filter(Boolean)).size },
+                    ].map((k) => (
+                      <div key={k.label} className="px-2 py-3">
+                        <dd className="font-display text-xl font-semibold tabular-nums text-foreground">{k.value}</dd>
+                        <dt className="text-[11px] text-muted-foreground">{k.label}</dt>
+                      </div>
+                    ))}
+                  </dl>
+                  {notable.length === 0 ? (
+                    <p className="px-5 py-6 text-sm text-muted-foreground">Identified people and visiting companies will appear here.</p>
+                  ) : (
+                    <ul className="divide-y divide-border">
+                      {notable.map((v) => (
+                        <li key={v.id}>
+                          <Link to="/admin/visitors" className="flex items-center gap-3 px-5 py-3 text-sm hover:bg-secondary/60">
+                            {v.identity_source ? <UserCheck className="h-4 w-4 shrink-0 text-primary" /> : company(v) ? <Building2 className="h-4 w-4 shrink-0 text-muted-foreground" /> : <Globe2 className="h-4 w-4 shrink-0 text-muted-foreground" />}
+                            <span className="min-w-0 flex-1">
+                              <span className="block truncate font-medium text-foreground">{v.name || company(v) || 'Anonymous visitor'}</span>
+                              <span className="block truncate text-xs text-muted-foreground">{[v.city, v.region].filter(Boolean).join(', ')}{v.last_page ? ` · ${v.last_page}` : ''}</span>
+                            </span>
+                            {Date.now() - new Date(v.last_seen).getTime() < 5 * 60_000 ? <Radio className="h-3.5 w-3.5 text-emerald-500" /> : <span className="text-xs text-muted-foreground">{timeAgo(v.last_seen)}</span>}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </>
+              );
+            })()}
+          </Panel>
+
           <Panel title="Pipeline">
             <ul className="space-y-3 p-5">
               {stats.byStage.map((s) => (

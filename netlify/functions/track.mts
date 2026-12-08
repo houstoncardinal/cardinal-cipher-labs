@@ -3,7 +3,8 @@
 // Runs server-side so the database stays closed to the public website key: it writes with the
 // service role key through the `track_pageview` database function. Location comes from Netlify's
 // own geolocation of the request; the raw IP address is never stored. When IPINFO_TOKEN is set,
-// the network owner (a company's own network, or an ISP) is looked up once per new visitor.
+// the network owner is looked up once per session (IPinfo Lite) and classified, so a visitor
+// browsing from a company's own network shows that company (company-level identification).
 //
 // Netlify → Site configuration → Environment variables (functions scope):
 //   SUPABASE_SERVICE_ROLE_KEY   required
@@ -44,16 +45,37 @@ function os(ua: string) {
   return null;
 }
 
-async function lookupOrganization(ip: string | undefined): Promise<string | null> {
+type Network = { name: string | null; domain: string | null; type: "business" | "education" | "government" | "isp" | "hosting" | null };
+
+// Home, mobile and satellite internet providers: the visitor's company can't be inferred from these.
+const ISP = /comcast|xfinity|charter|spectrum|\bat&t\b|\batt\b|at&t|verizon|t-mobile|tmobile|sprint|cox comm|frontier|centurylink|lumen|level 3|windstream|mediacom|suddenlink|optimum|altice|cablevision|\brcn\b|wideopenwest|\bwow\b|astound|google fiber|starlink|spacex|viasat|hughes|earthlink|cable one|sparklight|consolidated comm|brightspeed|ziply|metronet|\btds\b|cricket|us cellular|cellco|rogers|bell canada|telus|shaw|vodafone|orange|telefonica|movistar|claro|telcel|america movil|totalplay|izzi|megacable|airtel|reliance jio|\bbt\b|british telecom|virgin media|\bsky\b|deutsche telekom|telstra|optus|ptcl|etisalat|du telecom|kddi|ntt|softbank|china telecom|china unicom|china mobile/i;
+const ISP_DOMAINS = /(comcast|charter|spectrum|att|verizon|t-mobile|cox|frontier|centurylink|lumen|windstream|mediacom|optimum|altice|starlink|spacex|viasat|hughes|rogers|bell|telus|shaw|vodafone|orange|telefonica|airtel|jio)\.(com|net|ca|in)$/i;
+// Cloud, hosting, VPN and security-proxy networks: usually bots, VPN users or relayed traffic.
+const HOSTING = /amazon|aws|google llc|google cloud|microsoft|azure|digitalocean|linode|akamai|ovh|hetzner|vultr|choopa|cloudflare|fastly|oracle|alibaba|tencent|contabo|leaseweb|m247|datacamp|packethub|private internet|nordvpn|tefincom|mullvad|expressvpn|surfshark|proton|zscaler|netskope|palo alto|cisco umbrella|opendns|hostinger|godaddy|ionos|scaleway|hostwinds|colocrossing|psychz|quadranet/i;
+
+function classify(name: string | null, domain: string | null): Network["type"] {
+  const n = name ?? "";
+  const d = domain ?? "";
+  if (!n && !d) return null;
+  if (HOSTING.test(n)) return "hosting";
+  if (ISP.test(n) || ISP_DOMAINS.test(d)) return "isp";
+  if (/\.edu$|\.edu\.|\.ac\.|universit|college|school district|isd\b/i.test(`${d} ${n}`)) return "education";
+  if (/\.gov$|\.mil$|\.gov\.|government|city of |county of |state of /i.test(`${d} ${n}`)) return "government";
+  return "business";
+}
+
+async function lookupNetwork(ip: string | undefined): Promise<Network> {
   const token = process.env.IPINFO_TOKEN;
-  if (!token || !ip) return null;
+  if (!token || !ip) return { name: null, domain: null, type: null };
   try {
     const res = await fetch(`https://api.ipinfo.io/lite/${encodeURIComponent(ip)}?token=${token}`, { signal: AbortSignal.timeout(1500) });
-    if (!res.ok) return null;
-    const d = (await res.json()) as { as_name?: string };
-    return clip(d.as_name, 200);
+    if (!res.ok) return { name: null, domain: null, type: null };
+    const d = (await res.json()) as { as_name?: string; as_domain?: string };
+    const name = clip(d.as_name, 200);
+    const domain = clip(d.as_domain, 200)?.toLowerCase() ?? null;
+    return { name, domain, type: classify(name, domain) };
   } catch {
-    return null;
+    return { name: null, domain: null, type: null };
   }
 }
 
@@ -83,12 +105,8 @@ export default async (req: Request, context: any) => {
   const geo = context?.geo ?? {};
   const headers = { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" };
 
-  // Organization lookup only for visitors we haven't seen yet (keeps the free IPinfo quota tiny)
-  let organization: string | null = null;
-  if (process.env.IPINFO_TOKEN) {
-    const seen = await fetch(`${url}/rest/v1/visitors?id=eq.${vid}&select=id`, { headers }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
-    if (!Array.isArray(seen) || seen.length === 0) organization = await lookupOrganization(context?.ip);
-  }
+  // Network lookup once per session (the browser flags the first page view of a session)
+  const network = body.ns === true ? await lookupNetwork(context?.ip) : { name: null, domain: null, type: null };
 
   const res = await fetch(`${url}/rest/v1/rpc/track_pageview`, {
     method: "POST",
@@ -110,7 +128,9 @@ export default async (req: Request, context: any) => {
       p_browser: browser(ua),
       p_os: os(ua),
       p_language: clip(body.lang, 20),
-      p_organization: organization,
+      p_organization: network.name,
+      p_organization_domain: network.domain,
+      p_network_type: network.type,
     }),
   });
   if (!res.ok) console.error("track_pageview failed", res.status, (await res.text()).slice(0, 200));

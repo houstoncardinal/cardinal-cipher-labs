@@ -49,6 +49,7 @@ export type Database = {
           id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -74,6 +75,7 @@ export type Database = {
           created_at: string
           email: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -96,6 +98,7 @@ export type Database = {
           status: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           company?: string | null
           created_at?: string
@@ -132,6 +135,7 @@ export type Database = {
           project_id: string | null
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           client_id?: string | null
           created_at?: string
@@ -203,6 +207,7 @@ export type Database = {
           value: number | null
           visitor_id: string | null
         }
+        ComputedFields: never
         Insert: {
           best_time?: string | null
           budget?: string | null
@@ -285,6 +290,7 @@ export type Database = {
           name: string
           project_id: string | null
         }
+        ComputedFields: never
         Insert: {
           completed?: boolean | null
           created_at?: string
@@ -326,6 +332,7 @@ export type Database = {
           utm_source: string | null
           visitor_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -374,6 +381,7 @@ export type Database = {
           status: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           budget?: number | null
           client_id?: string | null
@@ -433,8 +441,10 @@ export type Database = {
           lead_id: string | null
           linkedin_url: string | null
           name: string | null
+          network_type: string | null
           notes: string | null
           organization: string | null
+          organization_domain: string | null
           os: string | null
           pageview_count: number
           phone: string | null
@@ -448,6 +458,7 @@ export type Database = {
           utm_source: string | null
           visit_count: number
         }
+        ComputedFields: never
         Insert: {
           browser?: string | null
           city?: string | null
@@ -470,8 +481,10 @@ export type Database = {
           lead_id?: string | null
           linkedin_url?: string | null
           name?: string | null
+          network_type?: string | null
           notes?: string | null
           organization?: string | null
+          organization_domain?: string | null
           os?: string | null
           pageview_count?: number
           phone?: string | null
@@ -507,8 +520,10 @@ export type Database = {
           lead_id?: string | null
           linkedin_url?: string | null
           name?: string | null
+          network_type?: string | null
           notes?: string | null
           organization?: string | null
+          organization_domain?: string | null
           os?: string | null
           pageview_count?: number
           phone?: string | null
@@ -537,8 +552,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      is_admin: { Args: never; Returns: boolean }
-      prune_page_views: { Args: never; Returns: undefined }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      prune_page_views: { Args: Record<PropertyKey, never>; Returns: undefined }
       track_pageview: {
         Args: {
           p_browser: string
@@ -546,7 +561,9 @@ export type Database = {
           p_country: string
           p_device: string
           p_language: string
+          p_network_type?: string
           p_organization: string
+          p_organization_domain?: string
           p_os: string
           p_path: string
           p_referrer: string

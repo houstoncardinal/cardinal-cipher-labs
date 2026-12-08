@@ -40,7 +40,8 @@ export function getVisitorId(): string | null {
   }
 }
 
-function getSessionId(): string {
+/** The current session id, and whether this page view started a new session. */
+function getSession(): { id: string; isNew: boolean } {
   try {
     const raw = sessionStorage.getItem(SID_KEY);
     const now = Date.now();
@@ -48,14 +49,14 @@ function getSessionId(): string {
       const [id, last] = raw.split("|");
       if (id && now - Number(last) < SESSION_IDLE_MS) {
         sessionStorage.setItem(SID_KEY, `${id}|${now}`);
-        return id;
+        return { id, isNew: false };
       }
     }
     const id = uuid();
     sessionStorage.setItem(SID_KEY, `${id}|${now}`);
-    return id;
+    return { id, isNew: true };
   } catch {
-    return uuid();
+    return { id: uuid(), isNew: true };
   }
 }
 
@@ -69,9 +70,11 @@ export function trackPageview(path: string) {
   const params = new URLSearchParams(window.location.search);
   const a = getAttribution();
   const referrer = document.referrer && !document.referrer.includes(window.location.host) ? document.referrer : "";
+  const session = getSession();
   const body = JSON.stringify({
     vid,
-    sid: getSessionId(),
+    sid: session.id,
+    ns: session.isNew,
     path,
     title: document.title,
     referrer,
