@@ -312,7 +312,7 @@ export function Services() {
   const chips = byGroup(active.group);
 
   return (
-    <div className="border-y border-border bg-secondary pb-14 pt-12 lg:pb-16 lg:pt-14">
+    <div className="border-t border-border bg-background pb-14 pt-12 lg:pb-16 lg:pt-14">
       <Container>
         <SectionHeader
           split

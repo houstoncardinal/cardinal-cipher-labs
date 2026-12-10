@@ -12,7 +12,6 @@ import { trackContactLinkClicks } from "@/lib/analytics";
 import { captureAttribution } from "@/lib/contact-intent";
 import { MotionConfig } from "framer-motion";
 import { CursorLabel, PageFade } from "@/components/site/motion";
-import { CardinalFlight } from "@/components/site/CardinalFlight";
 import { ErrorBoundary } from "@/components/site/ErrorBoundary";
 import { SkipLink } from "@/components/site/SkipLink";
 import { VisitorTracker } from "@/components/site/VisitorTracker";
@@ -49,7 +48,6 @@ export function AppShell() {
       <ScrollToTop />
       <VisitorTracker />
       <CursorLabel />
-      <CardinalFlight />
       <ErrorBoundary>
         <PageFade>
           <AppRoutes />

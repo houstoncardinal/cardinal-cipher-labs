@@ -30,7 +30,7 @@ const SECTORS: Record<string, Sector> = {
 
 export function Industries() {
   return (
-    <div className="relative isolate overflow-hidden py-16 lg:py-24">
+    <div className="relative isolate overflow-hidden border-b border-border bg-secondary py-16 lg:py-24">
       <CardinalMark />
       <Container>
         <SectionHeader

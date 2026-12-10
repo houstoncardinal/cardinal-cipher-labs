@@ -57,10 +57,10 @@ const Index = () => {
         <main>
           <section id="hero"><Hero /></section>
           <section id="clients"><Clients /></section>
-          <section id="services"><Services /></section>
+          <section id="industries"><Industries /></section>
           <Craft />
           <section id="portfolio"><Portfolio /></section>
-          <section id="industries"><Industries /></section>
+          <section id="services"><Services /></section>
           <section id="process"><Process /></section>
           <section id="faq"><FAQ /></section>
           <VelocityMarquee words={["Let's build", "something", "remarkable"]} baseVelocity={1.8} className="border-t border-border" />
