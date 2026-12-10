@@ -10,6 +10,7 @@ import {
   authUrl,
   db,
   decrypt,
+  encrypt,
   getConnection,
   googleConfigured,
   inspect,
@@ -34,7 +35,7 @@ export default async (req: Request) => {
 
     switch (body.action) {
       case "status": {
-        const configured = googleConfigured();
+        const configured = await googleConfigured();
         const conn = configured ? await getConnection() : null;
         return json({
           configured,
@@ -52,8 +53,27 @@ export default async (req: Request) => {
         });
       }
       case "connect":
-        if (!googleConfigured()) throw new HttpError(503, "Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in Netlify first.");
-        return json({ url: authUrl(origin) });
+        return json({ url: await authUrl(origin) });
+      case "save-keys": {
+        // Keys pasted on the Connections page: check them with Google, then store them encrypted
+        const clientId = String(body.clientId ?? "").trim();
+        const clientSecret = String(body.clientSecret ?? "").trim();
+        if (!/^[\w-]+\.apps\.googleusercontent\.com$/.test(clientId)) throw new HttpError(400, "That Client ID doesn't look right. It ends in .apps.googleusercontent.com.");
+        if (clientSecret.length < 10) throw new HttpError(400, "Paste the Client secret too.");
+        // An invalid client is rejected as invalid_client; a valid one complains about the fake code instead
+        const probe = await fetch("https://oauth2.googleapis.com/token", {
+          method: "POST",
+          headers: { "content-type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({ code: "probe", client_id: clientId, client_secret: clientSecret, redirect_uri: origin + CALLBACK_PATH, grant_type: "authorization_code" }),
+        }).then((r) => r.json()).catch(() => ({}));
+        if (probe.error === "invalid_client") throw new HttpError(400, "Google didn't accept that Client ID and secret. Copy both again from the client you created.");
+        await db("google_app?on_conflict=id", {
+          method: "POST",
+          prefer: "resolution=merge-duplicates",
+          body: JSON.stringify({ id: 1, client_id: clientId, client_secret_enc: encrypt(clientSecret), updated_at: new Date().toISOString() }),
+        });
+        return json({ url: await authUrl(origin) });
+      }
       case "properties": {
         const conn = await need();
         return json(await listProperties(await accessToken(conn)));

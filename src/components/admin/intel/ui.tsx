@@ -3,7 +3,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { AlertTriangle, ArrowDown, ArrowUp, ChevronDown, Loader2, Plug, RefreshCw, Search } from "lucide-react";
-import { useGoogleStatus, useSync, type GoogleStatus } from "@/lib/search-intel/client";
+import { googleApi, useGoogleStatus, useSync, type GoogleStatus } from "@/lib/search-intel/client";
 import { timeAgo } from "@/lib/admin";
 import { cn } from "@/lib/utils";
 
@@ -133,18 +133,37 @@ export function IntelHeader({ title, sub, children }: { title: string; sub: stri
   );
 }
 
-/** Shown when Google isn't connected yet (or the functions aren't reachable). */
+/** Shown when Google isn't connected yet: one click to connect (or to the 2-minute setup). */
 export function NeedsConnection({ status, error, what }: { status?: GoogleStatus; error?: unknown; what: string }) {
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState<string | null>(null);
   if (status?.connected) return null;
+  const connect = async () => {
+    setBusy(true);
+    setFailed(null);
+    try {
+      const { url } = await googleApi<{ url: string }>("connect");
+      window.location.assign(url);
+    } catch (e) {
+      setFailed((e as Error).message);
+      setBusy(false);
+    }
+  };
   return (
     <section className="border border-border bg-background">
       <Empty icon={Plug} title={error ? "Google data isn't available here" : `Connect Google to see ${what}`}>
-        {error ? (error as Error).message : "Connect your Google account once and this page fills in automatically, then refreshes every morning."}
-        {!error && (
-          <Link to="/admin/connections" className="mx-auto mt-4 inline-flex h-9 items-center gap-2 bg-foreground px-4 text-sm font-semibold text-background">
-            <Plug className="h-4 w-4" /> Set up the connection
+        <p>{error ? (error as Error).message : "Sign in with Google once and this fills in automatically, then refreshes every morning."}</p>
+        {!error && status?.configured && (
+          <button type="button" onClick={connect} disabled={busy} className="mx-auto mt-4 flex h-11 w-fit items-center gap-2.5 bg-foreground px-5 text-sm font-semibold text-background disabled:opacity-70">
+            {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plug className="h-4 w-4" />} Connect Google
+          </button>
+        )}
+        {!error && status && !status.configured && (
+          <Link to="/admin/connections" className="mx-auto mt-4 flex h-11 w-fit items-center gap-2 bg-foreground px-5 text-sm font-semibold text-background">
+            <Plug className="h-4 w-4" /> Set up Google (2 minutes)
           </Link>
         )}
+        {failed && <p className="mt-3 text-xs text-rose-600">{failed}</p>}
       </Empty>
     </section>
   );

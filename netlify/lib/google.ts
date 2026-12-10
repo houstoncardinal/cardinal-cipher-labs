@@ -2,7 +2,8 @@
 // sync that stores organized data and insights in Supabase. Used by the google-* functions.
 //
 // Netlify → Site configuration → Environment variables (functions scope):
-//   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET   OAuth client (Google Cloud → Google Auth Platform → Clients)
+//   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET   optional; the OAuth client. Normally pasted into /admin/connections
+//                                             instead (stored encrypted in public.google_app)
 //   SUPABASE_SERVICE_ROLE_KEY                 already set for visitor tracking
 //   GOOGLE_TOKEN_SECRET                       optional; encrypts the stored refresh token
 //                                             (defaults to a key derived from the service role key)
@@ -35,7 +36,27 @@ const env = (k: string) => process.env[k];
 export const supabaseUrl = () => env("SUPABASE_URL") ?? env("VITE_SUPABASE_URL") ?? "";
 const anonKey = () => env("SUPABASE_ANON_KEY") ?? env("VITE_SUPABASE_PUBLISHABLE_KEY") ?? "";
 const serviceKey = () => env("SUPABASE_SERVICE_ROLE_KEY") ?? "";
-export const googleConfigured = () => !!(env("GOOGLE_CLIENT_ID") && env("GOOGLE_CLIENT_SECRET") && serviceKey() && supabaseUrl());
+export const serverReady = () => !!(serviceKey() && supabaseUrl());
+
+/** The Google OAuth client: Netlify env vars if set, otherwise the keys saved in /admin. */
+export async function appCreds(): Promise<{ id: string; secret: string } | null> {
+  if (env("GOOGLE_CLIENT_ID") && env("GOOGLE_CLIENT_SECRET")) return { id: env("GOOGLE_CLIENT_ID")!, secret: env("GOOGLE_CLIENT_SECRET")! };
+  if (!serverReady()) return null;
+  const rows = await db("google_app?id=eq.1&select=client_id,client_secret_enc").catch(() => null);
+  const row = rows?.[0];
+  if (!row) return null;
+  try {
+    return { id: row.client_id, secret: decrypt(row.client_secret_enc) };
+  } catch {
+    return null;
+  }
+}
+export const googleConfigured = async () => !!(await appCreds());
+async function needCreds() {
+  const c = await appCreds();
+  if (!c) throw new HttpError(503, "Add your Google keys on the Connections page first.");
+  return c;
+}
 
 // ── Admin check: the caller's Supabase session must belong to an admin ─────────────────────────────
 export async function requireAdmin(req: Request) {
@@ -80,9 +101,10 @@ export function readState(state: string): { origin: string } | null {
   return v.e > Date.now() ? { origin: v.o } : null;
 }
 
-export function authUrl(origin: string) {
+export async function authUrl(origin: string) {
+  const { id } = await needCreds();
   const p = new URLSearchParams({
-    client_id: env("GOOGLE_CLIENT_ID")!,
+    client_id: id,
     redirect_uri: origin + CALLBACK_PATH,
     response_type: "code",
     scope: SCOPES.join(" "),
@@ -134,13 +156,14 @@ export const saveConnection = (patch: Partial<Connection>) => db("google_connect
 let cached: { token: string; exp: number; for: string } | null = null;
 
 export async function exchangeCode(code: string, origin: string) {
+  const app = await needCreds();
   const res = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({
       code,
-      client_id: env("GOOGLE_CLIENT_ID")!,
-      client_secret: env("GOOGLE_CLIENT_SECRET")!,
+      client_id: app.id,
+      client_secret: app.secret,
       redirect_uri: origin + CALLBACK_PATH,
       grant_type: "authorization_code",
     }),
@@ -152,13 +175,14 @@ export async function exchangeCode(code: string, origin: string) {
 
 export async function accessToken(conn: Connection) {
   if (cached && cached.for === conn.refresh_token_enc && cached.exp > Date.now() + 60_000) return cached.token;
+  const app = await needCreds();
   const res = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({
       refresh_token: decrypt(conn.refresh_token_enc),
-      client_id: env("GOOGLE_CLIENT_ID")!,
-      client_secret: env("GOOGLE_CLIENT_SECRET")!,
+      client_id: app.id,
+      client_secret: app.secret,
       grant_type: "refresh_token",
     }),
   });

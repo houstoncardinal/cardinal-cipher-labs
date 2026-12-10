@@ -50,45 +50,62 @@ function Step({ n, title, done, children }: { n: number; title: string; done?: b
   );
 }
 
-function SetupGuide({ status }: { status: GoogleStatus }) {
+const ENABLE_APIS = "https://console.cloud.google.com/flows/enableapi?apiid=searchconsole.googleapis.com,analyticsdata.googleapis.com,analyticsadmin.googleapis.com";
+
+function StepButton({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Panel title="One-time setup (about 10 minutes)" sub="Creates your own private Google sign-in for this admin. Nothing is shared with anyone else.">
+    <a href={href} target="_blank" rel="noreferrer" className="mt-2 inline-flex h-10 items-center gap-2 border border-border bg-background px-4 text-sm font-semibold text-foreground transition-colors hover:border-foreground">
+      {children} <ExternalLink className="h-3.5 w-3.5 text-muted-foreground" />
+    </a>
+  );
+}
+
+/** First-time setup: two links to Google Cloud, then paste the keys here and connect. */
+function SetupGuide({ status }: { status: GoogleStatus }) {
+  const [clientId, setClientId] = useState("");
+  const [secret, setSecret] = useState("");
+  const save = useMutation({
+    mutationFn: () => googleApi<{ url: string }>("save-keys", { clientId, clientSecret: secret }),
+    onSuccess: ({ url }) => window.location.assign(url),
+  });
+  const input = "h-10 w-full min-w-0 border border-border bg-background px-3 font-mono text-xs text-foreground outline-none placeholder:font-sans placeholder:text-sm placeholder:text-muted-foreground focus:border-foreground";
+  return (
+    <Panel title="Connect Google: one-time setup" sub="About 2 minutes. Google needs your website to have its own sign-in key; after this it's one click, forever.">
       <ol>
-        <Step n={1} title="Open Google Cloud and create a project">
-          <p>
-            Sign in with the Google account that owns Search Console and Analytics, then <Ext href="https://console.cloud.google.com/projectcreate">create a project</Ext> named “Cardinal Admin”.
-          </p>
+        <Step n={1} title="Turn on the Google APIs">
+          <p>Sign in with the Google account that has your Search Console and Analytics. If Google asks, create a project called “Cardinal Admin”, then click Next and Enable.</p>
+          <StepButton href={ENABLE_APIS}>Turn on Google APIs</StepButton>
         </Step>
-        <Step n={2} title="Turn on three Google APIs">
-          <p className="flex flex-wrap gap-x-4 gap-y-1">
-            <Ext href="https://console.cloud.google.com/apis/library/searchconsole.googleapis.com">Search Console API</Ext>
-            <Ext href="https://console.cloud.google.com/apis/library/analyticsdata.googleapis.com">Google Analytics Data API</Ext>
-            <Ext href="https://console.cloud.google.com/apis/library/analyticsadmin.googleapis.com">Google Analytics Admin API</Ext>
-          </p>
-          <p>Open each link with your new project selected and click Enable.</p>
-        </Step>
-        <Step n={3} title="Set up the sign-in screen and publish it">
+        <Step n={2} title="Create your sign-in key">
           <p>
-            In <Ext href="https://console.cloud.google.com/auth/overview">Google Auth Platform</Ext> click Get started: app name “Cardinal Admin”, your email, audience <strong className="text-foreground">External</strong>.
-          </p>
-          <p>
-            Then under <Ext href="https://console.cloud.google.com/auth/audience">Audience</Ext> click <strong className="text-foreground">Publish app</strong>. In “Testing” mode Google cuts access after 7 days. You don't need Google's verification for your own account: when Google warns that the app isn't verified, click Advanced → Go to Cardinal Admin.
-          </p>
-        </Step>
-        <Step n={4} title="Create the OAuth client">
-          <p>
-            In <Ext href="https://console.cloud.google.com/auth/clients/create">Clients → Create client</Ext> choose <strong className="text-foreground">Web application</strong> and add this under Authorized redirect URIs:
+            If Google asks you to set up the app first: name <strong className="text-foreground">Cardinal Admin</strong>, your email, audience <strong className="text-foreground">External</strong>, Create. Then choose <strong className="text-foreground">Web application</strong>, add this under Authorized redirect URIs and click Create:
           </p>
           <CopyField value={status.redirectUri} />
-          {!/^https:\/\/www\./.test(status.redirectUri) && <p className="text-xs">You're on {status.origin}. Add the www.visitcardinal.com version too if you'll connect from the live site.</p>}
-        </Step>
-        <Step n={5} title="Add the keys to Netlify and redeploy">
-          <p>
-            Copy the Client ID and Client secret into <Ext href="https://app.netlify.com/sites/cardinal26/configuration/env">Netlify environment variables</Ext> as:
+          <StepButton href="https://console.cloud.google.com/auth/clients/create">Create sign-in key</StepButton>
+          <p className="pt-1 text-xs">
+            Then open <Ext href="https://console.cloud.google.com/auth/audience">Audience</Ext> and click <strong className="text-foreground">Publish app</strong>, so Google doesn't log you out after 7 days.
           </p>
-          <CopyField value="GOOGLE_CLIENT_ID" />
-          <CopyField value="GOOGLE_CLIENT_SECRET" />
-          <p>Then trigger a deploy (Deploys → Trigger deploy) and come back here. This page switches to “Connect Google”.</p>
+        </Step>
+        <Step n={3} title="Paste the key here and connect">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              save.mutate();
+            }}
+            className="space-y-2 pt-1"
+          >
+            <input className={input} value={clientId} onChange={(e) => setClientId(e.target.value)} placeholder="Client ID (ends in .apps.googleusercontent.com)" autoComplete="off" spellCheck={false} />
+            <input className={input} value={secret} onChange={(e) => setSecret(e.target.value)} placeholder="Client secret" type="password" autoComplete="off" spellCheck={false} />
+            {save.error && <Notice tone="error">{(save.error as Error).message}</Notice>}
+            <button
+              type="submit"
+              disabled={save.isPending || !clientId || !secret}
+              className="mt-1 inline-flex h-11 items-center justify-center gap-3 bg-foreground px-5 text-sm font-semibold text-background disabled:opacity-50"
+            >
+              {save.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <GoogleG />} Save &amp; connect Google
+            </button>
+            <p className="text-xs">The secret is encrypted and stored only in your database. When Google says the app isn't verified, click Advanced → Go to Cardinal Admin (it's your own app).</p>
+          </form>
         </Step>
       </ol>
     </Panel>
