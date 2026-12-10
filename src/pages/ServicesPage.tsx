@@ -28,7 +28,7 @@ export default function ServicesPage() {
     <>
       <SEOHead
         title="Web, App, SEO & Marketing Services"
-        description="Web development, mobile apps, AI automation, branding, UX/UI, SEO, marketing, social media and IT consulting from one Houston team — each in three clear packages."
+        description="Web development, mobile apps, AI automation, branding, UX/UI, SEO, marketing, social media and IT consulting from one Houston team — each with clear, published prices."
         url={`${siteConfig.url}/services`}
         schemas={schemas}
         keywords={["web development services", "mobile app development", "SEO services", "digital marketing agency", "brand identity design", "UX UI design services"]}

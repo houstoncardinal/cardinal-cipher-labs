@@ -13,7 +13,7 @@ import { Container, reveal, revealDelay } from "@/components/site/primitives";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/seo-config";
 import { generateBreadcrumbSchema, generateWebPageSchema } from "@/lib/schema-generators";
-import { priceSpecification, priceToNumber, serviceGroups, services, tierAssurance, type ServiceDefinition, type ServiceTier } from "@/lib/services-catalog";
+import { priceSpecification, priceToNumber, serviceGroups, services, tierAssurance, tierLabel, type ServiceDefinition, type ServiceTier } from "@/lib/services-catalog";
 import { contactHref } from "@/lib/contact-intent";
 import { startPageFor } from "@/lib/start-pages";
 import { CardinalMark } from "@/components/site/CardinalMark";
@@ -93,7 +93,7 @@ function TierCard({ tier, service }: { tier: ServiceTier; service: ServiceDefini
       {tier.popular && (
         <span className="absolute -top-3 left-6 rounded-full bg-brand-600 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">Most popular</span>
       )}
-      <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-600">{tier.level}</p>
+      <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-600">{tierLabel(tier)}</p>
       <h4 className="mt-1 text-lg font-bold text-gray-900">{tier.name}</h4>
       <div className="mt-3"><Price tier={tier} /></div>
       <p className="mt-2 text-sm leading-relaxed text-gray-600">{tier.bestFor}</p>
@@ -116,13 +116,13 @@ function TierCard({ tier, service }: { tier: ServiceTier; service: ServiceDefini
         <ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0 text-brand-600" /> {tierAssurance(tier)}
       </p>
       <Link
-        to={contactHref({ service: service.slug, plan: tier.name, from: "pricing" })}
+        to={service.menu ? `${service.path}#prices` : contactHref({ service: service.slug, plan: tier.name, from: "pricing" })}
         className={cn(
           "mt-auto inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition",
           tier.popular ? "bg-brand-600 text-white hover:bg-brand-700" : "border border-gray-300 text-gray-900 hover:border-gray-900",
         )}
       >
-        {tier.billing === "starting price" || tier.price.includes("–") ? "Get a fixed quote" : `Choose ${tier.level}`} <ArrowRight className="h-4 w-4" />
+        {service.menu ? "See the full price list" : tier.billing === "starting price" || tier.price.includes("–") ? "Get a fixed quote" : `Choose ${tier.level}`} <ArrowRight className="h-4 w-4" />
       </Link>
     </div>
   );
@@ -348,7 +348,7 @@ export default function Pricing() {
                               <div key={t.level} className="flex items-center justify-between gap-3 py-2.5">
                                 <dt className="min-w-0 text-sm">
                                   <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-gray-400">
-                                    {t.level}{t.popular && <span className="ml-1.5 text-brand-600">· Popular</span>}
+                                    {tierLabel(t)}{t.popular && <span className="ml-1.5 text-brand-600">· Popular</span>}
                                   </span>
                                   <span className="block truncate text-gray-700">{t.name}</span>
                                 </dt>

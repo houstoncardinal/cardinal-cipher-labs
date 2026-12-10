@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Clock, Hand, ShieldCheck } from "lucide-react";
 import { Container, SectionHeader } from "@/components/site/primitives";
-import { packageRange, serviceGroups, services, tierAssurance, type ServiceDefinition, type ServiceGroup, type ServiceTier } from "@/lib/services-catalog";
+import { offerSummary, packageRange, serviceGroups, services, tierAssurance, tierLabel, type ServiceDefinition, type ServiceGroup, type ServiceTier } from "@/lib/services-catalog";
 import { contactHref } from "@/lib/contact-intent";
 import { cn } from "@/lib/utils";
 
@@ -42,7 +42,7 @@ function TierCard({ s, t, i }: { s: ServiceDefinition; t: ServiceTier; i: number
       )}
     >
       <div className="flex items-center justify-between gap-3">
-        <p className={cn("text-[11px] font-semibold uppercase tracking-[0.16em]", featured ? "text-ink-muted" : "text-primary")}>{t.level}</p>
+        <p className={cn("text-[11px] font-semibold uppercase tracking-[0.16em]", featured ? "text-ink-muted" : "text-primary")}>{tierLabel(t)}</p>
         {featured && (
           <span className="bg-primary px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-primary-foreground">Most popular</span>
         )}
@@ -74,18 +74,18 @@ function TierCard({ s, t, i }: { s: ServiceDefinition; t: ServiceTier; i: number
       </p>
       <div className="flex items-center justify-between gap-3 pt-3">
         <Link
-          to={contactHref({ service: s.slug, plan: t.name, from: "home-services" })}
+          to={s.menu ? `${s.path}#prices` : contactHref({ service: s.slug, plan: t.name, from: "home-services" })}
           className={cn(
             "group/cta inline-flex h-10 flex-1 items-center justify-between px-4 text-sm font-semibold transition-colors",
             featured ? "bg-primary text-primary-foreground hover:bg-primary/90" : "border border-foreground/80 text-foreground hover:bg-foreground hover:text-background",
           )}
         >
-          {t.billing === "starting price" || t.price.includes("–") ? "Get a fixed quote" : "Get started"}
+          {s.menu ? "See prices" : t.billing === "starting price" || t.price.includes("–") ? "Get a fixed quote" : "Get started"}
           <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/cta:translate-x-1" />
         </Link>
         {extra > 0 && (
           <Link
-            to={`${s.path}#plans`}
+            to={`${s.path}${s.menu ? "#prices" : "#plans"}`}
             aria-label={`See all ${t.features.length} features in ${t.name}`}
             className={cn("shrink-0 text-xs font-semibold underline-offset-4 hover:underline", featured ? "text-ink-muted" : "text-muted-foreground")}
           >
@@ -192,7 +192,7 @@ function ServicePicker({ options, active, onSelect }: { options: ServiceDefiniti
                     <s.icon className={cn("h-4 w-4 shrink-0", selected ? "text-primary" : "text-muted-foreground")} strokeWidth={1.7} />
                     <span className="min-w-0 flex-1">
                       <span className="block text-[15px] font-semibold text-foreground">{s.name}</span>
-                      <span className="block text-xs text-muted-foreground">{s.tiers.length} packages · {packageRange(s)}</span>
+                      <span className="block text-xs text-muted-foreground">{offerSummary(s)}</span>
                     </span>
                     {selected && <Check className="h-4 w-4 shrink-0 text-primary" />}
                   </button>
@@ -242,7 +242,7 @@ function MobileDeck({ s }: { s: ServiceDefinition }) {
     <div className="min-w-0 md:hidden">
       <div className="mb-2 flex items-center justify-between text-xs">
         <p className="flex items-center gap-1.5 font-semibold uppercase tracking-[0.14em] text-foreground">
-          <Hand className="h-3.5 w-3.5 text-primary" aria-hidden /> Choose a package
+          <Hand className="h-3.5 w-3.5 text-primary" aria-hidden /> {s.menu ? "Price categories" : "Choose a package"}
         </p>
         <p className="text-muted-foreground">Tap to compare</p>
       </div>
@@ -272,7 +272,7 @@ function MobileDeck({ s }: { s: ServiceDefinition }) {
                 />
               )}
               <span className={cn("block truncate text-[10px] font-semibold uppercase tracking-[0.08em]", selected ? "text-background/70" : "text-muted-foreground")}>
-                {t.level}
+                {tierLabel(t)}
                 {t.popular && " ★"}
               </span>
               <span className="mt-0.5 block truncate font-display text-[15px] font-semibold">{t.price}</span>
@@ -318,7 +318,7 @@ export function Services() {
           split
           eyebrow="What we do"
           title="Websites, apps & marketing that bring you customers"
-          description="Every service comes in three packages — from a fast foundation to a fully custom build — with a written scope and fixed-price guarantee before any work starts."
+          description="Every service has published pricing: clear packages from a fast foundation to a fully custom build, or design priced per piece. You get a written scope and fixed-price guarantee before any work starts."
           className="mb-8 lg:mb-10"
         />
 
@@ -411,7 +411,7 @@ export function Services() {
                   <div>
                     <h3 className="font-display text-2xl leading-tight text-foreground lg:text-[1.75rem]">{active.name}</h3>
                     <p className="mt-0.5 text-sm font-medium text-muted-foreground">
-                      {active.tiers.length} packages · {packageRange(active)}
+                      {offerSummary(active)}
                     </p>
                   </div>
                 </div>

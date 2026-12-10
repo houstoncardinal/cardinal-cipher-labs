@@ -12,6 +12,18 @@ type LeadFields = Record<string, string | undefined>;
 
 const clean = (v?: string) => (v && v.trim() ? v.trim().slice(0, 5000) : null);
 
+/** Itemized quote lines sent by the form as JSON; anything malformed is dropped. */
+function quoteItems(v?: string) {
+  if (!v) return null;
+  try {
+    const items = JSON.parse(v);
+    return Array.isArray(items) && items.length ? items.slice(0, 60) : null;
+  } catch {
+    return null;
+  }
+}
+const quoteTotal = (v?: string) => (v && Number.isFinite(Number(v)) ? Math.min(Math.max(Number(v), 0), 10_000_000) : null);
+
 /** Saves the lead to the admin pipeline. Resolves true when the database stored it. */
 export async function recordLead(fields: LeadFields): Promise<boolean> {
   // Spam (Netlify honeypot filled) and incomplete submissions are never stored
@@ -26,6 +38,8 @@ export async function recordLead(fields: LeadFields): Promise<boolean> {
     expedited: (fields.expedited ?? "").toLowerCase().startsWith("yes"),
     service: clean(fields.service),
     plan: clean(fields.plan),
+    quote_items: quoteItems(fields.quote_items),
+    quote_estimate: quoteTotal(fields.quote_total),
     needs: clean(fields.needs),
     timeline: clean(fields.timeline),
     budget: clean(fields.budget),

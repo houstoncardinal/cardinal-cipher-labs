@@ -128,6 +128,10 @@ fs.writeFileSync(
 // llms.txt — a plain-language summary for AI assistants and AI search engines,
 // generated from the same data as the site so it is always accurate.
 const priceLine = (svc) => {
+  if (svc.menu) {
+    const items = svc.menu.flatMap((c) => c.items).map((i) => `${i.name} ${i.from ? "from " : ""}$${i.price.toLocaleString("en-US")}${i.unit ? ` ${i.unit}` : ""}`);
+    return `à la carte, priced per piece: ${items.join("; ")}`;
+  }
   const priced = svc.tiers.filter((t) => /\d/.test(t.price));
   if (!priced.length) return "Custom quote after a free consultation";
   return svc.tiers.map((t) => `${t.name}: ${t.price}${/\d/.test(t.price) ? ` ${t.billing}` : ""}`).join("; ");

@@ -175,6 +175,28 @@ export type Database = {
           },
         ]
       }
+      google_app: {
+        Row: {
+          client_id: string
+          client_secret_enc: string
+          id: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          client_id: string
+          client_secret_enc: string
+          id?: number
+          updated_at?: string
+        }
+        Update: {
+          client_id?: string
+          client_secret_enc?: string
+          id?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       google_connection: {
         Row: {
           connected_at: string
@@ -238,6 +260,8 @@ export type Database = {
           phone: string | null
           plan: string | null
           preferred_contact: string | null
+          quote_estimate: number | null
+          quote_items: Json | null
           referrer: string | null
           service: string | null
           source_page: string | null
@@ -270,6 +294,8 @@ export type Database = {
           phone?: string | null
           plan?: string | null
           preferred_contact?: string | null
+          quote_estimate?: number | null
+          quote_items?: Json | null
           referrer?: string | null
           service?: string | null
           source_page?: string | null
@@ -301,6 +327,8 @@ export type Database = {
           phone?: string | null
           plan?: string | null
           preferred_contact?: string | null
+          quote_estimate?: number | null
+          quote_items?: Json | null
           referrer?: string | null
           service?: string | null
           source_page?: string | null

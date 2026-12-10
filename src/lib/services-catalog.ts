@@ -31,6 +31,27 @@ export interface ServiceTier {
   timeline?: string;
   features: string[];
   popular?: boolean;
+  /** Shown instead of the level name (e.g. a price category for à la carte services) */
+  label?: string;
+}
+
+/** One line on an à la carte price list. */
+export interface MenuItem {
+  id: string;
+  name: string;
+  /** Price in USD for one unit */
+  price: number;
+  /** "each", "per page", "per slide"… (default: per piece) */
+  unit?: string;
+  /** Price is a starting point that depends on size or complexity */
+  from?: boolean;
+  detail: string;
+}
+export interface MenuCategory {
+  id: string;
+  title: string;
+  blurb: string;
+  items: MenuItem[];
 }
 
 export interface ServiceFeature {
@@ -95,6 +116,8 @@ export interface ServiceDefinition {
   capabilities?: string[];
   highlights?: string[];
   faqs: ServiceFAQ[];
+  /** Priced per piece instead of packages: the full price list. `tiers` then summarize its categories. */
+  menu?: MenuCategory[];
   related: string[];
   /** Slugs from case-studies.ts shown as "Selected work" */
   caseStudies?: string[];
@@ -582,10 +605,10 @@ export const services: ServiceDefinition[] = [
     name: "Graphic Design",
     headline: "Business graphics that make people stop, read and call",
     accent: "stop, read and call",
-    summary: "We design the everyday graphics that sell your business: flyers, brochures, business cards, ads, signage, presentations and social posts, all print-ready and on-brand.",
+    summary: "We design the everyday graphics that sell your business: flyers, brochures, business cards, ads, signage, presentations and social posts. Priced per piece, so you order exactly what you need.",
     menuBlurb: "Flyers, brochures, cards, ads & more",
-    startingAt: "$750",
-    startingBilling: "one-time",
+    startingAt: "$45",
+    startingBilling: "per piece",
     whoItsFor: [
       "You need marketing materials for a launch, event, trade show or sales push",
       "Your flyers, ads and social posts all look different, or look homemade",
@@ -605,55 +628,94 @@ export const services: ServiceDefinition[] = [
       { icon: Monitor, title: "Digital assets", description: "Email headers, website banners, infographics and event graphics for every screen." },
       { icon: Printer, title: "Print-ready files", description: "Correct bleed, CMYK color and resolution for any printer, plus help getting it printed." },
     ],
+    // À la carte: these three summarize the price list below (used by the pricing page and menus)
     tiers: [
       {
         level: "Foundation",
-        name: "Starter Kit",
-        price: "$750",
-        billing: "one-time",
-        bestFor: "New and small businesses that need the essentials done right.",
-        timeline: "Typically 1 – 2 weeks",
-        features: [
-          "Look professional everywhere you hand something out",
-          "Business card design (front & back)",
-          "One flyer or one-page handout",
-          "3 social media graphics",
-          "2 rounds of revisions on each piece",
-          "Print-ready and web files — you own them",
-        ],
+        label: "Print",
+        name: "Print & marketing pieces",
+        price: "$150+",
+        billing: "per piece",
+        bestFor: "Business cards, flyers, brochures, postcards, menus and stationery, priced per piece.",
+        timeline: "First drafts in 3 – 5 business days",
+        features: ["Business cards — $150", "Flyer or one-page handout — $200", "Tri-fold brochure — $450", "Postcard or EDDM mailer — $225", "Print-ready files you own"],
       },
       {
         level: "Growth",
-        name: "Marketing Collateral",
-        price: "$2,000",
-        billing: "one-time",
-        bestFor: "Launches, events and campaigns that need a full, matching set of materials.",
-        timeline: "Typically 2 – 4 weeks",
-        popular: true,
-        features: [
-          "A complete, consistent set of sales and marketing materials",
-          "Everything in Starter Kit",
-          "Tri-fold or multi-page brochure",
-          "Ad set sized for Google, Facebook & Instagram",
-          "Banner, sign or trade-show graphic",
-          "10 social media graphics + editable templates",
-          "Print coordination with your printer",
-        ],
+        label: "Digital",
+        name: "Digital & ad graphics",
+        price: "$45+",
+        billing: "per piece",
+        bestFor: "Social posts, ad sets, email graphics, web banners and infographics.",
+        timeline: "First drafts in 2 – 4 business days",
+        features: ["Social media post — $45", "Ad set, every size — $350", "Social starter set (10 + templates) — $395", "Email header or template — $175", "Web and social sizes included"],
       },
       {
         level: "Enterprise",
-        name: "Design on Demand",
-        price: "$1,500",
-        billing: "per month",
-        bestFor: "Busy teams that need a dedicated designer for ongoing requests.",
-        timeline: "Ongoing, month to month",
-        features: [
-          "A dedicated designer without the cost of a full-time hire",
-          "Ongoing requests: flyers, ads, social, decks, signage and more",
-          "Typical turnaround of 2 – 3 business days",
-          "Monthly campaign graphics for ads and social",
-          "Brand consistency across every piece",
-          "Shared request board and asset library",
+        label: "Large format & specialty",
+        name: "Signage, packaging & decks",
+        price: "$150+",
+        billing: "per piece",
+        bestFor: "Signs, banners, trade-show booths, vehicle wraps, packaging, merch and presentations.",
+        timeline: "Scheduled around your print or event date",
+        features: ["Yard sign or A-frame — $150", "Roll-up banner — $250", "Trade-show backdrop — $750", "Vehicle wrap design — $900", "Presentation deck — from $600"],
+      },
+    ],
+    menu: [
+      {
+        id: "print",
+        title: "Print & marketing collateral",
+        blurb: "Pieces you hand out, mail and leave behind.",
+        items: [
+          { id: "business-cards", name: "Business cards", price: 150, detail: "Front and back, print-ready, plus a digital version for email." },
+          { id: "flyer", name: "Flyer or one-page handout", price: 200, detail: "Single or double-sided, letter or half-letter." },
+          { id: "trifold", name: "Tri-fold or bi-fold brochure", price: 450, detail: "Six panels of copy layout, photos and icons." },
+          { id: "booklet", name: "Multi-page brochure or catalog", price: 95, unit: "per page", from: true, detail: "Booklets, catalogs and annual reports, 8 pages and up." },
+          { id: "postcard", name: "Postcard or EDDM mailer", price: 225, detail: "Front and back, set up to USPS mailing specs." },
+          { id: "rack-card", name: "Rack card or door hanger", price: 175, detail: "Tall-format pieces for counters and neighborhoods." },
+          { id: "stationery", name: "Letterhead & envelope", price: 175, detail: "Matching letterhead, #10 envelope and a Word template." },
+          { id: "menu", name: "Restaurant menu", price: 350, from: true, detail: "Dine-in, takeout or table tents, priced by size and pages." },
+          { id: "invitation", name: "Event invitation or program", price: 200, detail: "Galas, grand openings, conferences and ceremonies." },
+        ],
+      },
+      {
+        id: "digital",
+        title: "Digital & advertising",
+        blurb: "Graphics for feeds, inboxes, ads and your website.",
+        items: [
+          { id: "social-post", name: "Social media post", price: 45, unit: "each", detail: "Feed or story size for Instagram, Facebook or LinkedIn." },
+          { id: "social-set", name: "Social starter set", price: 395, detail: "10 posts plus editable templates your team can reuse." },
+          { id: "ad-set", name: "Ad set, every size", price: 350, detail: "One concept sized for Google Display, Meta and LinkedIn placements." },
+          { id: "email", name: "Email header or newsletter template", price: 175, detail: "Built for Mailchimp, Constant Contact or Klaviyo." },
+          { id: "web-banner", name: "Website banner or hero graphic", price: 150, detail: "Desktop and mobile versions, optimized to load fast." },
+          { id: "infographic", name: "Infographic", price: 400, from: true, detail: "Turn a process, data or comparison into one clear visual." },
+          { id: "email-signature", name: "Email signature", price: 95, detail: "Branded signature that works in Gmail and Outlook." },
+        ],
+      },
+      {
+        id: "signage",
+        title: "Signage & large format",
+        blurb: "Graphics people see from across the street or the show floor.",
+        items: [
+          { id: "yard-sign", name: "Yard sign or A-frame", price: 150, detail: "Readable from the road, set up for corrugated or metal." },
+          { id: "rollup", name: "Banner or roll-up stand", price: 250, detail: "Vinyl banners and retractable stands for events and lobbies." },
+          { id: "window", name: "Storefront window graphics", price: 350, from: true, detail: "Hours, logos and promotions sized to your glass." },
+          { id: "booth", name: "Trade-show booth backdrop", price: 750, from: true, detail: "10-foot and 20-foot backdrops, counters and table throws." },
+          { id: "vehicle-wrap", name: "Vehicle wrap design", price: 900, from: true, detail: "Full or partial wraps from your vehicle's template." },
+          { id: "billboard", name: "Billboard", price: 500, detail: "Static or digital, designed to be read in five seconds." },
+        ],
+      },
+      {
+        id: "specialty",
+        title: "Packaging, merch & presentations",
+        blurb: "Pieces that sit on shelves, get worn or close deals.",
+        items: [
+          { id: "label", name: "Product label", price: 350, detail: "Cans, bottles, jars and bags, with your printer's dieline." },
+          { id: "packaging", name: "Packaging (box or bag)", price: 750, from: true, detail: "Retail boxes, mailer boxes and pouches." },
+          { id: "merch", name: "T-shirt or merch graphic", price: 150, detail: "Set up for screen printing, embroidery or DTG." },
+          { id: "deck", name: "Presentation deck (up to 12 slides)", price: 600, from: true, detail: "Pitch, sales or board decks in PowerPoint, Keynote or Google Slides." },
+          { id: "sell-sheet", name: "Sales one-pager or sell sheet", price: 250, detail: "One page that explains your offer and gets the meeting." },
+          { id: "template", name: "Editable Canva template", price: 125, unit: "each", detail: "Locked to your brand so your team can update it safely." },
         ],
       },
     ],
@@ -666,7 +728,8 @@ export const services: ServiceDefinition[] = [
     capabilities: ["Flyers & Brochures", "Business Cards", "Ad Graphics", "Signage & Print"],
     faqs: [
       { question: "What kinds of graphics do you design?", answer: "Almost anything a business uses to market itself: flyers, brochures, business cards, postcards and direct mail, digital and social ads, social media posts, banners and signs, trade-show booths, vehicle wraps, presentations and sales decks, packaging and labels, menus, email graphics, infographics and merchandise." },
-      { question: "How much does graphic design cost?", answer: "A Starter Kit with business cards, a flyer and social graphics is $750. A full Marketing Collateral package with a brochure, ad set, signage and social templates is $2,000. Ongoing Design on Demand is $1,500 per month. Single pieces are quoted individually, and every price is fixed in writing before work starts." },
+      { question: "How much does graphic design cost?", answer: "Every piece is priced on its own, so you only pay for what you need. Social posts start at $45, business cards are $150, flyers $200, postcards $225, tri-fold brochures $450 and ad sets $350. Signs start at $150, roll-up banners are $250 and vehicle wraps start at $900. Your final price is fixed in writing before work starts." },
+      { question: "Do you offer packages or monthly design?", answer: "You can order any mix of pieces from the price list, one at a time or together. If you need design every week, ask about ongoing design support and we'll quote a monthly plan around your volume." },
       { question: "How fast can I get my designs?", answer: "Most single pieces take 3 to 5 business days for first drafts. Starter Kits usually finish in 1 to 2 weeks and full collateral packages in 2 to 4 weeks. Rush turnaround is available when you're up against an event or print deadline." },
       { question: "Do you handle printing?", answer: "Yes. Every file is set up print-ready with the right bleed, color and resolution. We can send files to your printer, recommend trusted Houston printers, or manage the order for you." },
       { question: "Will the designs match my brand?", answer: "Yes. We work from your logo, colors and fonts so every piece looks like it came from the same company. If you don't have brand guidelines yet, we can create them through our brand identity service." },
@@ -681,7 +744,7 @@ export const services: ServiceDefinition[] = [
     ],
     seo: {
       title: "Graphic Design Company in Houston, TX",
-      description: "Houston graphic design for flyers, brochures, business cards, ads, signage, presentations and social media. Print-ready packages from $750, fixed price in writing.",
+      description: "Houston graphic design priced per piece: flyers from $200, business cards $150, brochures, ads, signage, packaging and social graphics from $45. Fixed price in writing.",
       keywords: [
         "graphic design Houston", "graphic design company Houston", "Houston graphic designer", "flyer design Houston", "brochure design Houston",
         "business card design Houston", "print design Houston", "advertising design Houston", "social media graphics Houston", "marketing materials design Houston",
@@ -1553,8 +1616,17 @@ export function tierAssurance(t: Pick<ServiceTier, "billing">): string {
     : "Free consultation → written scope → fixed-price guarantee";
 }
 
+/** The label shown for a tier: its category name for à la carte services, else the level. */
+export const tierLabel = (t: ServiceTier) => t.label ?? t.level;
+
+/** "3 packages · $3,500 – $15,000+" or "À la carte · from $45". */
+export function offerSummary(s: ServiceDefinition): string {
+  return s.menu ? `À la carte · from ${s.startingAt}` : `${s.tiers.length} packages · ${packageRange(s)}`;
+}
+
 /** "$3,500 – $15,000+", "$1,500 – $4,000 / mo", or "From $2,500" when billing models differ. */
 export function packageRange(s: ServiceDefinition): string {
+  if (s.menu) return `From ${s.startingAt}`;
   const first = s.tiers[0];
   const last = s.tiers[s.tiers.length - 1];
   const low = first.price.replace(/\+$/, "").split(/[–-]/)[0].trim();

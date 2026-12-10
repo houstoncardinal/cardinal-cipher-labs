@@ -71,7 +71,7 @@ export function AdminServices() {
                     <ul className="grid grid-cols-3 divide-x divide-border border-b border-border">
                       {s.tiers.map((t) => (
                         <li key={t.name} className="p-4">
-                          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-primary">{t.level}{t.popular ? ' ★' : ''}</p>
+                          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-primary">{t.label ?? t.level}{t.popular ? ' ★' : ''}</p>
                           <p className="mt-1 truncate text-xs text-muted-foreground">{t.name}</p>
                           <p className="mt-1 font-display text-lg font-semibold text-foreground">{t.price}</p>
                           <p className="text-[11px] text-muted-foreground">{t.billing}</p>

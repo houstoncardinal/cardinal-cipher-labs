@@ -23,6 +23,11 @@ import {
   type LeadStage,
 } from '@/lib/admin';
 
+type QuoteLine = { name: string; qty: number; price: number; unit?: string | null; from?: boolean; total: number };
+/** Itemized quote saved with a lead (à la carte services), or none. */
+const quoteLines = (l: { quote_items?: unknown }): QuoteLine[] =>
+  Array.isArray(l.quote_items) ? (l.quote_items as QuoteLine[]).filter((x) => x && typeof x.name === 'string') : [];
+
 function StagePill({ status }: { status: string }) {
   const s = stageOf(status);
   return <span className={cn('inline-flex items-center border px-2 py-0.5 text-[11px] font-semibold', s.tone)}>{s.label}</span>;
@@ -166,7 +171,7 @@ function LeadDetail({ lead, onClose }: { lead: Lead; onClose: () => void }) {
         <Field label="Company / website">{lead.company}</Field>
         <Field label="Received">{new Date(lead.created_at).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}</Field>
         <Field label="Service">{serviceName(lead.service)}</Field>
-        <Field label="Package">{lead.plan}</Field>
+        {!quoteLines(lead).length && <Field label="Package">{lead.plan}</Field>}
         <Field label="Needs">{lead.needs}</Field>
         <Field label="Timeline">{lead.timeline}</Field>
         <Field label="Budget">{lead.budget}</Field>
@@ -174,6 +179,50 @@ function LeadDetail({ lead, onClose }: { lead: Lead; onClose: () => void }) {
         <Field label="Form page">{lead.source_page}</Field>
         <Field label="First landing page">{lead.landing_page}</Field>
       </dl>
+      {quoteLines(lead).length > 0 && (
+        <div>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Quote they built</p>
+          <div className="border border-border">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border bg-secondary/60 text-left text-[11px] uppercase tracking-wider text-muted-foreground">
+                  <th className="px-3 py-2 font-semibold">Piece</th>
+                  <th className="px-3 py-2 text-right font-semibold">Qty</th>
+                  <th className="px-3 py-2 text-right font-semibold">Price</th>
+                  <th className="px-3 py-2 text-right font-semibold">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                {quoteLines(lead).map((l, i) => (
+                  <tr key={i} className="border-b border-border/60 last:border-0">
+                    <td className="px-3 py-2 text-foreground">{l.name}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-foreground">{l.qty}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-muted-foreground">
+                      {l.from ? 'from ' : ''}
+                      {money(l.price)}
+                      {l.unit ? ` ${l.unit}` : ''}
+                    </td>
+                    <td className="px-3 py-2 text-right font-semibold tabular-nums text-foreground">{money(l.total)}</td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr className="border-t border-border bg-secondary/40">
+                  <td colSpan={3} className="px-3 py-2 text-right text-xs text-muted-foreground">
+                    Estimate shown to them{quoteLines(lead).some((l) => l.from) ? ' (some prices are “from”)' : ''}
+                  </td>
+                  <td className="px-3 py-2 text-right font-display text-base font-semibold tabular-nums text-foreground">{money(lead.quote_estimate)}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          {lead.value == null && lead.quote_estimate != null && (
+            <button type="button" onClick={() => update.mutate({ value: Number(lead.quote_estimate) })} className="mt-2 text-xs font-semibold text-primary hover:underline">
+              Use {money(lead.quote_estimate)} as this lead's estimated value
+            </button>
+          )}
+        </div>
+      )}
       {lead.visitor_id && (
         <div>
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Browsing before and after this request</p>
@@ -284,7 +333,7 @@ export function AdminLeads() {
             downloadCsv(
               `cardinal-leads-${new Date().toISOString().slice(0, 10)}.csv`,
               shown.map((l) => ({
-                received: l.created_at, name: l.name, email: l.email, phone: l.phone, company: l.company, service: serviceName(l.service), package: l.plan,
+                received: l.created_at, name: l.name, email: l.email, phone: l.phone, company: l.company, service: serviceName(l.service), package: l.plan, quote_estimate: l.quote_estimate ?? '',
                 needs: l.needs, timeline: l.timeline, budget: l.budget, urgent: l.expedited ? 'yes' : 'no', preferred_contact: l.preferred_contact,
                 best_time: l.best_time, stage: stageOf(l.status).label, value: l.value, source: leadSource(l), campaign: l.utm_campaign, message: l.message, notes: l.notes,
               })),
@@ -363,7 +412,14 @@ export function AdminLeads() {
                   </span>
                   <span className="min-w-0 truncate text-sm text-foreground">
                     {serviceName(l.service)}
-                    {l.plan && <span className="text-muted-foreground"> · {l.plan}</span>}
+                    {quoteLines(l).length > 0 ? (
+                      <span className="text-muted-foreground">
+                        {' '}
+                        · Quote: {quoteLines(l).reduce((n, x) => n + x.qty, 0)} pieces, {money(l.quote_estimate)}
+                      </span>
+                    ) : (
+                      l.plan && <span className="text-muted-foreground"> · {l.plan}</span>
+                    )}
                   </span>
                   <span className="text-xs text-muted-foreground">{timeAgo(l.created_at)} · {leadSource(l)}</span>
                   <span className="flex items-center gap-2 sm:justify-end">

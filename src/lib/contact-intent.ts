@@ -24,10 +24,11 @@ function storage(): Storage | null {
 }
 
 /** Link to the contact page carrying context, e.g. /contact?service=seo-analytics&plan=SEO%20Growth&from=/pricing */
-export function contactHref(opts: { service?: string; plan?: string; from?: string } = {}) {
+export function contactHref(opts: { service?: string; plan?: string; quote?: string; from?: string } = {}) {
   const params = new URLSearchParams();
   if (opts.service) params.set("service", opts.service);
   if (opts.plan) params.set("plan", opts.plan);
+  if (opts.quote) params.set("quote", opts.quote);
   if (opts.from) params.set("from", opts.from);
   const q = params.toString();
   return q ? `/contact?${q}` : "/contact";

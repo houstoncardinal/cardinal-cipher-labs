@@ -8,6 +8,7 @@ import { trackEvent } from "@/lib/analytics";
 import { getAttribution, lastViewedService } from "@/lib/contact-intent";
 import { isMonthly, MONTHLY_BUDGETS, NEEDS, ONE_TIME_BUDGETS, PROMPTS, TIMELINES } from "@/lib/contact-options";
 import { submitLead } from "@/lib/leads";
+import { clearQuote, needsForQuote, quoteEstimate, quoteJson, quoteSummary, resolveQuote, storedQuoteService, useQuoteItems } from "@/lib/quote-store";
 
 /**
  * Guided three-step version of the "contact" Netlify form for the homepage:
@@ -92,13 +93,23 @@ export function GuidedContactForm({ defaultService, plan: planProp, startAtProje
   const top = useRef<HTMLDivElement>(null);
 
   const service = services.find((s) => s.slug === serviceSlug);
+  // A saved à la carte quote (e.g. Graphic Design pieces) is attached automatically
+  const [quoteItems] = useQuoteItems(service?.menu ? serviceSlug : undefined);
+  const quote = resolveQuote(service, quoteItems);
+  const hasQuote = quote.lines.length > 0;
+  const quoteKey = quote.lines.map((l) => `${l.item.id}.${l.qty}`).join("~");
+  useEffect(() => {
+    if (hasQuote) setNeeds((prev) => [...new Set([...prev, ...needsForQuote(service, quote)])]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [quoteKey]);
+  const planText = hasQuote ? quoteSummary(quote) : plan;
   const sourcePage = params.get("from") ?? location.pathname;
   const methodMeta = METHODS.find((m) => m.value === method)!;
   const needsPhone = method !== "Email";
 
   useEffect(() => {
     if (!serviceSlug) {
-      const remembered = lastViewedService();
+      const remembered = storedQuoteService() ?? lastViewedService();
       if (remembered && services.some((s) => s.slug === remembered)) setServiceSlug(remembered);
     }
     const a = getAttribution();
@@ -144,7 +155,9 @@ export function GuidedContactForm({ defaultService, plan: planProp, startAtProje
         phone,
         company,
         service: serviceSlug,
-        plan,
+        plan: planText,
+        quote_items: hasQuote ? quoteJson(quote) : "",
+        quote_total: hasQuote ? String(quote.total) : "",
         needs: needs.join(", "),
         timeline,
         budget,
@@ -163,7 +176,7 @@ export function GuidedContactForm({ defaultService, plan: planProp, startAtProje
       trackEvent("generate_lead", {
         form_name: FORM_NAME,
         service: service?.name ?? "Not sure yet",
-        plan: plan || "not specified",
+        plan: planText || "not specified",
         needs: needs.join(", ") || "not specified",
         timeline: timeline || "not specified",
         budget: budget || "not specified",
@@ -171,6 +184,7 @@ export function GuidedContactForm({ defaultService, plan: planProp, startAtProje
         expedited: expedited ? "yes" : "no",
         source_page: sourcePage,
       });
+      if (hasQuote) clearQuote();
       setStatus("sent");
     } catch {
       setStatus("error");
@@ -200,7 +214,7 @@ export function GuidedContactForm({ defaultService, plan: planProp, startAtProje
         <dl className="mt-6 grid gap-x-6 gap-y-3 border-t border-border pt-5 text-sm sm:grid-cols-3">
           <div>
             <dt className="text-muted-foreground">Service</dt>
-            <dd className="font-medium text-foreground">{service?.name ?? "Help me decide"}{plan ? ` · ${plan}` : ""}</dd>
+            <dd className="font-medium text-foreground">{service?.name ?? "Help me decide"}{hasQuote ? ` · quote est. ${quoteEstimate(quote)}` : plan ? ` · ${plan}` : ""}</dd>
           </div>
           <div>
             <dt className="text-muted-foreground">Timeline</dt>
@@ -308,7 +322,12 @@ export function GuidedContactForm({ defaultService, plan: planProp, startAtProje
               <div className="space-y-5">
                 <div>
                   <p className="font-display text-xl text-foreground md:text-2xl">{service ? `Tell us about your ${/^(SEO|UX|AI)/.test(service.name) ? service.name : service.name.toLowerCase()} project` : "Tell us about your project"}</p>
-                  {plan && (
+                  {hasQuote && (
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Your quote: <strong className="text-foreground">{quote.lines.map((l) => `${l.item.name}${l.qty > 1 ? ` ×${l.qty}` : ""}`).join(", ")}</strong> · est. {quoteEstimate(quote)}
+                    </p>
+                  )}
+                  {plan && !hasQuote && (
                     <p className="mt-1 text-sm text-muted-foreground">
                       Package: <strong className="text-foreground">{plan}</strong>{" "}
                       <button type="button" onClick={() => setPlan("")} className="ml-1 underline underline-offset-2 hover:text-foreground">

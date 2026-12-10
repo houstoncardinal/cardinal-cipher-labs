@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate, useParams } from "react-router-dom";
 import { ServicePageLayout } from "@/components/services/ServicePageLayout";
+import { GraphicDesignPage } from "@/components/services/GraphicDesignPage";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { HoustonClassicLayout, IndustryClassicLayout } from "@/components/services/ClassicLandingLayouts";
 import { services } from "@/lib/services-catalog";
@@ -86,7 +87,9 @@ function AdminLoading() {
 function ServiceBySlug() {
   const { slug } = useParams();
   const service = services.find((s) => s.slug === slug);
-  return service ? <ServicePageLayout service={service} /> : <NotFound />;
+  if (!service) return <NotFound />;
+  // À la carte services get the visual price-list page
+  return service.menu ? <GraphicDesignPage service={service} /> : <ServicePageLayout service={service} />;
 }
 
 export function AppRoutes() {

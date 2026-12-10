@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useLocation } from "react-router-dom";
 import { services } from "@/lib/services-catalog";
@@ -29,7 +30,9 @@ const faqs = [
 
 export default function ContactPage() {
   const { search } = useLocation();
-  const selected = services.find((s) => s.slug === new URLSearchParams(search).get("service"));
+  // Read the link after mount: the pre-rendered page has no query string, so the first render must match it
+  const [selected, setSelected] = useState<(typeof services)[number] | undefined>();
+  useEffect(() => setSelected(services.find((s) => s.slug === new URLSearchParams(search).get("service"))), [search]);
   const schemas = [
     generateWebPageSchema({
       type: "ContactPage",
