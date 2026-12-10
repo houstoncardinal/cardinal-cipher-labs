@@ -11,14 +11,15 @@ import { articles } from "./blog-data";
 
 /** Exact paths. Checked before the page families below. */
 const PAGES: Record<string, string> = {
-  "/": "2026-11-18",
-  "/services": "2026-10-29",
+  "/": "2026-12-10",
+  "/services": "2026-12-10",
+  "/services/graphic-design": "2026-12-10",
   "/about": "2026-12-09",
-  "/about/hunain-qureshi": "2026-12-09",
+  "/about/hunain-qureshi": "2026-12-10",
   "/portfolio": "2026-10-29",
   "/contact": "2026-10-30",
   "/careers": "2026-10-30",
-  "/pricing": "2026-12-09",
+  "/pricing": "2026-12-10",
   "/website-cost-calculator": "2026-11-25",
   "/review": "2026-11-25",
   "/privacy-policy": "2026-11-30",

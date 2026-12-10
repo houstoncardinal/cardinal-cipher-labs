@@ -53,8 +53,8 @@ export const disciplines: Discipline[] = [
     icon: PenTool,
     title: "Graphic design",
     body: "Brand identity and interface design that make the site and the app feel like the same company, from the logo to the last button on the screen.",
-    covers: ["Logos & brand systems", "UX/UI design", "Marketing graphics"],
-    href: "/services/brand-identity",
+    covers: ["Logos & brand systems", "Flyers, brochures & ads", "UX/UI design"],
+    href: "/services/graphic-design",
     cta: "Graphic design",
   },
 ];
