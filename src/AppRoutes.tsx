@@ -40,6 +40,11 @@ const AdminServices = lazy(() => import("./pages/admin/Services").then((m) => ({
 const AdminVisitors = lazy(() => import("./pages/admin/Visitors").then((m) => ({ default: m.AdminVisitors })));
 const AdminGrowth = lazy(() => import("./pages/admin/Growth").then((m) => ({ default: m.AdminGrowth })));
 const AdminAnalytics = lazy(() => import("./pages/admin/Analytics").then((m) => ({ default: m.AdminAnalytics })));
+const AdminInsights = lazy(() => import("./pages/admin/Insights").then((m) => ({ default: m.AdminInsights })));
+const AdminSearchPerformance = lazy(() => import("./pages/admin/SearchPerformance").then((m) => ({ default: m.AdminSearchPerformance })));
+const AdminTraffic = lazy(() => import("./pages/admin/Traffic").then((m) => ({ default: m.AdminTraffic })));
+const AdminSiteHealth = lazy(() => import("./pages/admin/SiteHealth").then((m) => ({ default: m.AdminSiteHealth })));
+const AdminConnections = lazy(() => import("./pages/admin/Connections").then((m) => ({ default: m.AdminConnections })));
 const AdminLayout = lazy(() => import("@/components/admin/AdminLayout").then((m) => ({ default: m.AdminLayout })));
 
 /** Hand-built pages. Service, landing, case-study and blog pages come from their data files. */
@@ -118,6 +123,11 @@ export function AppRoutes() {
         <Route path="services" element={<AdminServices />} />
         <Route path="analytics" element={<AdminAnalytics />} />
         <Route path="growth" element={<AdminGrowth />} />
+        <Route path="insights" element={<AdminInsights />} />
+        <Route path="search" element={<AdminSearchPerformance />} />
+        <Route path="traffic" element={<AdminTraffic />} />
+        <Route path="site-health" element={<AdminSiteHealth />} />
+        <Route path="connections" element={<AdminConnections />} />
         <Route path="clients" element={<AdminClients />} />
         <Route path="projects" element={<AdminProjects />} />
         <Route path="documents" element={<AdminDocuments />} />

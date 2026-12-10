@@ -5,6 +5,11 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Activity,
   BarChart3,
+  Code2,
+  HeartPulse,
+  Lightbulb,
+  LineChart,
+  Plug,
   ExternalLink,
   FileText,
   FolderKanban,
@@ -25,7 +30,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { ThemeToggle } from '@/components/site/ThemeToggle';
 import { cn } from '@/lib/utils';
 
-type NavItem = { name: string; href: string; icon: LucideIcon; badge?: 'newLeads' };
+type NavItem = { name: string; href: string; icon: LucideIcon; badge?: 'newLeads' | 'urgentInsights' };
 const NAV: { section: string; items: NavItem[] }[] = [
   { section: 'Overview', items: [{ name: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard }] },
   {
@@ -35,6 +40,16 @@ const NAV: { section: string; items: NavItem[] }[] = [
       { name: 'Visitors', href: '/admin/visitors', icon: Radar },
       { name: 'Clients', href: '/admin/clients', icon: Users },
       { name: 'Projects', href: '/admin/projects', icon: FolderKanban },
+    ],
+  },
+  {
+    section: 'Intelligence',
+    items: [
+      { name: 'Insights', href: '/admin/insights', icon: Lightbulb, badge: 'urgentInsights' },
+      { name: 'Search performance', href: '/admin/search', icon: Search },
+      { name: 'Website traffic', href: '/admin/traffic', icon: LineChart },
+      { name: 'Site health', href: '/admin/site-health', icon: HeartPulse },
+      { name: 'Connections', href: '/admin/connections', icon: Plug },
     ],
   },
   {
@@ -50,7 +65,7 @@ const NAV: { section: string; items: NavItem[] }[] = [
     items: [
       { name: 'Documents', href: '/admin/documents', icon: FileText },
       { name: 'Activity', href: '/admin/activity', icon: Activity },
-      { name: 'SEO schemas', href: '/admin/seo-schemas', icon: Search },
+      { name: 'SEO schemas', href: '/admin/seo-schemas', icon: Code2 },
     ],
   },
 ];
@@ -68,9 +83,27 @@ function useNewLeadCount() {
   });
 }
 
+function useUrgentInsights() {
+  return useQuery({
+    queryKey: ['seo', 'urgent-count'],
+    queryFn: async () => {
+      const { count, error } = await supabase
+        .from('seo_insights')
+        .select('id', { count: 'exact', head: true })
+        .eq('status', 'open')
+        .eq('category', 'problem')
+        .in('severity', ['critical', 'high']);
+      if (error) return 0;
+      return count ?? 0;
+    },
+    refetchInterval: 5 * 60_000,
+  });
+}
+
 function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const location = useLocation();
   const { data: newLeads = 0 } = useNewLeadCount();
+  const { data: urgent = 0 } = useUrgentInsights();
   return (
     <div className="flex h-full flex-col">
       <Link to="/admin/dashboard" onClick={onNavigate} className="flex h-16 items-center gap-3 border-b border-border px-5">
@@ -97,6 +130,9 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                       {active && <span className="absolute inset-y-1 left-0 w-0.5 bg-primary" />}
                       <item.icon className={cn('h-4 w-4', active && 'text-primary')} />
                       <span className="flex-1">{item.name}</span>
+                      {item.badge === 'urgentInsights' && urgent > 0 && (
+                        <span className="min-w-5 rounded-full bg-amber-500 px-1.5 py-0.5 text-center text-[10px] font-bold text-white">{urgent}</span>
+                      )}
                       {item.badge === 'newLeads' && newLeads > 0 && (
                         <span className="min-w-5 rounded-full bg-primary px-1.5 py-0.5 text-center text-[10px] font-bold text-primary-foreground">{newLeads}</span>
                       )}

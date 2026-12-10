@@ -175,6 +175,49 @@ export type Database = {
           },
         ]
       }
+      google_connection: {
+        Row: {
+          connected_at: string
+          ga4_property: string | null
+          ga4_property_name: string | null
+          google_email: string | null
+          gsc_site: string | null
+          id: number
+          last_sync_at: string | null
+          last_sync_error: string | null
+          last_sync_status: string | null
+          refresh_token_enc: string
+          scopes: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          connected_at?: string
+          ga4_property?: string | null
+          ga4_property_name?: string | null
+          google_email?: string | null
+          gsc_site?: string | null
+          id?: number
+          last_sync_at?: string | null
+          last_sync_error?: string | null
+          last_sync_status?: string | null
+          refresh_token_enc: string
+          scopes?: string | null
+        }
+        Update: {
+          connected_at?: string
+          ga4_property?: string | null
+          ga4_property_name?: string | null
+          google_email?: string | null
+          gsc_site?: string | null
+          id?: number
+          last_sync_at?: string | null
+          last_sync_error?: string | null
+          last_sync_status?: string | null
+          refresh_token_enc?: string
+          scopes?: string | null
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           best_time: string | null
@@ -418,6 +461,142 @@ export type Database = {
           },
         ]
       }
+      seo_insights: {
+        Row: {
+          active: boolean
+          category: string
+          detail: string | null
+          first_seen_at: string
+          fix: NonNullable<Json>
+          id: string
+          impact: number | null
+          key: string
+          kind: string
+          last_seen_at: string
+          metrics: NonNullable<Json>
+          notes: string | null
+          page: string | null
+          query: string | null
+          resolved_at: string | null
+          severity: string
+          source: string
+          status: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          category: string
+          detail?: string | null
+          first_seen_at?: string
+          fix?: NonNullable<Json>
+          id?: string
+          impact?: number | null
+          key: string
+          kind: string
+          last_seen_at?: string
+          metrics?: NonNullable<Json>
+          notes?: string | null
+          page?: string | null
+          query?: string | null
+          resolved_at?: string | null
+          severity: string
+          source: string
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          category?: string
+          detail?: string | null
+          first_seen_at?: string
+          fix?: NonNullable<Json>
+          id?: string
+          impact?: number | null
+          key?: string
+          kind?: string
+          last_seen_at?: string
+          metrics?: NonNullable<Json>
+          notes?: string | null
+          page?: string | null
+          query?: string | null
+          resolved_at?: string | null
+          severity?: string
+          source?: string
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      seo_keywords: {
+        Row: {
+          created_at: string
+          keyword: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          keyword: string
+        }
+        Update: {
+          created_at?: string
+          keyword?: string
+        }
+        Relationships: []
+      }
+      seo_metrics_daily: {
+        Row: {
+          date: string
+          metrics: NonNullable<Json>
+          source: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          date: string
+          metrics: NonNullable<Json>
+          source: string
+          updated_at?: string
+        }
+        Update: {
+          date?: string
+          metrics?: NonNullable<Json>
+          source?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      seo_snapshots: {
+        Row: {
+          created_at: string
+          data: NonNullable<Json>
+          id: string
+          period_end: string | null
+          period_start: string | null
+          source: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          data: NonNullable<Json>
+          id?: string
+          period_end?: string | null
+          period_start?: string | null
+          source: string
+        }
+        Update: {
+          created_at?: string
+          data?: NonNullable<Json>
+          id?: string
+          period_end?: string | null
+          period_start?: string | null
+          source?: string
+        }
+        Relationships: []
+      }
       visitors: {
         Row: {
           browser: string | null
@@ -552,6 +731,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      apply_seo_insights: {
+        Args: { p_items: Json; p_source: string }
+        Returns: number
+      }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       prune_page_views: { Args: Record<PropertyKey, never>; Returns: undefined }
       track_pageview: {
