@@ -1,5 +1,9 @@
-// Generates a unique 1200×630 share image (and article cover) for every blog post:
-//   public/blog/covers/<slug>.jpg
+// Generates a unique share image (and article cover) for every blog post, plus the three aspect
+// ratios Google's Article guidelines ask for in structured data (16:9, 4:3 and 1:1):
+//   public/blog/covers/<slug>.jpg         1200×630  (Open Graph share image, article cover)
+//   public/blog/covers/<slug>-16x9.jpg    1200×675
+//   public/blog/covers/<slug>-4x3.jpg     1200×900
+//   public/blog/covers/<slug>-1x1.jpg     1200×1200
 // Uses each article's `cover` (headline + motif) from src/lib/blog-data.ts.
 //
 // Needs Playwright and Google Chrome:
@@ -111,31 +115,42 @@ const motifs = {
 const fallbackMotif = { news: "rank", websites: "chart", seo: "rank", growth: "chart", "ai-technology": "spark", industry: "shield" };
 const escapeHtml = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-function html(a) {
+/** Output formats. `stacked` puts the graphic above the headline (square). */
+const FORMATS = [
+  { suffix: "", width: 1200, height: 630 },
+  { suffix: "-16x9", width: 1200, height: 675 },
+  { suffix: "-4x3", width: 1200, height: 900 },
+  { suffix: "-1x1", width: 1200, height: 1200, stacked: true },
+];
+
+function html(a, { width, height, stacked = false }) {
   const kicker = a.cover?.kicker ?? a.seoTitle ?? a.title;
   const words = kicker.split(" ");
   const cut = Math.max(1, words.length - 2);
   const headline = `${escapeHtml(words.slice(0, cut).join(" "))} <span>${escapeHtml(words.slice(cut).join(" "))}</span>`;
-  const size = kicker.length > 38 ? 58 : kicker.length > 28 ? 66 : 74;
+  const base = kicker.length > 38 ? 58 : kicker.length > 28 ? 66 : 74;
+  const size = stacked ? Math.round(base * 1.3) : height >= 900 ? Math.round(base * 1.12) : base;
+  const art = stacked ? 560 : height >= 900 ? 460 : 400;
+  const textWidth = stacked ? 1040 : 640;
   const motif = motifs[a.cover?.motif ?? fallbackMotif[a.pillar] ?? "chart"]();
   return `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Inter+Tight:wght@600;700&display=block" rel="stylesheet">
 <style>
   *{margin:0;box-sizing:border-box}
-  body{width:1200px;height:630px;overflow:hidden;background:${C.ink};font-family:Inter,system-ui,sans-serif;color:#fff;position:relative}
+  body{width:${width}px;height:${height}px;overflow:hidden;background:${C.ink};font-family:Inter,system-ui,sans-serif;color:#fff;position:relative}
   .grid{position:absolute;inset:0;background-image:linear-gradient(${C.line} 1px,transparent 1px),linear-gradient(90deg,${C.line} 1px,transparent 1px);background-size:60px 60px;opacity:.35;mask-image:radial-gradient(ellipse at 75% 50%,#000 20%,transparent 75%)}
   .glow{position:absolute;right:-160px;bottom:-200px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(226,71,93,.38),transparent 62%)}
   .bar{position:absolute;left:0;top:0;bottom:0;width:10px;background:${C.crimson}}
   .wrap{position:absolute;inset:0;padding:64px 72px;display:flex;flex-direction:column}
-  .top{display:flex;align-items:center;justify-content:space-between;width:640px}
+  .top{display:flex;align-items:center;justify-content:space-between;width:${textWidth}px}
   .logo{height:34px}
   .cat{font-size:15px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:${C.crimson};display:flex;align-items:center;gap:14px}
   .cat:before{content:"";width:34px;height:2px;background:${C.crimson}}
-  h1{margin-top:auto;width:640px;font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:${size}px;line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+  h1{margin-top:auto;width:${textWidth}px;font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:${size}px;line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
   h1 span{color:${C.crimson}}
   .by{margin-top:34px;font-size:19px;color:${C.soft};font-weight:500}
   .by b{color:#fff;font-weight:600}
-  svg{position:absolute;right:56px;top:115px;width:400px;height:400px}
+  svg{position:absolute;right:${stacked ? 90 : 56}px;top:${stacked ? 150 : Math.round((height - art) / 2) + 10}px;width:${art}px;height:${art}px}
 </style></head><body>
 <div class="grid"></div><div class="glow"></div><div class="bar"></div>
 <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">${motif}</svg>
@@ -149,14 +164,17 @@ function html(a) {
 const only = new Set(process.argv.slice(2));
 const { chromium } = await loadPlaywright();
 const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL ?? "chrome" });
-const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+const page = await browser.newPage();
 let n = 0;
 for (const a of articles) {
   if (only.size && !only.has(a.slug)) continue;
-  await page.setContent(html(a), { waitUntil: "networkidle" });
-  await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: path.join(outDir, `${a.slug}.jpg`), type: "jpeg", quality: 86 });
-  n++;
+  for (const f of FORMATS) {
+    await page.setViewportSize({ width: f.width, height: f.height });
+    await page.setContent(html(a, f), { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: path.join(outDir, `${a.slug}${f.suffix}.jpg`), type: "jpeg", quality: f.suffix ? 84 : 86 });
+    n++;
+  }
 }
 await browser.close();
 console.log(`blog-covers: ${n} images written to public/blog/covers/`);

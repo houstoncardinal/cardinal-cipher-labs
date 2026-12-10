@@ -15,6 +15,9 @@ export { caseStudies } from "./lib/case-studies";
 export { articles } from "./lib/blog-data";
 export { homeFaqs } from "./lib/home-faqs";
 export { siteConfig } from "./lib/seo-config";
+export { pageUpdated } from "./lib/page-dates";
+/** Await before render(url): loads anything the page renders from on-demand modules (blog text). */
+export { preloadForPath as preload } from "./lib/blog-content";
 
 export function render(url: string) {
   const helmetContext: { helmet?: HelmetServerState } = {};

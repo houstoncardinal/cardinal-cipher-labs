@@ -4,7 +4,6 @@ import { Footer } from "@/components/layout/Footer";
 import { SEOHead } from "@/components/SEOHead";
 import { siteConfig } from "@/lib/seo-config";
 import { 
-  generateOrganizationSchema, 
   generateWebPageSchema, 
   generateBreadcrumbSchema 
 } from "@/lib/schema-generators";
@@ -34,7 +33,6 @@ function RichText({ content }: { content: string }) {
 
 export default function PrivacyPolicy() {
   const schemas = [
-    generateOrganizationSchema(),
     generateWebPageSchema({
       name: "Privacy Policy",
       description: "Cardinal Consulting's privacy policy outlines how we collect, use, and protect your personal information when you use our services.",

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { serviceAreaCities, siteConfig } from "@/lib/seo-config";
+import { siteConfig } from "@/lib/seo-config";
 import { ArrowRight } from "lucide-react";
 import { Logo } from "@/components/layout/Header";
 import { services } from "@/lib/services-catalog";
@@ -72,7 +72,7 @@ export function Footer({ showCta = true }: { showCta?: boolean }) {
               <a href={siteConfig.links.instagram} target="_blank" rel="noopener noreferrer me" className="text-ink-foreground/80 hover:text-ink-foreground">Instagram</a>
             </p>
             <p className="mt-6 max-w-xs text-xs leading-relaxed text-ink-muted">
-              Serving {serviceAreaCities.slice(0, -1).join(", ")} and {serviceAreaCities[serviceAreaCities.length - 1]}, plus clients nationwide.
+              Serving greater Houston, plus clients nationwide.
             </p>
           </div>
           <Column title="Services" links={services.map((s) => ({ label: s.name, href: s.path }))} />

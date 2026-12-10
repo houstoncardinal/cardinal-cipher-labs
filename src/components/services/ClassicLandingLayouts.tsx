@@ -18,6 +18,7 @@ import { industries } from "@/lib/industries";
 import { faqSchema, webPageSchema, houstonAreaServed, HOUSTON_ENTITY, WEB_DESIGN_ENTITY } from "@/lib/site-schema";
 import { contactHref, rememberService } from "@/lib/contact-intent";
 import { houstonLinks, type LandingPage } from "@/lib/landing-pages";
+import { startPageFor } from "@/lib/start-pages";
 import { cn } from "@/lib/utils";
 import { CardinalMark } from "@/components/site/CardinalMark";
 
@@ -158,6 +159,7 @@ export function LandingLayout({ page }: { page: LandingPage }) {
   const Icon = pageIcon(page);
   const related = page.related.map(getService);
   const work = getCaseStudies(page.caseStudies ?? []);
+  const startPage = startPageFor(page.primaryService);
   const houston = page.kind === "houston";
   const siblings = houston
     ? houstonLinks.filter((l) => l.href !== page.path)
@@ -462,6 +464,13 @@ export function LandingLayout({ page }: { page: LandingPage }) {
                   Estimate your website cost
                 </Link>
               </div>
+              {startPage && (
+                <p className="mt-5 text-center text-sm">
+                  <Link to={startPage.path} className="inline-flex items-center gap-1.5 font-semibold text-brand-600 hover:text-brand-700">
+                    New to Cardinal? See exactly how getting started works <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </p>
+              )}
             </Container>
           </section>
 
@@ -488,7 +497,7 @@ export function LandingLayout({ page }: { page: LandingPage }) {
                   <blockquote className="mt-6 border-l-2 border-brand-600 pl-5 font-display text-xl leading-snug text-gray-900">“{founder.quote}”</blockquote>
                   <p className="mt-3 text-sm text-gray-500">{founder.name} · {founder.role}</p>
                   <Link to={FOUNDER_PATH} className="mt-6 inline-flex items-center gap-1.5 font-semibold text-brand-600 hover:text-brand-700">
-                    Read Hunain's story <ArrowRight className="h-4 w-4" />
+                    More about Hunain <ArrowRight className="h-4 w-4" />
                   </Link>
                 </motion.div>
               </Container>
@@ -538,7 +547,9 @@ export function LandingLayout({ page }: { page: LandingPage }) {
           </section>
 
           {/* ── AREAS (Houston pages) ────────────────────────────────────── */}
-          {page.neighborhoods && (
+          {/* The full area list lives on the hub (/houston-web-design) only: repeating the same list
+              of places on every page reads as keyword stuffing under Google's spam policies. */}
+          {page.kind === "houston" && (
             <section className="py-12 lg:py-16">
               <Container className="grid gap-6 lg:grid-cols-[1fr_2fr] lg:items-center lg:gap-16">
                 <div>
@@ -552,11 +563,17 @@ export function LandingLayout({ page }: { page: LandingPage }) {
                   </address>
                 </div>
                 <div>
-                  <div className="flex flex-wrap gap-2">
-                    {page.neighborhoods.map((n) => (
-                      <span key={n} className="rounded-full border border-gray-200 px-3.5 py-1.5 text-sm text-gray-700 transition-colors hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700">{n}</span>
-                    ))}
-                  </div>
+                  {page.neighborhoods ? (
+                    <div className="flex flex-wrap gap-2">
+                      {page.neighborhoods.map((n) => (
+                        <span key={n} className="rounded-full border border-gray-200 px-3.5 py-1.5 text-sm text-gray-700 transition-colors hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700">{n}</span>
+                      ))}
+                    </div>
+                  ) : (
+                    <Link to="/houston-web-design" className="inline-flex items-center gap-1.5 font-semibold text-brand-600 hover:text-brand-700">
+                      Houston web design: where we work and how we meet clients <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  )}
                   {page.path === "/houston-web-design" && (
                     <div className="mt-6 overflow-hidden rounded-2xl border border-gray-100">
                       <iframe

@@ -1,115 +1,68 @@
-// Hunain Qureshi's story, in his own words. Used by the founder page (/about/hunain-qureshi),
-// the homepage spotlight, the About page, and blog author bios.
+// Hunain Qureshi's professional profile. Used by the founder page (/about/hunain-qureshi),
+// the About page, the Houston landing pages and blog author bios.
+import { Code2, PenTool, Server, Smartphone, type LucideIcon } from "lucide-react";
 
 export const FOUNDER_PATH = "/about/hunain-qureshi";
 
 export const founder = {
   name: "Hunain Qureshi",
   role: "Founder & CEO, Cardinal Consulting",
-  /** Add a portrait at public/team/hunain-qureshi.jpg and set this to "/team/hunain-qureshi.jpg" */
   photo: "/team/hunain-qureshi.jpg" as string | undefined,
-  tagline: "A kid from Abu Dhabi who chased fireflies, grew up with the internet, and never stopped building.",
+  /** One line under the name on the founder page */
+  headline: "Hunain builds systems for businesses: the applications that run the work, the virtual infrastructure they run on, and the design that makes it all feel like one company.",
+  /** Author box, landing pages, structured data */
   shortBio:
-    "Hunain Qureshi grew up online. He was a professional Counter-Strike player at 13, built PCs and hosted game servers as a teenager, and taught himself design before founding Cardinal Consulting in Houston in 2020.",
+    "Hunain Qureshi founded Cardinal Consulting in Houston in 2020. He builds systems for businesses: custom web and mobile applications, the virtualized infrastructure they run on, and the graphic design that ties them together.",
   facts: [
-    { label: "Born", value: "January 14, 1991" },
-    { label: "Roots", value: "Abu Dhabi → New York → Houston" },
-    { label: "Pro gamer", value: "Counter-Strike at 13" },
+    { label: "Based in", value: "Houston, TX" },
     { label: "Founded", value: "Cardinal Consulting, 2020" },
+    { label: "Focus", value: "Systems & applications" },
   ],
-  quote: "I used to design buttons in Photoshop and wish they were clickable. Now I build the whole thing.",
+  quote: "Most businesses don't need another tool. They need one system that brings customers in, runs the work and keeps running.",
 };
 
-export type Chapter = { id: string; marker: string; place: string; title: string; body: string; motif: "dream" | "fireflies" | "road" | "web" | "game" | "build" | "paint" | "click" };
+export type Discipline = { icon: LucideIcon; title: string; body: string; covers: string[]; href: string; cta: string };
 
-export const chapters: Chapter[] = [
+/** The four disciplines, designed and built as one system. */
+export const disciplines: Discipline[] = [
   {
-    id: "abu-dhabi",
-    marker: "The beginning",
-    place: "Abu Dhabi",
-    title: "A kid from Abu Dhabi with big dreams",
-    motif: "dream",
-    body: `My story starts in Abu Dhabi. We didn't have much growing up, but my parents always found a way to support us. Whatever we were missing in money, they made up for in sacrifice.
-
-That's the first thing I ever learned about building something: you find a way.`,
+    icon: Code2,
+    title: "Systems",
+    body: "Connected business systems with the website at the front: lead capture, CRM, booking and the integrations and automations that move data between them.",
+    covers: ["Custom websites & platforms", "Integrations & automation", "Technical SEO"],
+    href: "/services/web-development",
+    cta: "Web development",
   },
   {
-    id: "new-york",
-    marker: "Early years",
-    place: "New York",
-    title: "Four brothers in a closet",
-    motif: "fireflies",
-    body: `At one point we lived in a one-bedroom apartment in New York. Four of us brothers slept in side-by-side bunk beds in a room that was technically a closet. I still remember hiding whenever the landlord stopped by, I think so my parents wouldn't be fined for having too many people in the apartment.
-
-It was an odd way to grow up, but even then my brain was vividly artistic. I remember watching fireflies at night and feeling pulled in by their color and light. I didn't have the words for it yet, but that was the first time I felt drawn to making things glow.`,
+    icon: Smartphone,
+    title: "Applications",
+    body: "Web and mobile applications that run the work: client portals, dashboards, scheduling and internal tools that replace spreadsheets and manual steps.",
+    covers: ["iOS, Android & web apps", "Portals & dashboards", "Internal tools"],
+    href: "/services/mobile-apps",
+    cta: "App development",
   },
   {
-    id: "houston",
-    marker: "Around 1995",
-    place: "The road to Houston",
-    title: "A white minivan to Houston",
-    motif: "road",
-    body: `When I was about four, we packed into a white minivan and drove to Houston to start a new life, where my mom's brother had already settled. We got an apartment, I met my cousins, and we all became close.
-
-Houston became home.`,
+    icon: Server,
+    title: "Virtualization",
+    body: "The environments those systems run on: virtual servers, containers and cloud hosting, set up to be secure, backed up and easy to scale.",
+    covers: ["Virtual machines & containers", "Cloud hosting & migration", "Backups, monitoring & security"],
+    href: "/services/technical-consulting",
+    cta: "Cloud & infrastructure",
   },
   {
-    id: "internet",
-    marker: "The dial-up years",
-    place: "Born with the web",
-    title: "An internet baby",
-    motif: "web",
-    body: `I was born on January 14, 1991, the same year the World Wide Web opened up to the world. I like to think we grew up together. I was a vibrant kid with a spiritual, creative streak and a mind that always felt switched on. I recorded my first song when I was four years old.
-
-My life was the internet. I remember sitting at an old box computer, listening to AOL dial up, and signing on to explore pages, chat rooms, and games. Every page felt like a door, and I wanted to open all of them.`,
-  },
-  {
-    id: "counter-strike",
-    marker: "Age 13",
-    place: "Counter-Strike",
-    title: "A professional gamer at 13",
-    motif: "game",
-    body: `As I grew, I went deep into gaming. At 13 I became a professional Counter-Strike player, competing with and against some of the best teams in the world. I met amazing people in that world, and some of them are now very successful entrepreneurs.
-
-It was a wild time to be online. Bitcoin's white paper came out on Halloween 2008, and the people around me were exactly the kind who paid attention to things like that.`,
-  },
-  {
-    id: "builder",
-    marker: "Teenage years",
-    place: "Under the hood",
-    title: "Not just playing the game",
-    motif: "build",
-    body: `I got deep into technology: building computers and upgrading every part I could so I could play better. Then playing wasn't enough. I started customizing the games themselves, and eventually hosting the servers they were played on.
-
-My brain just didn't work the normal way. I needed to know how everything worked underneath, and then I needed to make it better.`,
-  },
-  {
-    id: "creator",
-    marker: "The creator",
-    place: "Paint & Photoshop",
-    title: "Fireworks in Microsoft Paint",
-    motif: "paint",
-    body: `Along the way I drifted into art. I used to paint fireworks and random scenes in old Microsoft Paint. That was the start of it. From there I moved into graphic design, because I was always a creator.
-
-I remember designing flat buttons and boxes in Photoshop and wishing I could click them and have them actually go somewhere.`,
-  },
-  {
-    id: "today",
-    marker: "Today",
-    place: "Cardinal Consulting",
-    title: "Now they click",
-    motif: "click",
-    body: `Today I build what that kid was wishing for: advanced websites with 100+ pages, interactive elements, hover animations, 3D graphics, and bold use of color, plus video games of my own.
-
-In 2020 I founded Cardinal Consulting in Houston to bring that same obsession to businesses. Every site we build carries a little of the closet bedroom, the fireflies, the dial-up tone, and the game servers that got me here.`,
+    icon: PenTool,
+    title: "Graphic design",
+    body: "Brand identity and interface design that make the site and the app feel like the same company, from the logo to the last button on the screen.",
+    covers: ["Logos & brand systems", "UX/UI design", "Marketing graphics"],
+    href: "/services/brand-identity",
+    cta: "Graphic design",
   },
 ];
 
-/** What the story means for clients. */
-export const difference = [
-  { title: "Raised on the internet", body: "I've been online since dial-up. I know how people actually browse, click, and decide, because I've been doing it my whole life." },
-  { title: "A gamer's standard for speed", body: "Competitive gaming teaches you that milliseconds matter. We build fast sites and treat lag like a bug." },
-  { title: "A builder, not a reseller", body: "I built PCs and hosted servers before I built websites. We engineer custom work instead of reselling templates." },
-  { title: "An artist's eye", body: "Fireflies, fireworks, and Photoshop buttons made me obsessed with color, light, and motion. It's why our work feels alive." },
-  { title: "My parents' work ethic", body: "They always found a way, and so do we: fixed prices in writing, honest advice, and a reply to every inquiry within 24 hours." },
+/** How he runs a build. */
+export const principles = [
+  { title: "Systems before screens", body: "Every project starts by mapping how customers find you, what they do next and what your team does after. The design follows the system." },
+  { title: "One build, one team", body: "Design, development and infrastructure happen side by side, so what you approve is what ships, with nothing lost between vendors." },
+  { title: "Fixed scope, in writing", body: "Price, deliverables and timeline are agreed before work begins. You always know what you're getting and when." },
+  { title: "Built to keep working", body: "Maintainable code on secure, monitored, backed-up infrastructure, so the system keeps running and growing long after launch." },
 ];

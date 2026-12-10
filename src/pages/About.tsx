@@ -45,6 +45,34 @@ const standards = [
   { title: "OWASP security practices", description: "Secure coding, encryption in transit and at rest, and hardened infrastructure by default." },
 ];
 
+/** Who writes our content, how it's made and why: linked from every article's author box. */
+const contentStandards = [
+  {
+    title: "Who writes it",
+    body: "Articles are published under Hunain Qureshi's name. He chooses every topic from questions clients actually ask, and approves each article before it goes live.",
+  },
+  {
+    title: "How we use AI",
+    body: "We use AI tools to help research, outline and draft some articles, the same way we use them in client work. A person edits every draft, checks its facts against the cited sources and signs off before it's published.",
+  },
+  {
+    title: "Sources and prices",
+    body: "Every statistic links to its source, listed at the end of the article. Prices quoted in articles come from our published pricing, so they match what you'd pay.",
+  },
+  {
+    title: "Nothing invented",
+    body: "We don't publish made-up clients, results, reviews or credentials. Case studies describe real projects, and regulated topics like legal ethics and health privacy stay general and point you to your own advisors.",
+  },
+  {
+    title: "Honest dates",
+    body: "Each article shows when it was published and, if it changed in a meaningful way, when it was last updated. We don't change dates to make old pages look new.",
+  },
+  {
+    title: "Why we publish",
+    body: "To answer the questions Houston businesses ask us before they hire anyone, so you can make a good decision whether or not you work with us.",
+  },
+];
+
 export default function About() {
   const founder = siteConfig.team[0];
   const schemas = [
@@ -110,18 +138,18 @@ export default function About() {
           </section>
 
           {/* Founder story callout */}
-          <section className="border-b border-border" aria-label="Founder's story">
+          <section className="border-b border-border" aria-label="Our founder">
             <Container className="py-10 lg:py-12">
               <Link to={FOUNDER_PATH} className="group flex flex-col gap-6 sm:flex-row sm:items-center">
                 {founderStory.photo && (
                   <img src={founderStory.photo} alt="" width={96} height={96} loading="lazy" className="h-20 w-20 shrink-0 rounded-full object-cover ring-4 ring-primary/15 transition-shadow group-hover:ring-primary/40 lg:h-24 lg:w-24" />
                 )}
                 <div className="flex-1">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Founder's story</p>
-                  <p className="mt-2 font-display text-2xl leading-snug text-foreground md:text-3xl">From a closet bedroom in New York to pro Counter-Strike at 13 to Cardinal Consulting.</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Our founder</p>
+                  <p className="mt-2 font-display text-2xl leading-snug text-foreground md:text-3xl">Hunain Qureshi builds systems for businesses: applications, virtualized infrastructure and graphic design.</p>
                 </div>
                 <span className="inline-flex h-12 shrink-0 items-center gap-2 self-start bg-ink px-6 font-semibold text-ink-foreground transition-colors group-hover:bg-primary sm:self-auto">
-                  Read Hunain's story <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  Meet Hunain <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </span>
               </Link>
             </Container>
@@ -164,7 +192,7 @@ export default function About() {
                 <p className="text-muted-foreground">{founder.role}</p>
                 <p className="mt-5 leading-relaxed text-text-secondary">{founderStory.shortBio}</p>
                 <Link to={FOUNDER_PATH} className="mt-5 inline-flex items-center gap-1.5 font-semibold text-primary hover:underline">
-                  Read Hunain's story <ArrowRight className="h-4 w-4" />
+                  Meet Hunain <ArrowRight className="h-4 w-4" />
                 </Link>
                 <ul className="mt-6 space-y-2 border-t border-border pt-6">
                   {founder.credentials.map((c) => (
@@ -246,6 +274,24 @@ export default function About() {
                   </motion.div>
                 ))}
               </div>
+            </Container>
+          </section>
+
+          {/* How we create content: Google's "Who, How and Why" (creating helpful content), incl. AI disclosure */}
+          <section id="how-we-work" className="scroll-mt-24 border-t border-border py-16 lg:py-24" aria-labelledby="how-we-work-title">
+            <Container className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Editorial standards</p>
+                <h2 id="how-we-work-title" className="mt-3 font-display text-3xl leading-tight text-foreground md:text-4xl">How we create our content, and how we use AI</h2>
+              </div>
+              <dl className="grid gap-8 sm:grid-cols-2">
+                {contentStandards.map((s) => (
+                  <div key={s.title} className="border-t border-border pt-5">
+                    <dt className="font-semibold text-foreground">{s.title}</dt>
+                    <dd className="mt-2 leading-relaxed text-muted-foreground">{s.body}</dd>
+                  </div>
+                ))}
+              </dl>
             </Container>
           </section>
 

@@ -17,7 +17,7 @@ globalThis.localStorage ??= memoryStorage;
 globalThis.sessionStorage ??= memoryStorage;
 
 const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-const { render, publicPaths, noindexPaths, redirects, services, landingPages, startPages, caseStudies, articles, homeFaqs, siteConfig } = await import(
+const { render, publicPaths, noindexPaths, redirects, services, landingPages, startPages, caseStudies, articles, homeFaqs, siteConfig, pageUpdated, preload } = await import(
   pathToFileURL(path.join(root, "dist-ssr", "entry-server.js")).href
 );
 // One canonical origin for canonicals, sitemaps and llms.txt (siteConfig.url in src/lib/seo-config.ts).
@@ -44,6 +44,7 @@ for (const url of [...new Set(publicPaths)]) {
   const file = outFile(url);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   try {
+    await preload(url);
     fs.writeFileSync(file, page(url));
     ok++;
   } catch (err) {
@@ -56,13 +57,12 @@ for (const url of [...new Set(publicPaths)]) {
 // Real 404 page (Netlify serves dist/404.html with a 404 status for unknown URLs)
 fs.writeFileSync(path.join(dist, "404.html"), page("/__404__"));
 
-// sitemap.xml — indexable pages only. Blog posts carry their publish date; case studies list
-// their screenshots (image sitemap) so the work can surface in image search.
-const today = new Date().toISOString().slice(0, 10);
-const priority = (u) => (u === "/" ? "1.0" : /^\/services(\/|$)/.test(u) ? "0.9" : /^\/(portfolio|about|contact|pricing|start)/.test(u) ? "0.8" : "0.7");
+// sitemap.xml — indexable pages only. <lastmod> is each page's real last meaningful update
+// (src/lib/page-dates.ts), never the build date: Google ignores lastmod it can't trust. No
+// <priority>/<changefreq> (Google ignores both) and no <image:title> (deprecated). Case studies
+// list their screenshots (image sitemap) so the work can surface in image search.
 const xml = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const absolute = (src) => (/^https?:/.test(src) ? src : `${SITE}${src}`);
-const lastmod = (u) => articles.find((a) => `/blog/${a.slug}` === u)?.date || today;
 const images = (u) => {
   const post = articles.find((a) => `/blog/${a.slug}` === u);
   if (post) return [{ src: `/blog/covers/${post.slug}.jpg`, title: post.cover?.kicker ?? post.title }];
@@ -77,9 +77,9 @@ const urls = [...new Set(publicPaths)]
   .filter((u) => !noindexPaths.has(u))
   .map((u) => {
     const imgs = images(u)
-      .map((img) => `\n    <image:image><image:loc>${xml(absolute(img.src))}</image:loc><image:title>${xml(img.title)}</image:title></image:image>`)
+      .map((img) => `\n    <image:image><image:loc>${xml(absolute(img.src))}</image:loc></image:image>`)
       .join("");
-    return `  <url>\n    <loc>${xml(SITE + u)}</loc>\n    <lastmod>${lastmod(u)}</lastmod>\n    <priority>${priority(u)}</priority>${imgs}\n  </url>`;
+    return `  <url>\n    <loc>${xml(SITE + u)}</loc>\n    <lastmod>${pageUpdated(u)}</lastmod>${imgs}\n  </url>`;
   });
 fs.writeFileSync(
   path.join(dist, "sitemap.xml"),

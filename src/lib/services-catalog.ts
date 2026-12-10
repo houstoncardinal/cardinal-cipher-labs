@@ -107,8 +107,6 @@ export interface ServiceDefinition {
     serviceType: string;
     category: string;
     duration: string;
-    aggregateRating?: { ratingValue: number; reviewCount: number };
-    reviewDate?: string;
   };
 }
 
@@ -308,8 +306,6 @@ export const services: ServiceDefinition[] = [
       serviceType: "WebDevelopment",
       category: "Web Development",
       duration: "P4W",
-      aggregateRating: { ratingValue: 4.9, reviewCount: 89 },
-      reviewDate: "2025-01-15",
     },
   },
 
@@ -442,8 +438,6 @@ export const services: ServiceDefinition[] = [
       serviceType: "SoftwareDevelopment",
       category: "Mobile App Development",
       duration: "P8W",
-      aggregateRating: { ratingValue: 4.8, reviewCount: 52 },
-      reviewDate: "2025-02-10",
     },
   },
 
@@ -571,8 +565,6 @@ export const services: ServiceDefinition[] = [
       serviceType: "DesignService",
       category: "Brand Identity",
       duration: "P3W",
-      aggregateRating: { ratingValue: 4.9, reviewCount: 94 },
-      reviewDate: "2025-02-05",
     },
   },
 
@@ -705,8 +697,6 @@ export const services: ServiceDefinition[] = [
       serviceType: "UXDesignService",
       category: "UX/UI Design",
       duration: "P4W",
-      aggregateRating: { ratingValue: 4.8, reviewCount: 61 },
-      reviewDate: "2025-01-28",
     },
   },
 
@@ -835,8 +825,6 @@ export const services: ServiceDefinition[] = [
       serviceType: "SEOService",
       category: "SEO & Analytics",
       duration: "P1M",
-      aggregateRating: { ratingValue: 4.9, reviewCount: 67 },
-      reviewDate: "2025-03-01",
     },
   },
 
@@ -967,8 +955,6 @@ export const services: ServiceDefinition[] = [
       serviceType: "MarketingService",
       category: "Digital Marketing",
       duration: "P1M",
-      aggregateRating: { ratingValue: 4.9, reviewCount: 73 },
-      reviewDate: "2025-01-20",
     },
   },
 

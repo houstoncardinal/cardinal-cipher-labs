@@ -28,6 +28,17 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
     Cross-Origin-Opener-Policy = "same-origin-allow-popups"
 
+# Admin app: never indexed. (Not blocked in robots.txt, so search engines can see this header.)
+[[headers]]
+  for = "/admin"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 # Hashed build output never changes under the same name: cache it for a year.
 [[headers]]
   for = "/assets/*"

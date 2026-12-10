@@ -108,7 +108,9 @@ export function websiteSchema() {
     "@id": SITE_ID,
     name: siteConfig.name,
     url: siteConfig.url,
-    alternateName: "Cardinal",
+    // Fallbacks in order of preference. "Cardinal Consulting" is shared with other firms, so the
+    // domain goes last: Google's site-name guide recommends it when the preferred name isn't unique.
+    alternateName: ["Cardinal", "visitcardinal.com"],
     description: siteConfig.description,
     publisher: { "@id": ORG_ID },
     inLanguage: "en-US",

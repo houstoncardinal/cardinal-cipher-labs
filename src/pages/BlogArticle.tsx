@@ -11,11 +11,19 @@ import { RevealText } from "@/components/site/motion";
 import NotFound from "@/pages/NotFound";
 import { siteConfig } from "@/lib/seo-config";
 import { articles, coverImage, pillars } from "@/lib/blog-data";
+import { useArticle } from "@/lib/blog-content";
 import { ArticleVisual, rich } from "@/components/blog/ArticleVisual";
 import { cn } from "@/lib/utils";
 import { founder, FOUNDER_PATH } from "@/lib/founder-story";
 import { getLandingPage } from "@/lib/landing-pages";
 import { contactHref } from "@/lib/contact-intent";
+
+/** Cover crops written by scripts/blog-covers.mjs */
+const COVER_RATIOS = [
+  { suffix: "16x9", width: 1200, height: 675 },
+  { suffix: "4x3", width: 1200, height: 900 },
+  { suffix: "1x1", width: 1200, height: 1200 },
+];
 
 const anchor = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
@@ -26,10 +34,30 @@ function serviceSlugFor(path?: string) {
   return getLandingPage(path)?.primaryService;
 }
 
+/** Shown only during client-side navigation while an article's text downloads (a moment). */
+function ArticleLoading() {
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+      <main className="pt-32" aria-busy="true">
+        <Container className="max-w-3xl space-y-5">
+          <div className="h-4 w-32 animate-pulse rounded bg-gray-100" />
+          <div className="h-12 w-full animate-pulse rounded bg-gray-100" />
+          <div className="h-12 w-2/3 animate-pulse rounded bg-gray-100" />
+          <div className="h-64 w-full animate-pulse rounded-2xl bg-gray-100" />
+        </Container>
+      </main>
+    </div>
+  );
+}
+
 export default function BlogArticle() {
   const { slug } = useParams();
-  const article = articles.find((a) => a.slug === slug);
-  if (!article) return <NotFound />;
+  const meta = articles.find((a) => a.slug === slug);
+  // Full text loads per article (blog-content.ts); it's already cached when pre-rendered or hydrated
+  const article = useArticle(meta?.slug);
+  if (!meta) return <NotFound />;
+  if (!article) return <ArticleLoading />;
 
   const url = `${siteConfig.url}/blog/${article.slug}`;
   const pillar = pillars.find((p) => p.id === article.pillar);
@@ -69,7 +97,14 @@ export default function BlogArticle() {
       mainEntityOfPage: { "@type": "WebPage", "@id": url, breadcrumb: { "@id": `${url}#breadcrumb` } },
       isPartOf: { "@type": "Blog", "@id": `${siteConfig.url}/blog#blog`, name: "Cardinal Consulting Insights" },
       ...(article.about?.length ? { about: article.about.map((t) => ({ "@type": "Thing", name: t.name, sameAs: t.sameAs })) } : {}),
-      image: { "@type": "ImageObject", url: coverUrl, width: 1200, height: 630, caption: cover.alt },
+      // Google's Article guidelines: several high-resolution images in 16:9, 4:3 and 1:1
+      image: COVER_RATIOS.map(({ suffix, width, height }) => ({
+        "@type": "ImageObject",
+        url: `${siteConfig.url}/blog/covers/${article.slug}-${suffix}.jpg`,
+        width,
+        height,
+        caption: cover.alt,
+      })),
       inLanguage: "en-US",
       keywords: article.keywords.join(", "),
       articleSection: article.category,
@@ -231,7 +266,10 @@ export default function BlogArticle() {
                   </p>
                   <p className="mt-2 leading-relaxed text-text-secondary">
                     {founder.shortBio}{" "}
-                    <Link to={FOUNDER_PATH} className="font-medium text-foreground underline-offset-4 hover:text-primary hover:underline">Read his story</Link>
+                    <Link to={FOUNDER_PATH} className="font-medium text-foreground underline-offset-4 hover:text-primary hover:underline">More about Hunain</Link>
+                  </p>
+                  <p className="mt-2 text-sm">
+                    <Link to="/about#how-we-work" className="text-muted-foreground underline underline-offset-4 hover:text-primary">How we write our articles and use AI</Link>
                   </p>
                 </div>
               </section>

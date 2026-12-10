@@ -42,7 +42,6 @@ function buildSchemas(service: ServiceDefinition) {
     ],
     faqs: service.faqs,
     offers: service.tiers.map((t) => ({ name: t.name, price: t.price, billing: t.billing, description: t.bestFor, features: t.features })),
-    process: service.process.map((p) => ({ name: p.title, description: p.description })),
     duration: service.seo.duration,
     keywords: service.seo.keywords,
     features: service.included.map((f) => ({ title: f.title, description: f.description })),

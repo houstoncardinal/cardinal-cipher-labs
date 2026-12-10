@@ -15,6 +15,7 @@ import { siteConfig } from "@/lib/seo-config";
 import { generateBreadcrumbSchema, generateWebPageSchema } from "@/lib/schema-generators";
 import { priceSpecification, priceToNumber, serviceGroups, services, tierAssurance, type ServiceDefinition, type ServiceTier } from "@/lib/services-catalog";
 import { contactHref } from "@/lib/contact-intent";
+import { startPageFor } from "@/lib/start-pages";
 import { CardinalMark } from "@/components/site/CardinalMark";
 
 const faqs = [
@@ -403,6 +404,9 @@ export default function Pricing() {
                         </div>
                         <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
                           <Link to={s.path} className="inline-flex items-center gap-1.5 text-gray-900 hover:text-brand-600">Service details <ArrowRight className="h-4 w-4" /></Link>
+                          {startPageFor(s.slug) && (
+                            <Link to={startPageFor(s.slug)!.path} className="inline-flex items-center gap-1.5 text-gray-900 hover:text-brand-600">How getting started works <ArrowRight className="h-4 w-4" /></Link>
+                          )}
                           <Link to={contactHref({ service: s.slug, from: "pricing" })} className="inline-flex items-center gap-1.5 text-brand-600 hover:text-brand-700">Ask a question <ArrowRight className="h-4 w-4" /></Link>
                         </div>
                       </motion.div>

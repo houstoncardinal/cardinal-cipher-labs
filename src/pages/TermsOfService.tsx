@@ -4,7 +4,6 @@ import { Footer } from "@/components/layout/Footer";
 import { SEOHead } from "@/components/SEOHead";
 import { siteConfig } from "@/lib/seo-config";
 import { 
-  generateOrganizationSchema, 
   generateWebPageSchema, 
   generateBreadcrumbSchema 
 } from "@/lib/schema-generators";
@@ -34,7 +33,6 @@ function RichText({ content }: { content: string }) {
 
 export default function TermsOfService() {
   const schemas = [
-    generateOrganizationSchema(),
     generateWebPageSchema({
       name: "Terms of Service",
       description: "Cardinal Consulting's terms of service outline the legal agreement between clients and our digital agency for web development, app development, and consulting services.",

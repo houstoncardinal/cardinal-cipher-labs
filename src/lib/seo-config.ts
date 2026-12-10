@@ -2,7 +2,7 @@
 // Google E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness) Compliant
 // Enhanced with LocalBusiness, Review, and Rich Snippet data
 
-/** Cities in the Greater Houston area we serve: used in LocalBusiness schema and the footer. */
+/** Cities in the Greater Houston area we serve: used in LocalBusiness schema (areaServed). */
 export const serviceAreaCities = [
   "Houston", "Katy", "Sugar Land", "The Woodlands", "Pearland", "Cypress", "Spring", "Bellaire",
   "Pasadena", "League City", "Missouri City", "Friendswood", "Tomball", "Conroe", "Humble", "Kingwood",
@@ -108,20 +108,6 @@ export const siteConfig = {
       'Brand Identity Design',
       'UX/UI Design',
     ],
-    certifications: [
-      'AWS Advanced Consulting Partner',
-      'Microsoft Gold Partner',
-      'Google Cloud Partner',
-      'HIPAA-Compliant Development',
-      'WCAG 2.1 AA Accessible',
-    ],
-    awardsRecognition: [
-      'Top 10 Software Development Companies 2024',
-      'Best Enterprise Solutions Provider 2023',
-      'Innovation Award in Cloud Computing 2023',
-      'Houston Business Journal Fast 100',
-      'Inc. 5000 Fastest Growing Companies',
-    ],
     languages: ['English', 'Spanish'],
   },
   
@@ -148,96 +134,6 @@ export const siteConfig = {
     },
   ],
   
-  reviews: [
-    {
-      author: 'Michael R.',
-      authorTitle: 'Owner',
-      authorCompany: 'Richardson Law Firm, Houston TX',
-      reviewBody: "Cardinal is the best web design company in Houston, no question. We went from page 4 to #1 for 'Houston personal injury lawyer' in 4 months. Our leads tripled. Best ROI we've ever seen from any vendor.",
-      reviewRating: 5,
-      datePublished: '2025-12-10',
-    },
-    {
-      author: 'Dr. Sarah C.',
-      authorTitle: 'Medical Director',
-      authorCompany: 'Houston Dermatology Associates',
-      reviewBody: "Our new patient appointments increased 450% after Cardinal rebuilt our website and optimized for local SEO. They're the #1 web design company in Houston for a reason — they deliver real results.",
-      reviewRating: 5,
-      datePublished: '2025-11-22',
-    },
-    {
-      author: 'Carlos R.',
-      authorTitle: 'Owner',
-      authorCompany: 'Premier HVAC Houston',
-      reviewBody: "We rank #1 for every 'near me' HVAC search in Houston now. Cardinal's SEO expertise is unmatched. We get 3x more service calls than before and our revenue has doubled.",
-      reviewRating: 5,
-      datePublished: '2025-10-15',
-    },
-    {
-      author: 'Patricia L.',
-      authorTitle: 'CEO',
-      authorCompany: 'Houston Telehealth Startup',
-      reviewBody: "Cardinal built our HIPAA-compliant telehealth app in 10 weeks. 25,000 patients onboarded in 3 months. They're the best app development company in Houston — fast, professional, and technically brilliant.",
-      reviewRating: 5,
-      datePublished: '2025-09-08',
-    },
-    {
-      author: 'James O.',
-      authorTitle: 'CTO',
-      authorCompany: 'TechBridge Houston',
-      reviewBody: "The best investment we made for our startup. Our app launched on time, exceeded user expectations, and helped us close a $2.5M seed round. Cardinal understands Houston's tech ecosystem perfectly.",
-      reviewRating: 5,
-      datePublished: '2025-08-20',
-    },
-    {
-      author: 'Maria L.',
-      authorTitle: 'Owner',
-      authorCompany: 'Luna Boutique, Houston Galleria',
-      reviewBody: "Our e-commerce sales increased 500% after Cardinal's optimization. Our site ranks #1 for our best keywords and the conversion rate went from 1.2% to 4.8%. Incredible work.",
-      reviewRating: 5,
-      datePublished: '2025-07-30',
-    },
-    {
-      author: 'Brandon H.',
-      authorTitle: 'Founder',
-      authorCompany: 'Houston SaaS Startup',
-      reviewBody: "Cardinal built our entire SaaS platform in 8 weeks. The code quality is exceptional, the architecture is scalable, and our app runs perfectly. Best web developer in Houston by far.",
-      reviewRating: 5,
-      datePublished: '2025-06-14',
-    },
-    {
-      author: 'Amanda K.',
-      authorTitle: 'Partner',
-      authorCompany: 'Kessler & Associates Law, Houston',
-      reviewBody: "We interviewed 5 Houston web design agencies and Cardinal was in a different league. Within 3 months of launching our new site, we rank top 3 for every legal keyword that matters to us.",
-      reviewRating: 5,
-      datePublished: '2025-05-09',
-    },
-    {
-      author: 'Kevin T.',
-      authorTitle: 'CEO',
-      authorCompany: 'Houston PropTech',
-      reviewBody: "They built a complex property search app that out-performs competitors in the Houston market. 50,000 downloads in 6 months, 4.9 stars in the App Store. Cardinal is truly the #1 app developer in Houston.",
-      reviewRating: 5,
-      datePublished: '2025-04-22',
-    },
-    {
-      author: 'Roberto S.',
-      authorTitle: 'Owner',
-      authorCompany: 'South Houston HVAC & Cooling',
-      reviewBody: "Cardinal's local SEO work is game-changing. The 'near me' optimization they did for us tripled our service calls. Every dollar we spend with them comes back as multiple dollars in revenue.",
-      reviewRating: 5,
-      datePublished: '2025-03-18',
-    },
-  ],
-
-  aggregateRating: {
-    ratingValue: 4.9,
-    ratingCount: 203,
-    reviewCount: 127,
-    bestRating: 5,
-    worstRating: 1,
-  },
   
   socialProfiles: [
     'https://www.facebook.com/1853073011682492',
