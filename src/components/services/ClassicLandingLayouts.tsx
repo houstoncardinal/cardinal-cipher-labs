@@ -12,8 +12,6 @@ import { Container } from "@/components/site/primitives";
 import { siteConfig } from "@/lib/seo-config";
 import { getService } from "@/lib/services-catalog";
 import { getCaseStudies } from "@/lib/case-studies";
-import { founder, FOUNDER_PATH } from "@/lib/founder-story";
-import { Clients } from "@/components/sections/Clients";
 import { industries } from "@/lib/industries";
 import { faqSchema, webPageSchema, houstonAreaServed, HOUSTON_ENTITY, WEB_DESIGN_ENTITY } from "@/lib/site-schema";
 import { contactHref, rememberService } from "@/lib/contact-intent";
@@ -41,7 +39,7 @@ const WHY_HEADINGS: Record<string, string> = {
 const HOUSTON_HUB = "/houston-web-design";
 
 /** Breadcrumb trail. The Houston hub sits directly under Home; other Houston pages sit under the hub. */
-function crumbs(page: LandingPage): { name: string; path: string }[] {
+export function crumbs(page: LandingPage): { name: string; path: string }[] {
   if (page.path === HOUSTON_HUB) return [{ name: "Home", path: "/" }, { name: page.name, path: page.path }];
   const parent = page.kind === "houston" ? { name: "Web Design Houston", path: HOUSTON_HUB } : { name: "Services", path: "/services" };
   return [{ name: "Home", path: "/" }, parent, { name: page.name, path: page.path }];
@@ -53,7 +51,7 @@ function parsePrice(value: string): { amount: number; monthly: boolean } | null 
   return m ? { amount: Number(m[1]), monthly: /\/\s*mo|per month|monthly/i.test(value) } : null;
 }
 
-function buildSchemas(page: LandingPage) {
+export function buildSchemas(page: LandingPage) {
   const url = `${siteConfig.url}${page.path}`;
   const service = getService(page.primaryService);
   const houston = page.kind === "houston";
@@ -257,9 +255,6 @@ export function LandingLayout({ page }: { page: LandingPage }) {
               </motion.aside>
             </Container>
           </section>
-
-          {/* ── CLIENTS (Houston pages): real client logos as proof ─────────── */}
-          {houston && <Clients />}
 
           {/* ── CHALLENGES ───────────────────────────────────────────────── */}
           <section className="py-14 lg:py-20">
@@ -473,36 +468,6 @@ export function LandingLayout({ page }: { page: LandingPage }) {
               )}
             </Container>
           </section>
-
-          {/* ── FOUNDER (Houston pages): the person behind the work ─────────── */}
-          {houston && (
-            <section className="border-t border-gray-100 py-14 lg:py-20">
-              <Container className="grid items-center gap-10 lg:grid-cols-[0.75fr_1.4fr] lg:gap-16">
-                {founder.photo && (
-                  <motion.img
-                    {...fadeUp}
-                    src={founder.photo}
-                    alt={`${founder.name}, founder of ${siteConfig.name}`}
-                    width={1200}
-                    height={1200}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-square w-full max-w-sm rounded-3xl object-cover shadow-[0_40px_80px_-50px_rgba(15,23,42,0.6)]"
-                  />
-                )}
-                <motion.div {...fadeUp}>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">Who you'll work with</p>
-                  <h2 className="mt-3 font-display text-3xl leading-[1.1] text-gray-900 md:text-4xl">Meet the founder of your Houston web design team</h2>
-                  <p className="mt-5 text-lg leading-relaxed text-gray-600">{founder.shortBio}</p>
-                  <blockquote className="mt-6 border-l-2 border-brand-600 pl-5 font-display text-xl leading-snug text-gray-900">“{founder.quote}”</blockquote>
-                  <p className="mt-3 text-sm text-gray-500">{founder.name} · {founder.role}</p>
-                  <Link to={FOUNDER_PATH} className="mt-6 inline-flex items-center gap-1.5 font-semibold text-brand-600 hover:text-brand-700">
-                    More about Hunain <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </motion.div>
-              </Container>
-            </section>
-          )}
 
           {/* ── FAQ ──────────────────────────────────────────────────────── */}
           <section className="border-t border-gray-100 bg-gray-50/70 py-14 lg:py-20">

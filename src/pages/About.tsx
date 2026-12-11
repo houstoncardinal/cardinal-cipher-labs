@@ -10,10 +10,9 @@ import { CountUp } from "@/components/site/motion";
 import { services } from "@/lib/services-catalog";
 import { industries } from "@/lib/industries";
 import { siteConfig } from "@/lib/seo-config";
-import { generatePersonSchemas, generateBreadcrumbSchema, generateWebPageSchema } from "@/lib/schema-generators";
+import { generateBreadcrumbSchema, generateWebPageSchema } from "@/lib/schema-generators";
 import { organizationSchema } from "@/lib/site-schema";
 import { CardinalMark } from "@/components/site/CardinalMark";
-import { founder as founderStory, FOUNDER_PATH } from "@/lib/founder-story";
 
 const values = [
   { title: "Integrity first", description: "We recommend what's right for your business — even when it's the smaller engagement." },
@@ -49,7 +48,7 @@ const standards = [
 const contentStandards = [
   {
     title: "Who writes it",
-    body: "Articles are published under Hunain Qureshi's name. He chooses every topic from questions clients actually ask, and approves each article before it goes live.",
+    body: "Every topic comes from questions clients actually ask, and a senior member of our team approves each article before it goes live.",
   },
   {
     title: "How we use AI",
@@ -74,14 +73,12 @@ const contentStandards = [
 ];
 
 export default function About() {
-  const founder = siteConfig.team[0];
   const schemas = [
     organizationSchema(),
-    ...generatePersonSchemas(),
     generateWebPageSchema({
       type: "AboutPage",
       name: "About Cardinal Consulting",
-      description: "Cardinal Consulting is a Houston-headquartered digital firm founded by Hunain Qureshi, delivering websites, apps, brands, and growth marketing.",
+      description: "Cardinal Consulting is a Houston-headquartered digital firm founded in 2020, delivering websites, apps, brands, and growth marketing.",
       url: `${siteConfig.url}/about`,
       mainEntity: { "@id": `${siteConfig.url}#organization` },
     }),
@@ -95,10 +92,10 @@ export default function About() {
     <>
       <SEOHead
         title="About Us — Houston Web & Digital Agency"
-        description="Meet Cardinal Consulting, a Houston web design, app development and digital growth firm founded in 2020 by Hunain Qureshi. One senior team, start to finish."
+        description="Meet Cardinal Consulting, a Houston web design, app development and digital growth firm founded in 2020. One senior team, start to finish."
         url={`${siteConfig.url}/about`}
         schemas={schemas}
-        keywords={["about cardinal consulting", "Houston web design agency", "Houston app development company", "Hunain Qureshi Cardinal Consulting", "Houston digital agency", "web design company Houston Texas"]}
+        keywords={["about cardinal consulting", "Houston web design agency", "Houston app development company", "Houston digital agency", "web design company Houston Texas"]}
       />
 
       <div className="min-h-screen bg-background">
@@ -116,11 +113,6 @@ export default function About() {
                 <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-secondary md:text-xl">
                   Cardinal Consulting is a Houston-headquartered digital firm. We help organizations build better products, earn more trust, and grow — with one senior team accountable for results.
                 </p>
-                <Link to={FOUNDER_PATH} className="group mt-8 inline-flex items-center gap-3 border border-border bg-background py-2 pl-2 pr-5 transition-colors hover:border-primary">
-                  {founderStory.photo && <img src={founderStory.photo} alt="" width={40} height={40} className="h-10 w-10 rounded-full object-cover" />}
-                  <span className="text-sm font-semibold text-foreground">Meet our founder, Hunain Qureshi</span>
-                  <ArrowRight className="h-4 w-4 text-primary transition-transform group-hover:translate-x-0.5" />
-                </Link>
               </motion.div>
             </Container>
           </section>
@@ -137,33 +129,15 @@ export default function About() {
             </Container>
           </section>
 
-          {/* Founder story callout */}
-          <section className="border-b border-border" aria-label="Our founder">
-            <Container className="py-10 lg:py-12">
-              <Link to={FOUNDER_PATH} className="group flex flex-col gap-6 sm:flex-row sm:items-center">
-                {founderStory.photo && (
-                  <img src={founderStory.photo} alt="" width={96} height={96} loading="lazy" className="h-20 w-20 shrink-0 rounded-full object-cover ring-4 ring-primary/15 transition-shadow group-hover:ring-primary/40 lg:h-24 lg:w-24" />
-                )}
-                <div className="flex-1">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Our founder</p>
-                  <p className="mt-2 font-display text-2xl leading-snug text-foreground md:text-3xl">Hunain Qureshi builds systems for businesses: applications, virtualized infrastructure and graphic design.</p>
-                </div>
-                <span className="inline-flex h-12 shrink-0 items-center gap-2 self-start bg-ink px-6 font-semibold text-ink-foreground transition-colors group-hover:bg-primary sm:self-auto">
-                  Meet Hunain <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </Link>
-            </Container>
-          </section>
-
-          {/* Story + founder */}
+          {/* Story */}
           <section className="py-16 lg:py-24">
-            <Container className="grid gap-16 lg:grid-cols-[1.4fr_1fr]">
-              <motion.div {...reveal}>
+            <Container>
+              <motion.div {...reveal} className="max-w-3xl">
                 <Eyebrow className="mb-5">Our story</Eyebrow>
                 <h2 className="font-display text-3xl leading-tight text-foreground md:text-4xl">Built to give growing organizations an unfair advantage</h2>
                 <div className="mt-8 space-y-5 text-lg leading-relaxed text-text-secondary">
                   <p>
-                    Hunain Qureshi founded Cardinal Consulting in 2020 with a clear mission: give organizations the same caliber of digital strategy and engineering that the largest companies rely on. What began as a boutique consultancy has delivered more than 750 websites, apps, and growth programs.
+                    Cardinal Consulting was founded in Houston in 2020 with a clear mission: give organizations the same caliber of digital strategy and engineering that the largest companies rely on. What began as a boutique consultancy has delivered more than 750 websites, apps, and growth programs.
                   </p>
                   <p>
                     Today we partner with organizations in healthcare, legal, financial services, technology, and construction — industries where security, compliance, and trust aren't optional. Every engagement is measured against business outcomes: leads, revenue, efficiency, and customer experience.
@@ -173,33 +147,6 @@ export default function About() {
                   </p>
                 </div>
               </motion.div>
-              <motion.aside {...reveal} className="self-start border border-border p-8 lg:p-10" aria-label="Founder">
-                {founderStory.photo && (
-                  <Link to={FOUNDER_PATH} className="group mb-8 block overflow-hidden bg-ink">
-                    <img
-                      src={founderStory.photo}
-                      alt={`${founderStory.name}, ${founderStory.role}`}
-                      loading="lazy"
-                      decoding="async"
-                      width={1200}
-                      height={1200}
-                      className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                  </Link>
-                )}
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Leadership</p>
-                <h3 className="mt-4 font-display text-2xl text-foreground">{founder.name}</h3>
-                <p className="text-muted-foreground">{founder.role}</p>
-                <p className="mt-5 leading-relaxed text-text-secondary">{founderStory.shortBio}</p>
-                <Link to={FOUNDER_PATH} className="mt-5 inline-flex items-center gap-1.5 font-semibold text-primary hover:underline">
-                  Meet Hunain <ArrowRight className="h-4 w-4" />
-                </Link>
-                <ul className="mt-6 space-y-2 border-t border-border pt-6">
-                  {founder.credentials.map((c) => (
-                    <li key={c} className="text-sm text-text-secondary">{c}</li>
-                  ))}
-                </ul>
-              </motion.aside>
             </Container>
           </section>
 
@@ -214,7 +161,6 @@ export default function About() {
                 {[
                   ["Company", "Cardinal Consulting LLC"],
                   ["Founded", "2020, in Houston, Texas"],
-                  ["Founder & CEO", founder.name],
                   ["Headquarters", "2100 West Loop S Fwy, Houston, TX 77027"],
                   ["Service area", "Houston and the greater Houston area in person; clients across the United States remotely"],
                   ["Contact", "(281) 901-7016 · Hunain@visitcardinal.com"],

@@ -438,6 +438,196 @@ export type Database = {
           },
         ]
       }
+      print_orders: {
+        Row: {
+          access_token: string
+          admin_notes: string | null
+          company: string | null
+          cost_items: number | null
+          cost_shipping: number | null
+          created_at: string
+          currency: string
+          customer_notes: string | null
+          delivery_estimate: Json | null
+          email: string
+          events: NonNullable<Json>
+          gelato_order_id: string | null
+          gelato_status: string | null
+          id: string
+          items: NonNullable<Json>
+          name: string
+          number: number
+          paid_at: string | null
+          phone: string | null
+          shipping: number
+          shipping_address: NonNullable<Json>
+          shipping_label: string | null
+          shipping_method: string
+          status: string
+          stripe_payment_intent: string | null
+          stripe_session_id: string | null
+          submitted_at: string | null
+          subtotal: number
+          tax: number
+          total: number
+          tracking: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_token?: string
+          admin_notes?: string | null
+          company?: string | null
+          cost_items?: number | null
+          cost_shipping?: number | null
+          created_at?: string
+          currency?: string
+          customer_notes?: string | null
+          delivery_estimate?: Json | null
+          email: string
+          events?: NonNullable<Json>
+          gelato_order_id?: string | null
+          gelato_status?: string | null
+          id?: string
+          items: NonNullable<Json>
+          name: string
+          number?: number
+          paid_at?: string | null
+          phone?: string | null
+          shipping: number
+          shipping_address: NonNullable<Json>
+          shipping_label?: string | null
+          shipping_method?: string
+          status?: string
+          stripe_payment_intent?: string | null
+          stripe_session_id?: string | null
+          submitted_at?: string | null
+          subtotal: number
+          tax?: number
+          total: number
+          tracking?: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          access_token?: string
+          admin_notes?: string | null
+          company?: string | null
+          cost_items?: number | null
+          cost_shipping?: number | null
+          created_at?: string
+          currency?: string
+          customer_notes?: string | null
+          delivery_estimate?: Json | null
+          email?: string
+          events?: NonNullable<Json>
+          gelato_order_id?: string | null
+          gelato_status?: string | null
+          id?: string
+          items?: NonNullable<Json>
+          name?: string
+          number?: number
+          paid_at?: string | null
+          phone?: string | null
+          shipping?: number
+          shipping_address?: NonNullable<Json>
+          shipping_label?: string | null
+          shipping_method?: string
+          status?: string
+          stripe_payment_intent?: string | null
+          stripe_session_id?: string | null
+          submitted_at?: string | null
+          subtotal?: number
+          tax?: number
+          total?: number
+          tracking?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      print_price_cache: {
+        Row: {
+          country: string
+          fetched_at: string
+          product_uid: string
+          tiers: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          country: string
+          fetched_at?: string
+          product_uid: string
+          tiers: NonNullable<Json>
+        }
+        Update: {
+          country?: string
+          fetched_at?: string
+          product_uid?: string
+          tiers?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      print_secrets: {
+        Row: {
+          id: number
+          stripe_account: string | null
+          stripe_mode: string | null
+          stripe_secret_enc: string | null
+          stripe_webhook_id: string | null
+          stripe_webhook_secret_enc: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: number
+          stripe_account?: string | null
+          stripe_mode?: string | null
+          stripe_secret_enc?: string | null
+          stripe_webhook_id?: string | null
+          stripe_webhook_secret_enc?: string | null
+          updated_at?: string
+        }
+        Update: {
+          id?: number
+          stripe_account?: string | null
+          stripe_mode?: string | null
+          stripe_secret_enc?: string | null
+          stripe_webhook_id?: string | null
+          stripe_webhook_secret_enc?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      print_settings: {
+        Row: {
+          auto_submit: boolean
+          disabled_products: string[]
+          id: number
+          markup_pct: number
+          product_markup: NonNullable<Json>
+          shipping_markup_pct: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          auto_submit?: boolean
+          disabled_products?: string[]
+          id?: number
+          markup_pct?: number
+          product_markup?: NonNullable<Json>
+          shipping_markup_pct?: number
+          updated_at?: string
+        }
+        Update: {
+          auto_submit?: boolean
+          disabled_products?: string[]
+          id?: number
+          markup_pct?: number
+          product_markup?: NonNullable<Json>
+          shipping_markup_pct?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       projects: {
         Row: {
           budget: number | null

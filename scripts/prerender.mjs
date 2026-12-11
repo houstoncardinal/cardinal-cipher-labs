@@ -17,7 +17,7 @@ globalThis.localStorage ??= memoryStorage;
 globalThis.sessionStorage ??= memoryStorage;
 
 const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-const { render, publicPaths, noindexPaths, redirects, services, landingPages, startPages, caseStudies, articles, homeFaqs, siteConfig, pageUpdated, preload } = await import(
+const { render, publicPaths, noindexPaths, redirects, services, landingPages, startPages, caseStudies, articles, homeFaqs, siteConfig, pageUpdated, preload, printProducts, printFromLabel } = await import(
   pathToFileURL(path.join(root, "dist-ssr", "entry-server.js")).href
 );
 // One canonical origin for canonicals, sitemaps and llms.txt (siteConfig.url in src/lib/seo-config.ts).
@@ -113,6 +113,12 @@ fs.writeFileSync(
     "/services       /services.html    200",
     "/blog           /blog.html        200",
     "/portfolio      /portfolio.html   200",
+    "/print          /print.html       200",
+    "",
+    "# Client-only print shop pages: designer, cart and order status (not pre-rendered, noindex)",
+    "/print/cart              /app.html  200",
+    "/print/order/*           /app.html  200",
+    "/print/:slug/design      /app.html  200",
     "",
     "# Client-only admin dashboard (not pre-rendered, not indexed)",
     "/admin          /app.html         200",
@@ -160,6 +166,10 @@ const llms = [
   "",
   "## Services",
   ...services.map((svc) => `- [${svc.name}](${SITE}${svc.path}): ${svc.summary} Pricing — ${priceLine(svc)}.`),
+  "",
+  "## Print shop",
+  `Design online (templates or your own artwork) and order printing shipped anywhere in the US; every order is checked by the team before it prints: ${SITE}/print`,
+  ...printProducts.map((p) => `- [${p.name}](${SITE}${p.path}): ${p.tagline} ${printFromLabel(p)}.`),
   "",
   "## Start a project",
   "Step-by-step getting-started pages: what happens after you reach out, what to have ready, packages with prices, and a short request form.",

@@ -10,10 +10,11 @@ import { Spotlight } from "@/components/site/motion";
 const company = [
   { label: "About", href: "/about" },
   { label: "Our Founder", href: "/about/hunain-qureshi" },
-  { label: "Our Work", href: "/portfolio" },
+  { label: "Portfolio", href: "/portfolio" },
   { label: "Insights", href: "/blog" },
   { label: "Careers", href: "/careers" },
   { label: "Pricing", href: "/pricing" },
+  { label: "Print Shop", href: "/print" },
   { label: "Website Cost Calculator", href: "/website-cost-calculator" },
   { label: "Contact", href: "/contact" },
 ];

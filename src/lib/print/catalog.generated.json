@@ -1,0 +1,1425 @@
+{
+ "generatedAt": "2026-12-11",
+ "country": "US",
+ "products": {
+  "business-cards": {
+   "slug": "business-cards",
+   "catalog": "business-cards",
+   "pricing": "pack",
+   "options": [
+    {
+     "key": "orientation",
+     "label": "Orientation",
+     "values": [
+      {
+       "id": "ver",
+       "label": "Portrait"
+      },
+      {
+       "id": "hor",
+       "label": "Landscape"
+      }
+     ]
+    },
+    {
+     "key": "paper",
+     "label": "Paper",
+     "values": [
+      {
+       "id": "110-lb-cover-uncoated",
+       "label": "Uncoated · 110 lb cover"
+      },
+      {
+       "id": "130-lb-cover-uncoated",
+       "label": "Premium uncoated · 130 lb (extra thick)"
+      },
+      {
+       "id": "110-lb-cover-coated-silk",
+       "label": "Silk · 110 lb cover"
+      },
+      {
+       "id": "130-lb-cover-coated-silk",
+       "label": "Premium silk · 130 lb (extra thick)"
+      }
+     ]
+    },
+    {
+     "key": "finish",
+     "label": "Finish",
+     "values": [
+      {
+       "id": "none.none",
+       "label": "No coating"
+      },
+      {
+       "id": "matt-protection.1-1",
+       "label": "Matte laminate, both sides"
+      },
+      {
+       "id": "glossy-protection.1-1",
+       "label": "Gloss laminate, both sides"
+      },
+      {
+       "id": "matt-protection.1-0",
+       "label": "Matte laminate, front"
+      },
+      {
+       "id": "glossy-protection.1-0",
+       "label": "Gloss laminate, front"
+      }
+     ]
+    }
+   ],
+   "sideSets": [
+    [
+     "front",
+     "back"
+    ]
+   ],
+   "quantities": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    75,
+    100,
+    150,
+    200,
+    250,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000
+   ],
+   "fromCost": 3.03,
+   "fromQty": 10,
+   "variantCount": 18
+  },
+  "flyers": {
+   "slug": "flyers",
+   "catalog": "flyers",
+   "pricing": "pack",
+   "options": [
+    {
+     "key": "size",
+     "label": "Size",
+     "values": [
+      {
+       "id": "LT",
+       "label": "Letter · 8.5 × 11 in"
+      },
+      {
+       "id": "LG",
+       "label": "Half letter · 5.5 × 8.5 in"
+      },
+      {
+       "id": "SM",
+       "label": "Quarter letter · 4.25 × 5.5 in"
+      },
+      {
+       "id": "DL",
+       "label": "Rack card · 3.9 × 8.3 in"
+      },
+      {
+       "id": "A4",
+       "label": "A4 · 8.3 × 11.7 in"
+      },
+      {
+       "id": "A5",
+       "label": "A5 · 5.8 × 8.3 in"
+      }
+     ]
+    },
+    {
+     "key": "orientation",
+     "label": "Orientation",
+     "values": [
+      {
+       "id": "ver",
+       "label": "Portrait"
+      },
+      {
+       "id": "hor",
+       "label": "Landscape"
+      }
+     ]
+    },
+    {
+     "key": "paper",
+     "label": "Paper",
+     "values": [
+      {
+       "id": "60-lb-text-uncoated",
+       "label": "Everyday uncoated · 60 lb text"
+      },
+      {
+       "id": "80-lb-text-uncoated",
+       "label": "Uncoated · 80 lb text"
+      },
+      {
+       "id": "100-lb-text-uncoated",
+       "label": "Premium uncoated · 100 lb text"
+      },
+      {
+       "id": "80-lb-text-coated-silk",
+       "label": "Silk · 80 lb text"
+      },
+      {
+       "id": "100-lb-text-coated-silk",
+       "label": "Premium silk · 100 lb text"
+      },
+      {
+       "id": "65-lb-cover-coated-silk",
+       "label": "Silk card stock · 65 lb cover"
+      },
+      {
+       "id": "65-lb-cover-uncoated",
+       "label": "Uncoated card stock · 65 lb cover"
+      }
+     ]
+    },
+    {
+     "key": "sides",
+     "label": "Printed sides",
+     "values": [
+      {
+       "id": "4-0",
+       "label": "Front only"
+      },
+      {
+       "id": "4-4",
+       "label": "Front & back"
+      }
+     ]
+    },
+    {
+     "key": "finish",
+     "label": "Finish",
+     "values": [
+      {
+       "id": "none.none",
+       "label": "No coating"
+      },
+      {
+       "id": "glossy-protection.1-1",
+       "label": "Gloss laminate, both sides"
+      },
+      {
+       "id": "matt-protection.1-0",
+       "label": "Matte laminate, front"
+      },
+      {
+       "id": "glossy-coating.1-1",
+       "label": "Gloss coating"
+      }
+     ]
+    }
+   ],
+   "sideSets": [
+    [
+     "front"
+    ],
+    [
+     "front",
+     "back"
+    ]
+   ],
+   "quantities": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    75,
+    80,
+    90,
+    100,
+    150,
+    200,
+    250,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000
+   ],
+   "fromCost": 4.25,
+   "fromQty": 1,
+   "variantCount": 103
+  },
+  "postcards": {
+   "slug": "postcards",
+   "catalog": "cards",
+   "pricing": "pack",
+   "options": [
+    {
+     "key": "size",
+     "label": "Size",
+     "values": [
+      {
+       "id": "A6",
+       "label": "4.1 × 5.8 in (A6)"
+      },
+      {
+       "id": "SM",
+       "label": "4.25 × 5.5 in"
+      },
+      {
+       "id": "5R",
+       "label": "5 × 7 in"
+      },
+      {
+       "id": "LG",
+       "label": "5.5 × 8.5 in"
+      },
+      {
+       "id": "SX",
+       "label": "Square · 5.25 in"
+      }
+     ]
+    },
+    {
+     "key": "orientation",
+     "label": "Orientation",
+     "values": [
+      {
+       "id": "ver",
+       "label": "Portrait"
+      },
+      {
+       "id": "hor",
+       "label": "Landscape"
+      }
+     ]
+    },
+    {
+     "key": "paper",
+     "label": "Paper",
+     "values": [
+      {
+       "id": "110-lb-cover-uncoated",
+       "label": "Uncoated · 110 lb cover"
+      },
+      {
+       "id": "130-lb-cover-uncoated",
+       "label": "Premium uncoated · 130 lb (extra thick)"
+      },
+      {
+       "id": "130-lb-cover-coated-silk",
+       "label": "Premium silk · 130 lb (extra thick)"
+      },
+      {
+       "id": "100-lb-cover-coated-silk",
+       "label": "Silk · 100 lb cover"
+      },
+      {
+       "id": "100-lb-cover-uncoated",
+       "label": "Uncoated · 100 lb cover"
+      }
+     ]
+    },
+    {
+     "key": "sides",
+     "label": "Printed sides",
+     "values": [
+      {
+       "id": "4-0",
+       "label": "Front only"
+      },
+      {
+       "id": "4-4",
+       "label": "Front & back"
+      }
+     ]
+    },
+    {
+     "key": "finish",
+     "label": "Finish",
+     "values": [
+      {
+       "id": "none.none",
+       "label": "No coating"
+      },
+      {
+       "id": "matt-protection.1-1",
+       "label": "Matte laminate, both sides"
+      },
+      {
+       "id": "glossy-protection.1-1",
+       "label": "Gloss laminate, both sides"
+      },
+      {
+       "id": "matt-protection.1-0",
+       "label": "Matte laminate, front"
+      },
+      {
+       "id": "glossy-protection.1-0",
+       "label": "Gloss laminate, front"
+      },
+      {
+       "id": "glossy-coating.1-1",
+       "label": "Gloss coating"
+      },
+      {
+       "id": "glossy-coating.1-0",
+       "label": "Gloss coating, front"
+      }
+     ]
+    }
+   ],
+   "sideSets": [
+    [
+     "front"
+    ],
+    [
+     "front",
+     "back"
+    ]
+   ],
+   "quantities": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    75,
+    100,
+    150,
+    200,
+    250,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000
+   ],
+   "fromCost": 3.03,
+   "fromQty": 10,
+   "variantCount": 154
+  },
+  "greeting-cards": {
+   "slug": "greeting-cards",
+   "catalog": "folded-cards",
+   "pricing": "pack",
+   "options": [
+    {
+     "key": "size",
+     "label": "Folded size",
+     "values": [
+      {
+       "id": "SM",
+       "label": "4.25 × 5.5 in"
+      },
+      {
+       "id": "5R",
+       "label": "5 × 7 in"
+      },
+      {
+       "id": "LG",
+       "label": "5.5 × 8.5 in"
+      },
+      {
+       "id": "SX",
+       "label": "Square · 5.25 in"
+      }
+     ]
+    },
+    {
+     "key": "orientation",
+     "label": "Orientation",
+     "values": [
+      {
+       "id": "ver",
+       "label": "Portrait"
+      },
+      {
+       "id": "hor",
+       "label": "Landscape"
+      }
+     ]
+    },
+    {
+     "key": "paper",
+     "label": "Paper",
+     "values": [
+      {
+       "id": "110-lb-cover-uncoated.fold",
+       "label": "Uncoated · 110 lb"
+      },
+      {
+       "id": "130-lb-cover-uncoated.crease",
+       "label": "Premium uncoated · 130 lb (scored)"
+      },
+      {
+       "id": "130-lb-cover-coated-silk.fold",
+       "label": "Premium silk · 130 lb"
+      },
+      {
+       "id": "130-lb-cover-coated-silk.crease",
+       "label": "Premium silk · 130 lb (scored)"
+      }
+     ]
+    },
+    {
+     "key": "finish",
+     "label": "Finish",
+     "values": [
+      {
+       "id": "none.none",
+       "label": "No coating"
+      },
+      {
+       "id": "matt-protection.1-1",
+       "label": "Matte laminate, both sides"
+      },
+      {
+       "id": "glossy-protection.1-1",
+       "label": "Gloss laminate, both sides"
+      },
+      {
+       "id": "matt-protection.1-0",
+       "label": "Matte laminate, front"
+      },
+      {
+       "id": "glossy-protection.1-0",
+       "label": "Gloss laminate, front"
+      }
+     ]
+    }
+   ],
+   "sideSets": [
+    [
+     "front",
+     "inside-left",
+     "inside-right",
+     "back"
+    ]
+   ],
+   "quantities": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    75,
+    100,
+    150,
+    200,
+    250,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000
+   ],
+   "fromCost": 7.26,
+   "fromQty": 10,
+   "variantCount": 63
+  },
+  "posters": {
+   "slug": "posters",
+   "catalog": "posters",
+   "pricing": "unit",
+   "options": [
+    {
+     "key": "size",
+     "label": "Size",
+     "values": [
+      {
+       "id": "200x250-mm-8x10-inch",
+       "label": "8 × 10 in"
+      },
+      {
+       "id": "270x350-mm-11x14-inch",
+       "label": "11 × 14 in"
+      },
+      {
+       "id": "300x450-mm-12x18-inch",
+       "label": "12 × 18 in"
+      },
+      {
+       "id": "400x500-mm-16x20-inch",
+       "label": "16 × 20 in"
+      },
+      {
+       "id": "450x600-mm-18x24-inch",
+       "label": "18 × 24 in"
+      },
+      {
+       "id": "600x900-mm-24x36-inch",
+       "label": "24 × 36 in"
+      },
+      {
+       "id": "A3",
+       "label": "A3 · 11.7 × 16.5 in"
+      },
+      {
+       "id": "A2",
+       "label": "A2 · 16.5 × 23.4 in"
+      }
+     ]
+    },
+    {
+     "key": "orientation",
+     "label": "Orientation",
+     "values": [
+      {
+       "id": "ver",
+       "label": "Portrait"
+      },
+      {
+       "id": "hor",
+       "label": "Landscape"
+      }
+     ]
+    },
+    {
+     "key": "paper",
+     "label": "Paper",
+     "values": [
+      {
+       "id": "170-gsm-65lb-coated-silk",
+       "label": "Silk · 170 gsm"
+      },
+      {
+       "id": "200-gsm-80lb-coated-silk",
+       "label": "Premium silk · 200 gsm"
+      },
+      {
+       "id": "170-gsm-65lb-uncoated",
+       "label": "Matte · 170 gsm"
+      },
+      {
+       "id": "200-gsm-80lb-uncoated",
+       "label": "Premium matte · 200 gsm"
+      },
+      {
+       "id": "250-gsm-100lb-uncoated-offwhite-archival",
+       "label": "Museum-grade archival matte · 250 gsm"
+      }
+     ]
+    }
+   ],
+   "sideSets": [
+    [
+     "front"
+    ]
+   ],
+   "quantities": [],
+   "fromCost": 4.49,
+   "fromQty": 1,
+   "variantCount": 80
+  },
+  "canvas-prints": {
+   "slug": "canvas-prints",
+   "catalog": "canvas",
+   "pricing": "unit",
+   "options": [
+    {
+     "key": "size",
+     "label": "Size",
+     "values": [
+      {
+       "id": "200x250-mm-8x10-inch",
+       "label": "8 × 10 in"
+      },
+      {
+       "id": "300x300-mm-12x12-inch",
+       "label": "12 × 12 in"
+      },
+      {
+       "id": "300x400-mm-12x16-inch",
+       "label": "12 × 16 in"
+      },
+      {
+       "id": "400x500-mm-16x20-inch",
+       "label": "16 × 20 in"
+      },
+      {
+       "id": "450x600-mm-18x24-inch",
+       "label": "18 × 24 in"
+      },
+      {
+       "id": "500x700-mm-20x28-inch",
+       "label": "20 × 28 in"
+      },
+      {
+       "id": "600x900-mm-24x36-inch",
+       "label": "24 × 36 in"
+      }
+     ]
+    },
+    {
+     "key": "orientation",
+     "label": "Orientation",
+     "values": [
+      {
+       "id": "ver",
+       "label": "Portrait"
+      },
+      {
+       "id": "hor",
+       "label": "Landscape"
+      }
+     ]
+    },
+    {
+     "key": "frame",
+     "label": "Frame depth",
+     "values": [
+      {
+       "id": "wood-fsc-slim",
+       "label": "Slim · 2 cm"
+      },
+      {
+       "id": "wood-fsc-thick",
+       "label": "Gallery · 4 cm"
+      }
+     ]
+    }
+   ],
+   "sideSets": [
+    [
+     "front"
+    ]
+   ],
+   "quantities": [],
+   "fromCost": 14.59,
+   "fromQty": 1,
+   "variantCount": 28
+  },
+  "framed-posters": {
+   "slug": "framed-posters",
+   "catalog": "framed-posters",
+   "pricing": "unit",
+   "options": [
+    {
+     "key": "size",
+     "label": "Size",
+     "values": [
+      {
+       "id": "12x12-inch",
+       "label": "12 × 12 in"
+      },
+      {
+       "id": "12x16-inch",
+       "label": "12 × 16 in"
+      },
+      {
+       "id": "12x18-inch",
+       "label": "12 × 18 in"
+      },
+      {
+       "id": "11x17-inch",
+       "label": "11 × 17 in"
+      }
+     ]
+    },
+    {
+     "key": "orientation",
+     "label": "Orientation",
+     "values": [
+      {
+       "id": "ver",
+       "label": "Portrait"
+      },
+      {
+       "id": "hor",
+       "label": "Landscape"
+      }
+     ]
+    },
+    {
+     "key": "frame",
+     "label": "Frame",
+     "values": [
+      {
+       "id": "black",
+       "label": "Black",
+       "swatch": "#1f1f1f"
+      },
+      {
+       "id": "white",
+       "label": "White",
+       "swatch": "#f4f4f2"
+      },
+      {
+       "id": "natural-wood",
+       "label": "Natural wood",
+       "swatch": "#c8a27a"
+      },
+      {
+       "id": "dark-wood",
+       "label": "Dark wood",
+       "swatch": "#5b3a24"
+      }
+     ]
+    },
+    {
+     "key": "paper",
+     "label": "Paper",
+     "values": [
+      {
+       "id": "80-lb-cover-coated-silk",
+       "label": "Premium silk"
+      },
+      {
+       "id": "80-lb-cover-uncoated",
+       "label": "Premium matte"
+      },
+      {
+       "id": "65-lb-cover-coated-silk",
+       "label": "Silk"
+      },
+      {
+       "id": "65-lb-cover-uncoated",
+       "label": "Matte"
+      }
+     ]
+    }
+   ],
+   "sideSets": [
+    [
+     "front"
+    ]
+   ],
+   "quantities": [],
+   "fromCost": 26.44,
+   "fromQty": 1,
+   "variantCount": 80
+  },
+  "t-shirts": {
+   "slug": "t-shirts",
+   "catalog": "t-shirts",
+   "pricing": "unit",
+   "options": [
+    {
+     "key": "color",
+     "label": "Color",
+     "values": [
+      {
+       "id": "white",
+       "label": "White",
+       "swatch": "#FFFFFF"
+      },
+      {
+       "id": "black",
+       "label": "Black",
+       "swatch": "#2D2926"
+      },
+      {
+       "id": "navy",
+       "label": "Navy",
+       "swatch": "#202A44"
+      },
+      {
+       "id": "athletic-heather",
+       "label": "Athletic Heather",
+       "swatch": "#ADAEB0"
+      },
+      {
+       "id": "red",
+       "label": "Red",
+       "swatch": "#BA0C2F"
+      },
+      {
+       "id": "forest",
+       "label": "Forest",
+       "swatch": "#183028"
+      },
+      {
+       "id": "maroon",
+       "label": "Maroon",
+       "swatch": "#5B2B42"
+      },
+      {
+       "id": "heather-navy",
+       "label": "Heather Navy",
+       "swatch": "#3B4559"
+      },
+      {
+       "id": "true-royal",
+       "label": "True Royal",
+       "swatch": "#4C619C"
+      },
+      {
+       "id": "kelly",
+       "label": "Kelly",
+       "swatch": "#007A53"
+      },
+      {
+       "id": "cardinal",
+       "label": "Cardinal",
+       "swatch": "#9B2743"
+      },
+      {
+       "id": "natural",
+       "label": "Natural",
+       "swatch": "#DFD1A7"
+      },
+      {
+       "id": "ash",
+       "label": "Ash",
+       "swatch": "#EDF1FF"
+      },
+      {
+       "id": "aqua",
+       "label": "Aqua",
+       "swatch": "#4298B5"
+      },
+      {
+       "id": "asphalt",
+       "label": "Asphalt",
+       "swatch": "#6C6864"
+      },
+      {
+       "id": "baby-blue",
+       "label": "Baby Blue",
+       "swatch": "#83B0C1"
+      }
+     ]
+    },
+    {
+     "key": "size",
+     "label": "Size",
+     "values": [
+      {
+       "id": "XS",
+       "label": "XS"
+      },
+      {
+       "id": "S",
+       "label": "S"
+      },
+      {
+       "id": "M",
+       "label": "M"
+      },
+      {
+       "id": "L",
+       "label": "L"
+      },
+      {
+       "id": "XL",
+       "label": "XL"
+      },
+      {
+       "id": "2XL",
+       "label": "2XL"
+      },
+      {
+       "id": "3XL",
+       "label": "3XL"
+      }
+     ]
+    },
+    {
+     "key": "print",
+     "label": "Print on",
+     "values": [
+      {
+       "id": "4-0",
+       "label": "Front"
+      },
+      {
+       "id": "0-4",
+       "label": "Back"
+      },
+      {
+       "id": "4-4",
+       "label": "Front & back"
+      }
+     ]
+    }
+   ],
+   "sideSets": [
+    [
+     "back"
+    ],
+    [
+     "front"
+    ],
+    [
+     "front",
+     "back"
+    ]
+   ],
+   "quantities": [],
+   "fromCost": 10.39,
+   "fromQty": 1,
+   "variantCount": 336
+  },
+  "hoodies": {
+   "slug": "hoodies",
+   "catalog": "hoodies",
+   "pricing": "unit",
+   "options": [
+    {
+     "key": "color",
+     "label": "Color",
+     "values": [
+      {
+       "id": "white",
+       "label": "White",
+       "swatch": "#FFFFFF"
+      },
+      {
+       "id": "black",
+       "label": "Black",
+       "swatch": "#25282A"
+      },
+      {
+       "id": "navy",
+       "label": "Navy",
+       "swatch": "#263147"
+      },
+      {
+       "id": "sport-grey",
+       "label": "Sport Grey",
+       "swatch": "#97999B"
+      },
+      {
+       "id": "dark-heather",
+       "label": "Dark Heather",
+       "swatch": "#425563"
+      },
+      {
+       "id": "red",
+       "label": "Red",
+       "swatch": "#D50032"
+      },
+      {
+       "id": "royal",
+       "label": "Royal",
+       "swatch": "#224D8F"
+      },
+      {
+       "id": "forest-green",
+       "label": "Forest Green",
+       "swatch": "#273B33"
+      },
+      {
+       "id": "maroon",
+       "label": "Maroon",
+       "swatch": "#5B2B42"
+      },
+      {
+       "id": "sand",
+       "label": "Sand",
+       "swatch": "#CABFAD"
+      },
+      {
+       "id": "ash",
+       "label": "Ash",
+       "swatch": "#C8C9C7"
+      },
+      {
+       "id": "azalea",
+       "label": "Azalea",
+       "swatch": "#DD74A1"
+      },
+      {
+       "id": "cardinal-red",
+       "label": "Cardinal Red",
+       "swatch": "#8A1538"
+      },
+      {
+       "id": "carolina-blue",
+       "label": "Carolina Blue",
+       "swatch": "#7BA4DB"
+      },
+      {
+       "id": "cherry-red",
+       "label": "Cherry Red",
+       "swatch": "#AC2B37"
+      },
+      {
+       "id": "dark-chocolate",
+       "label": "Dark Chocolate",
+       "swatch": "#2C231A"
+      }
+     ]
+    },
+    {
+     "key": "size",
+     "label": "Size",
+     "values": [
+      {
+       "id": "S",
+       "label": "S"
+      },
+      {
+       "id": "M",
+       "label": "M"
+      },
+      {
+       "id": "L",
+       "label": "L"
+      },
+      {
+       "id": "XL",
+       "label": "XL"
+      },
+      {
+       "id": "2XL",
+       "label": "2XL"
+      },
+      {
+       "id": "3XL",
+       "label": "3XL"
+      }
+     ]
+    },
+    {
+     "key": "print",
+     "label": "Print on",
+     "values": [
+      {
+       "id": "4-0",
+       "label": "Front"
+      },
+      {
+       "id": "0-4",
+       "label": "Back"
+      },
+      {
+       "id": "4-4",
+       "label": "Front & back"
+      }
+     ]
+    }
+   ],
+   "sideSets": [
+    [
+     "back"
+    ],
+    [
+     "front"
+    ],
+    [
+     "front",
+     "back"
+    ]
+   ],
+   "quantities": [],
+   "fromCost": 21.59,
+   "fromQty": 1,
+   "variantCount": 288
+  },
+  "sweatshirts": {
+   "slug": "sweatshirts",
+   "catalog": "sweatshirts",
+   "pricing": "unit",
+   "options": [
+    {
+     "key": "color",
+     "label": "Color",
+     "values": [
+      {
+       "id": "white",
+       "label": "White",
+       "swatch": "#FFFFFF"
+      },
+      {
+       "id": "black",
+       "label": "Black",
+       "swatch": "#25282A"
+      },
+      {
+       "id": "navy",
+       "label": "Navy",
+       "swatch": "#263147"
+      },
+      {
+       "id": "sport-grey",
+       "label": "Sport Grey",
+       "swatch": "#97999B"
+      },
+      {
+       "id": "dark-heather",
+       "label": "Dark Heather",
+       "swatch": "#425563"
+      },
+      {
+       "id": "red",
+       "label": "Red",
+       "swatch": "#D50032"
+      },
+      {
+       "id": "forest-green",
+       "label": "Forest Green",
+       "swatch": "#273B33"
+      },
+      {
+       "id": "maroon",
+       "label": "Maroon",
+       "swatch": "#5B2B42"
+      },
+      {
+       "id": "sand",
+       "label": "Sand",
+       "swatch": "#CABFAD"
+      },
+      {
+       "id": "ash",
+       "label": "Ash",
+       "swatch": "#C8C9C7"
+      },
+      {
+       "id": "cardinal-red",
+       "label": "Cardinal Red",
+       "swatch": "#8A1538"
+      },
+      {
+       "id": "carolina-blue",
+       "label": "Carolina Blue",
+       "swatch": "#7BA4DB"
+      },
+      {
+       "id": "dark-chocolate",
+       "label": "Dark Chocolate",
+       "swatch": "#2C231A"
+      },
+      {
+       "id": "garnet",
+       "label": "Garnet",
+       "swatch": "#7D2935"
+      },
+      {
+       "id": "gold",
+       "label": "Gold",
+       "swatch": "#EEAD1A"
+      },
+      {
+       "id": "graphite-heather",
+       "label": "Graphite Heather",
+       "swatch": "#707372"
+      }
+     ]
+    },
+    {
+     "key": "size",
+     "label": "Size",
+     "values": [
+      {
+       "id": "S",
+       "label": "S"
+      },
+      {
+       "id": "M",
+       "label": "M"
+      },
+      {
+       "id": "L",
+       "label": "L"
+      },
+      {
+       "id": "XL",
+       "label": "XL"
+      },
+      {
+       "id": "2XL",
+       "label": "2XL"
+      },
+      {
+       "id": "3XL",
+       "label": "3XL"
+      }
+     ]
+    },
+    {
+     "key": "print",
+     "label": "Print on",
+     "values": [
+      {
+       "id": "4-0",
+       "label": "Front"
+      },
+      {
+       "id": "0-4",
+       "label": "Back"
+      },
+      {
+       "id": "4-4",
+       "label": "Front & back"
+      }
+     ]
+    }
+   ],
+   "sideSets": [
+    [
+     "back"
+    ],
+    [
+     "front"
+    ],
+    [
+     "front",
+     "back"
+    ]
+   ],
+   "quantities": [],
+   "fromCost": 15.99,
+   "fromQty": 1,
+   "variantCount": 288
+  },
+  "mugs": {
+   "slug": "mugs",
+   "catalog": "mugs",
+   "pricing": "unit",
+   "options": [
+    {
+     "key": "style",
+     "label": "Mug",
+     "values": [
+      {
+       "id": "11-oz.ceramic-white",
+       "label": "11 oz · white ceramic"
+      },
+      {
+       "id": "15-oz.ceramic-white",
+       "label": "15 oz · white ceramic"
+      },
+      {
+       "id": "11-oz.ceramic-black",
+       "label": "11 oz · black inside & handle"
+      },
+      {
+       "id": "11-oz.ceramic-blue",
+       "label": "11 oz · blue inside & handle"
+      },
+      {
+       "id": "11-oz.ceramic-red",
+       "label": "11 oz · red inside & handle"
+      },
+      {
+       "id": "11-oz.ceramic-pink",
+       "label": "11 oz · pink inside & handle"
+      },
+      {
+       "id": "11-oz.ceramic-yellow",
+       "label": "11 oz · yellow inside & handle"
+      },
+      {
+       "id": "11-oz.ceramic-green",
+       "label": "11 oz · green inside & handle"
+      }
+     ]
+    }
+   ],
+   "sideSets": [
+    [
+     "wrap"
+    ]
+   ],
+   "quantities": [],
+   "fromCost": 6.26,
+   "fromQty": 1,
+   "variantCount": 8
+  },
+  "tote-bags": {
+   "slug": "tote-bags",
+   "catalog": "tote-bags",
+   "pricing": "unit",
+   "options": [
+    {
+     "key": "quality",
+     "label": "Bag",
+     "values": [
+      {
+       "id": "clc",
+       "label": "Classic cotton tote"
+      },
+      {
+       "id": "prm",
+       "label": "Premium heavy cotton tote"
+      }
+     ]
+    },
+    {
+     "key": "color",
+     "label": "Color",
+     "values": [
+      {
+       "id": "natural",
+       "label": "Natural",
+       "swatch": "#e9dfc9"
+      },
+      {
+       "id": "black",
+       "label": "Black",
+       "swatch": "#1f1f1f"
+      },
+      {
+       "id": "white",
+       "label": "White",
+       "swatch": "#f7f7f5"
+      },
+      {
+       "id": "navy",
+       "label": "Navy",
+       "swatch": "#1f2a44"
+      },
+      {
+       "id": "red",
+       "label": "Red",
+       "swatch": "#b3202a"
+      }
+     ]
+    },
+    {
+     "key": "print",
+     "label": "Print on",
+     "values": [
+      {
+       "id": "4-0",
+       "label": "One side"
+      },
+      {
+       "id": "4-4",
+       "label": "Both sides"
+      }
+     ]
+    }
+   ],
+   "sideSets": [
+    [
+     "front"
+    ],
+    [
+     "front",
+     "back"
+    ]
+   ],
+   "quantities": [],
+   "fromCost": 11.36,
+   "fromQty": 1,
+   "variantCount": 14
+  }
+ }
+}

@@ -1515,3 +1515,85 @@
 @media (prefers-reduced-motion: reduce) {
   .cc-rise { animation: none; }
 }
+
+
+/* ── Bespoke industry pages (src/components/industry) ─────────────────────────────────────────── */
+.ix { font-family: var(--i-body); }
+.ix header, .ix footer { font-family: Inter, system-ui, sans-serif; }
+.ix .i-display { font-family: var(--i-display); font-weight: var(--i-display-weight, 600); letter-spacing: var(--i-display-track, -0.02em); text-transform: var(--i-display-case, none); }
+.ix .i-mono { font-family: var(--i-mono, ui-monospace, SFMono-Regular, Menlo, monospace); }
+.ix .i-script { font-family: var(--i-script, cursive); }
+.ix-cta { background: var(--i-cta-bg); color: var(--i-cta-fg); --i-line: var(--i-cta-line, rgba(255,255,255,0.22)); --i-fg: var(--i-cta-fg); }
+.ix ::selection { background: var(--i-accent); color: var(--i-accent-fg); }
+
+@keyframes ix-draw { to { stroke-dashoffset: 0; } }
+.ix-draw { stroke-dasharray: var(--len, 1200); stroke-dashoffset: var(--len, 1200); animation: ix-draw var(--dur, 3s) cubic-bezier(0.65, 0, 0.35, 1) var(--delay, 0s) forwards; }
+@keyframes ix-ecg { 0% { stroke-dashoffset: 900; } 60%, 100% { stroke-dashoffset: 0; } }
+.ix-ecg { stroke-dasharray: 900; animation: ix-ecg 3.2s ease-in-out infinite; }
+@keyframes ix-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.ix-float { animation: ix-float var(--dur, 6s) ease-in-out var(--delay, 0s) infinite; }
+@keyframes ix-breathe { 0%, 100% { transform: scale(1); opacity: 0.55; } 50% { transform: scale(1.08); opacity: 0.85; } }
+.ix-breathe { animation: ix-breathe 7s ease-in-out infinite; }
+@keyframes ix-marquee { to { transform: translateX(-50%); } }
+.ix-marquee { animation: ix-marquee var(--dur, 40s) linear infinite; }
+@keyframes ix-caret { 50% { opacity: 0; } }
+.ix-caret { animation: ix-caret 1s step-end infinite; }
+@keyframes ix-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.ix-type { animation: ix-type var(--dur, 1.6s) steps(var(--steps, 40)) var(--delay, 0s) both; }
+@keyframes ix-steam { 0% { transform: translateY(8px) scaleX(1); opacity: 0; } 30% { opacity: 0.7; } 100% { transform: translateY(-34px) scaleX(1.4); opacity: 0; } }
+.ix-steam { animation: ix-steam 3.6s ease-in-out var(--delay, 0s) infinite; transform-origin: bottom; }
+@keyframes ix-flow { to { stroke-dashoffset: -40; } }
+.ix-flow { stroke-dasharray: 4 10; animation: ix-flow 1.2s linear infinite; }
+@keyframes ix-slot { 0%, 22% { background: var(--i-surface); color: inherit; } 28%, 70% { background: var(--i-accent); color: var(--i-accent-fg); } 78%, 100% { background: var(--i-surface); color: inherit; } }
+.ix-slot { animation: ix-slot 6s ease-in-out var(--delay, 0s) infinite; }
+@keyframes ix-tick { 0%, 15% { transform: scale(0); } 25%, 100% { transform: scale(1); } }
+.ix-tick { animation: ix-tick 5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay, 0s) infinite; }
+@keyframes ix-grid { to { background-position: 0 64px; } }
+.ix-gridfloor { animation: ix-grid 2.4s linear infinite; }
+@keyframes ix-shimmer { to { background-position: 200% center; } }
+.ix-shimmer { background-size: 200% auto; animation: ix-shimmer 6s linear infinite; }
+@keyframes ix-twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+.ix-twinkle { animation: ix-twinkle var(--dur, 4s) ease-in-out var(--delay, 0s) infinite; }
+@keyframes ix-toast { 0%, 10% { transform: translateY(14px); opacity: 0; } 18%, 55% { transform: translateY(0); opacity: 1; } 65%, 100% { transform: translateY(-8px); opacity: 0; } }
+.ix-toast { animation: ix-toast 5s ease-in-out infinite; }
+@keyframes ix-progress { 0% { width: 8%; } 30% { width: 38%; } 60% { width: 70%; } 85%, 100% { width: 100%; } }
+.ix-progress { animation: ix-progress 5s ease-in-out infinite; }
+@keyframes ix-swing { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.ix-swing { animation: ix-swing 5s ease-in-out infinite; transform-origin: top center; }
+@media (prefers-reduced-motion: reduce) {
+  .ix [class*="ix-"] { animation: none !important; }
+  .ix .ix-draw, .ix .ix-ecg { stroke-dashoffset: 0; }
+  .ix .ix-type { clip-path: none; }
+}
+
+/* Industry pages v2: cards, grain, spotlight */
+.ix .ix-card { position: relative; border-radius: calc(var(--i-r) + 4px); border: 1px solid var(--i-line); background: var(--i-surface); box-shadow: 0 1px 0 color-mix(in srgb, var(--i-fg) 4%, transparent), 0 24px 60px -48px color-mix(in srgb, var(--i-fg) 40%, transparent); }
+.ix .ix-spot { position: relative; }
+.ix .ix-card.ix-spot::before { content: ""; pointer-events: none; position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity .5s; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--i-accent) 11%, transparent), transparent 65%); }
+.ix .ix-card.ix-spot:hover::before { opacity: 1; }
+.ix::after { content: ""; pointer-events: none; position: fixed; inset: 0; z-index: 60; opacity: var(--i-grain, 0.035); mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@keyframes ix-pulse-ring { 0% { transform: scale(0.8); opacity: 0.7; } 100% { transform: scale(2.2); opacity: 0; } }
+.ix-pulse::after { content: ""; position: absolute; inset: 0; border-radius: 999px; background: currentColor; animation: ix-pulse-ring 1.8s ease-out infinite; }
+
+.ix-construction .ix-cta, .ix-construction .ix-feat { --i-accent: #facc15; --i-accent-fg: #171717; }
+
+/* Industry pages v3: light, layered */
+.ix .ix-card { background: var(--i-surface); border: 1px solid var(--i-line); box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 14px 34px -18px rgba(15,23,42,0.14), 0 44px 90px -56px rgba(15,23,42,0.22); transition: transform .6s cubic-bezier(0.16,1,0.3,1), box-shadow .6s, border-color .4s; }
+.ix .ix-card.ix-lift:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 20px 44px -18px rgba(15,23,42,0.18), 0 60px 110px -56px rgba(15,23,42,0.28); }
+@keyframes ix-drift { 0% { transform: translate(0,0) scale(1); } 33% { transform: translate(40px,-30px) scale(1.08); } 66% { transform: translate(-30px,20px) scale(0.95); } 100% { transform: translate(0,0) scale(1); } }
+.ix-drift { animation: ix-drift 24s ease-in-out infinite; }
+
+/* Industry pages v4: enterprise. No grain or spotlight; a quiet eyebrow inside the H1. */
+.ix::after { content: none; }
+.ix .ix-eyebrow { font-family: var(--i-body); font-size: 15px; line-height: 1.4; font-weight: 500; letter-spacing: 0; text-transform: none; font-style: normal; color: var(--i-accent); }
+.ix-construction .ix-eyebrow { color: var(--i-fg); }
+.ix :focus-visible { outline: 2px solid var(--i-accent); outline-offset: 2px; }
+
+/* Website cost calculator: range thumb, and a clean printed estimate */
+.calc-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 999px; background: hsl(var(--background)); border: 2px solid hsl(var(--primary)); box-shadow: 0 1px 3px rgba(15,23,42,0.2); cursor: grab; }
+.calc-range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 999px; background: hsl(var(--background)); border: 2px solid hsl(var(--primary)); box-shadow: 0 1px 3px rgba(15,23,42,0.2); cursor: grab; }
+.calc-range:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 6px; }
+@media print {
+  body:has(.calc-root) header, body:has(.calc-root) footer { display: none !important; }
+  .calc-root { background: #fff !important; }
+}

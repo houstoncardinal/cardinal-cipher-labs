@@ -181,12 +181,12 @@ function LeadDetail({ lead, onClose }: { lead: Lead; onClose: () => void }) {
       </dl>
       {quoteLines(lead).length > 0 && (
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Quote they built</p>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{lead.form_name === 'cost-calculator' ? 'Estimate from the cost calculator' : 'Quote they built'}</p>
           <div className="border border-border">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border bg-secondary/60 text-left text-[11px] uppercase tracking-wider text-muted-foreground">
-                  <th className="px-3 py-2 font-semibold">Piece</th>
+                  <th className="px-3 py-2 font-semibold">Item</th>
                   <th className="px-3 py-2 text-right font-semibold">Qty</th>
                   <th className="px-3 py-2 text-right font-semibold">Price</th>
                   <th className="px-3 py-2 text-right font-semibold">Total</th>
@@ -209,7 +209,7 @@ function LeadDetail({ lead, onClose }: { lead: Lead; onClose: () => void }) {
               <tfoot>
                 <tr className="border-t border-border bg-secondary/40">
                   <td colSpan={3} className="px-3 py-2 text-right text-xs text-muted-foreground">
-                    Estimate shown to them{quoteLines(lead).some((l) => l.from) ? ' (some prices are “from”)' : ''}
+                    {lead.form_name === 'cost-calculator' ? 'One-time estimate shown to them (starting prices; monthly items not included)' : `Estimate shown to them${quoteLines(lead).some((l) => l.from) ? ' (some prices are “from”)' : ''}`}
                   </td>
                   <td className="px-3 py-2 text-right font-display text-base font-semibold tabular-nums text-foreground">{money(lead.quote_estimate)}</td>
                 </tr>
@@ -412,7 +412,12 @@ export function AdminLeads() {
                   </span>
                   <span className="min-w-0 truncate text-sm text-foreground">
                     {serviceName(l.service)}
-                    {quoteLines(l).length > 0 ? (
+                    {l.form_name === 'cost-calculator' ? (
+                      <span className="text-muted-foreground">
+                        {' '}
+                        · Calculator: {l.plan}, {money(l.quote_estimate)}
+                      </span>
+                    ) : quoteLines(l).length > 0 ? (
                       <span className="text-muted-foreground">
                         {' '}
                         · Quote: {quoteLines(l).reduce((n, x) => n + x.qty, 0)} pieces, {money(l.quote_estimate)}

@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Sparkles, ArrowRight, BookOpen, Briefcase, ChevronDown, Clock, Info, Mail, Menu, Phone, X } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, Clock, Info, LayoutGrid, Mail, Menu, Phone, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { serviceGroups, services } from "@/lib/services-catalog";
 import { industries } from "@/lib/industries";
+import { houstonLinks } from "@/lib/landing-pages";
 import { ScrollProgress } from "@/components/site/motion";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 
@@ -12,16 +13,18 @@ type PanelId = "services" | "industries" | "company";
 
 // Primary nav stays short; secondary pages live under "Company"
 const simpleLinks = [
-  { label: "Work", href: "/portfolio" },
+  { label: "Print shop", href: "/print" },
   { label: "Pricing", href: "/pricing" },
 ];
 const companyLinks = [
-  { label: "About", href: "/about", icon: Info, blurb: "Our story, values, and team" },
-  { label: "Our founder", href: "/about/hunain-qureshi", icon: Sparkles, blurb: "Hunain Qureshi's story" },
-  { label: "Insights", href: "/blog", icon: BookOpen, blurb: "Guides on web, SEO, AI & growth" },
-  { label: "Careers", href: "/careers", icon: Briefcase, blurb: "Work with Cardinal" },
-  { label: "Contact", href: "/contact", icon: Mail, blurb: "Start a conversation" },
+  { label: "About", href: "/about", icon: Info, blurb: "Who we are and how we work" },
+  { label: "Portfolio", href: "/portfolio", icon: LayoutGrid, blurb: "Websites and apps we've built for clients" },
+  { label: "Insights", href: "/blog", icon: BookOpen, blurb: "Guides on web, SEO, AI and growth" },
+  { label: "Contact", href: "/contact", icon: Mail, blurb: "Start a conversation with our team" },
 ];
+// Houston pages that aren't already in the industries list
+const industryHrefs = new Set(industries.map((i) => i.href));
+const houstonSpecialties = houstonLinks.filter((l) => !industryHrefs.has(l.href));
 const PANEL_LABEL: Record<PanelId, string> = { services: "Services", industries: "Industries", company: "Company" };
 const PANEL_ROOT: Record<PanelId, string[]> = {
   services: ["/services"],
@@ -47,95 +50,115 @@ export function Logo({ inverted = false, className }: { inverted?: boolean; clas
   );
 }
 
-function ServicesPanel({ onNavigate }: { onNavigate: () => void }) {
+/** One menu link: a clear label with a short description underneath. */
+function MenuLink({ href, title, blurb, onNavigate }: { href: string; title: string; blurb?: string; onNavigate: () => void }) {
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_3fr]">
-      <div>
-        <p className="font-display text-2xl font-semibold text-foreground">Services</p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          One senior team to build, design, and grow your digital business.
-        </p>
-        <Link to="/services" onClick={onNavigate} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
-          All services <ArrowRight className="h-4 w-4" />
+    <li>
+      <Link to={href} onClick={onNavigate} className="group -mx-3 block rounded-[6px] px-3 py-2 transition-colors hover:bg-secondary focus-visible:bg-secondary focus-visible:outline-none">
+        <span className="block text-[15px] font-medium leading-snug text-foreground group-hover:text-primary">{title}</span>
+        {blurb && <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{blurb}</span>}
+      </Link>
+    </li>
+  );
+}
+
+/** A column of links under a small heading. */
+function MenuGroup({ title, children, className }: { title: string; children: ReactNode; className?: string }) {
+  return (
+    <div className={className}>
+      <p className="mb-3 text-[13px] font-semibold text-muted-foreground">{title}</p>
+      <ul className="space-y-0.5">{children}</ul>
+    </div>
+  );
+}
+
+/** Slim bar along the bottom of every menu: the overview link on the left, the team on the right. */
+function MenuFooter({ link, onNavigate }: { link?: { label: string; href: string }; onNavigate: () => void }) {
+  return (
+    <div className="flex items-center justify-between border-t border-border bg-secondary px-10 py-3.5 text-[14px]">
+      {link ? (
+        <Link to={link.href} onClick={onNavigate} className="inline-flex items-center gap-1.5 font-semibold text-foreground hover:text-primary">
+          {link.label} <ArrowRight className="h-4 w-4" />
+        </Link>
+      ) : (
+        <span />
+      )}
+      <div className="flex items-center gap-6">
+        <a href="tel:281-901-7016" className="inline-flex items-center gap-2 font-medium text-foreground hover:text-primary">
+          <Phone className="h-4 w-4 text-muted-foreground" /> (281) 901-7016
+        </a>
+        <Link to="/contact" onClick={onNavigate} className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline">
+          Start a project <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
-      <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
+    </div>
+  );
+}
+
+function ServicesPanel({ onNavigate }: { onNavigate: () => void }) {
+  return (
+    <>
+      <div className="grid grid-cols-4 gap-10 px-10 py-8">
         {serviceGroups.map((g) => (
-          <div key={g.group}>
-            <p className="mb-4 border-b border-border pb-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">{g.title}</p>
-            <ul className="space-y-4">
-              {services.filter((s) => s.group === g.group).map((s) => (
-                <li key={s.slug}>
-                  <Link to={s.path} onClick={onNavigate} className="group block">
-                    <span className="font-medium text-foreground group-hover:text-primary">{s.name}</span>
-                    <span className="mt-0.5 block text-sm text-muted-foreground">{s.menuBlurb}</span>
-                  </Link>
-                </li>
+          <MenuGroup key={g.group} title={g.title}>
+            {services
+              .filter((s) => s.group === g.group)
+              .map((s) => (
+                <MenuLink key={s.slug} href={s.path} title={s.name} blurb={s.menuBlurb} onNavigate={onNavigate} />
               ))}
-            </ul>
-          </div>
+          </MenuGroup>
         ))}
       </div>
-    </div>
+      <MenuFooter link={{ label: "View all services", href: "/services" }} onNavigate={onNavigate} />
+    </>
   );
 }
 
 function IndustriesPanel({ onNavigate }: { onNavigate: () => void }) {
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_3fr]">
-      <div>
-        <p className="font-display text-2xl font-semibold text-foreground">Industries</p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Deep experience in regulated and high-stakes industries.
-        </p>
+    <>
+      <div className="grid grid-cols-4 gap-10 px-10 py-8">
+        <MenuGroup title="Industries" className="col-span-2">
+          <div className="grid grid-cols-2 gap-x-10">
+            {industries.map((ind) => (
+              <MenuLink key={ind.href} href={ind.href} title={ind.name} blurb={ind.blurb} onNavigate={onNavigate} />
+            ))}
+          </div>
+        </MenuGroup>
+        <MenuGroup title="Houston" className="col-span-2 border-l border-border pl-10">
+          <div className="grid grid-cols-2 gap-x-10">
+            {houstonSpecialties.map((l) => (
+              <MenuLink key={l.href} href={l.href} title={l.label} onNavigate={onNavigate} />
+            ))}
+          </div>
+        </MenuGroup>
       </div>
-      <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-3">
-        {industries.map((ind) => (
-          <li key={ind.href}>
-            <Link to={ind.href} onClick={onNavigate} className="group flex gap-3">
-              <ind.icon className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-              <span>
-                <span className="font-medium text-foreground group-hover:text-primary">{ind.name}</span>
-                <span className="mt-0.5 block text-sm text-muted-foreground">{ind.blurb}</span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+      <MenuFooter onNavigate={onNavigate} />
+    </>
   );
 }
 
 function CompanyPanel({ onNavigate }: { onNavigate: () => void }) {
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_2fr_1.2fr]">
-      <div>
-        <p className="font-display text-2xl font-semibold text-foreground">Company</p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">A Houston web, app, and digital growth team.</p>
+    <>
+      <div className="grid grid-cols-4 gap-10 px-10 py-8">
+        <MenuGroup title="Company" className="col-span-2">
+          <div className="grid grid-cols-2 gap-x-10">
+            {companyLinks.map((l) => (
+              <MenuLink key={l.href} href={l.href} title={l.label} blurb={l.blurb} onNavigate={onNavigate} />
+            ))}
+          </div>
+        </MenuGroup>
+        <div className="col-span-2 border-l border-border pl-10">
+          <p className="mb-3 text-[13px] font-semibold text-muted-foreground">Start a project</p>
+          <p className="max-w-sm text-[15px] leading-relaxed text-foreground">Book a free consultation. You'll get a written plan and a fixed price before any work begins.</p>
+          <p className="mt-3 flex items-center gap-2 text-[13px] text-muted-foreground">
+            <Clock className="h-3.5 w-3.5" /> Weekdays, 9 AM to 6 PM Central
+          </p>
+        </div>
       </div>
-      <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-        {companyLinks.map((l) => (
-          <li key={l.href}>
-            <Link to={l.href} onClick={onNavigate} className="group flex gap-3">
-              <l.icon className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-              <span>
-                <span className="font-medium text-foreground group-hover:text-primary">{l.label}</span>
-                <span className="mt-0.5 block text-sm text-muted-foreground">{l.blurb}</span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <div className="border border-border bg-secondary p-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Talk to us</p>
-        <a href="tel:281-901-7016" className="mt-3 flex items-center gap-2 font-display text-xl font-semibold text-foreground hover:text-primary">
-          <Phone className="h-4 w-4" /> (281) 901-7016
-        </a>
-        <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
-          <Clock className="h-4 w-4" /> Mon–Fri, 9AM–6PM CST
-        </p>
-      </div>
-    </div>
+      <MenuFooter onNavigate={onNavigate} />
+    </>
   );
 }
 
@@ -189,9 +212,9 @@ export function Header() {
 
   const navLinkClass = (active: boolean) =>
     cn(
-      "relative inline-flex h-[72px] items-center gap-1 text-[15px] font-medium transition-colors",
+      "relative inline-flex h-[72px] items-center gap-1.5 text-[15px] font-semibold tracking-[-0.005em] transition-colors",
       "after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform",
-      active ? "text-foreground after:scale-x-100" : "text-text-secondary hover:text-foreground hover:after:scale-x-100",
+      active ? "text-primary after:scale-x-100" : "text-foreground hover:text-primary",
     );
 
   return (
@@ -215,14 +238,14 @@ export function Header() {
                 aria-controls={`panel-${id}`}
                 onMouseEnter={() => open(id)}
                 onClick={() => setOpenPanel(openPanel === id ? null : id)}
-                className={navLinkClass(openPanel === id || PANEL_ROOT[id].some((r) => location.pathname.startsWith(r)))}
+                className={navLinkClass(openPanel ? openPanel === id : PANEL_ROOT[id].some((r) => location.pathname.startsWith(r)))}
               >
                 {PANEL_LABEL[id]}
-                <ChevronDown className={cn("h-4 w-4 transition-transform", openPanel === id && "rotate-180")} />
+                <ChevronDown className={cn("h-3.5 w-3.5 opacity-60 transition-transform", openPanel === id && "rotate-180")} />
               </button>
             ))}
             {simpleLinks.map((l) => (
-              <Link key={l.href} to={l.href} onMouseEnter={scheduleClose} className={navLinkClass(isActive(l.href))}>
+              <Link key={l.href} to={l.href} onMouseEnter={scheduleClose} className={navLinkClass(!openPanel && isActive(l.href))}>
                 {l.label}
               </Link>
             ))}
@@ -232,10 +255,10 @@ export function Header() {
               aria-controls="panel-company"
               onMouseEnter={() => open("company")}
               onClick={() => setOpenPanel(openPanel === "company" ? null : "company")}
-              className={navLinkClass(openPanel === "company" || companyLinks.some((l) => isActive(l.href)))}
+              className={navLinkClass(openPanel ? openPanel === "company" : companyLinks.some((l) => isActive(l.href)))}
             >
               Company
-              <ChevronDown className={cn("h-4 w-4 transition-transform", openPanel === "company" && "rotate-180")} />
+              <ChevronDown className={cn("h-3.5 w-3.5 opacity-60 transition-transform", openPanel === "company" && "rotate-180")} />
             </button>
           </nav>
 
@@ -287,14 +310,15 @@ export function Header() {
             <motion.div
               id={`panel-${openPanel}`}
               key={openPanel}
-              initial={{ opacity: 0, y: -6 }}
+              initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.18 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.16 }}
               onMouseEnter={() => open(openPanel)}
-              className="absolute inset-x-0 top-full hidden border-b border-border bg-background xl:block"
+              className="absolute inset-x-0 top-full hidden border-y border-border bg-background shadow-[0_32px_64px_-24px_rgba(15,23,42,0.28)] xl:block"
             >
-              <div className="mx-auto w-full max-w-[1280px] px-10 py-10">
+              <div className="mx-auto w-full max-w-[1280px] px-10">
+                <div className="overflow-hidden border-x border-border">
                 {openPanel === "services" ? (
                   <ServicesPanel onNavigate={() => setOpenPanel(null)} />
                 ) : openPanel === "industries" ? (
@@ -302,11 +326,27 @@ export function Header() {
                 ) : (
                   <CompanyPanel onNavigate={() => setOpenPanel(null)} />
                 )}
+                </div>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </header>
+
+      {/* Dim the page behind an open mega menu so the menu stands out */}
+      <AnimatePresence>
+        {openPanel && (
+          <motion.div
+            aria-hidden
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
+            onClick={() => setOpenPanel(null)}
+            className="fixed inset-x-0 bottom-0 top-[72px] z-40 hidden bg-ink/25 xl:block"
+          />
+        )}
+      </AnimatePresence>
 
       {/* Mobile menu */}
       <AnimatePresence>
@@ -334,7 +374,7 @@ export function Header() {
                     <ul className="space-y-3 pb-5">
                       {(id === "services"
                         ? [{ label: "All services", href: "/services" }, ...services.map((s) => ({ label: s.name, href: s.path }))]
-                        : industries.map((i) => ({ label: i.name, href: i.href }))
+                        : [...industries.map((i) => ({ label: i.name, href: i.href })), ...houstonSpecialties]
                       ).map((item) => (
                         <li key={item.href}>
                           <Link to={item.href} className="block text-text-secondary hover:text-primary">{item.label}</Link>

@@ -4,6 +4,7 @@ import { ServicePageLayout } from "@/components/services/ServicePageLayout";
 import { GraphicDesignPage } from "@/components/services/GraphicDesignPage";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { HoustonClassicLayout, IndustryClassicLayout } from "@/components/services/ClassicLandingLayouts";
+import { IndustryPage, hasIndustryTheme } from "@/components/industry";
 import { services } from "@/lib/services-catalog";
 import { landingPages } from "@/lib/landing-pages";
 import { startPages } from "@/lib/start-pages";
@@ -27,6 +28,14 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import WebsiteCostCalculator from "./pages/WebsiteCostCalculator";
 import ReviewPage from "./pages/ReviewPage";
+import PrintShop from "./pages/print/PrintShop";
+import PrintProductPage from "./pages/print/PrintProductPage";
+import { printProducts } from "@/lib/print/catalog";
+
+// Client-only print shop pages (designer, cart, order status): loaded on demand, served from app.html.
+const PrintDesigner = lazy(() => import("./pages/print/PrintDesigner"));
+const PrintCart = lazy(() => import("./pages/print/PrintCart"));
+const PrintOrder = lazy(() => import("./pages/print/PrintOrder"));
 
 // The admin app is loaded on demand so public pages never download it.
 const AdminLogin = lazy(() => import("./pages/admin/Login").then((m) => ({ default: m.AdminLogin })));
@@ -46,6 +55,8 @@ const AdminSearchPerformance = lazy(() => import("./pages/admin/SearchPerformanc
 const AdminTraffic = lazy(() => import("./pages/admin/Traffic").then((m) => ({ default: m.AdminTraffic })));
 const AdminSiteHealth = lazy(() => import("./pages/admin/SiteHealth").then((m) => ({ default: m.AdminSiteHealth })));
 const AdminConnections = lazy(() => import("./pages/admin/Connections").then((m) => ({ default: m.AdminConnections })));
+const AdminPrintOrders = lazy(() => import("./pages/admin/PrintOrders").then((m) => ({ default: m.AdminPrintOrders })));
+const AdminPrintSettings = lazy(() => import("./pages/admin/PrintSettings").then((m) => ({ default: m.AdminPrintSettings })));
 const AdminLayout = lazy(() => import("@/components/admin/AdminLayout").then((m) => ({ default: m.AdminLayout })));
 
 /** Hand-built pages. Service, landing, case-study and blog pages come from their data files. */
@@ -63,6 +74,7 @@ const staticPages: { path: string; element: JSX.Element }[] = [
   { path: "/review", element: <ReviewPage /> },
   { path: "/privacy-policy", element: <PrivacyPolicy /> },
   { path: "/terms-of-service", element: <TermsOfService /> },
+  { path: "/print", element: <PrintShop /> },
 ];
 
 /** Pre-rendered but kept out of the sitemap (carry noindex). */
@@ -76,6 +88,7 @@ export const publicPaths: string[] = [
   ...startPages.map((p) => p.path),
   ...caseStudies.filter((c) => c.detail).map((c) => `/portfolio/${c.slug}`),
   ...blogArticles.map((a) => `/blog/${a.slug}`),
+  ...printProducts.map((p) => p.path),
 ];
 
 export { redirects };
@@ -97,7 +110,11 @@ export function AppRoutes() {
     <Routes>
       {staticPages.map((p) => <Route key={p.path} path={p.path} element={p.element} />)}
       {landingPages.map((p) => (
-        <Route key={p.path} path={p.path} element={p.kind === "houston" ? <HoustonClassicLayout page={p} /> : <IndustryClassicLayout page={p} />} />
+        <Route
+          key={p.path}
+          path={p.path}
+          element={hasIndustryTheme(p.path) ? <IndustryPage page={p} /> : p.kind === "houston" ? <HoustonClassicLayout page={p} /> : <IndustryClassicLayout page={p} />}
+        />
       ))}
       {startPages.map((p) => (
         <Route key={p.path} path={p.path} element={<StartLandingLayout page={p} />} />
@@ -108,6 +125,10 @@ export function AppRoutes() {
       <Route path="/services/:slug" element={<ServiceBySlug />} />
       <Route path="/portfolio/:slug" element={<CaseStudyPage />} />
       <Route path="/blog/:slug" element={<BlogArticle />} />
+      <Route path="/print/cart" element={<Suspense fallback={<AdminLoading />}><PrintCart /></Suspense>} />
+      <Route path="/print/order/:id" element={<Suspense fallback={<AdminLoading />}><PrintOrder /></Suspense>} />
+      <Route path="/print/:slug" element={<PrintProductPage />} />
+      <Route path="/print/:slug/design" element={<Suspense fallback={<AdminLoading />}><PrintDesigner /></Suspense>} />
 
       <Route path="/admin/login" element={<Suspense fallback={<AdminLoading />}><AdminLogin /></Suspense>} />
       <Route
@@ -131,6 +152,8 @@ export function AppRoutes() {
         <Route path="traffic" element={<AdminTraffic />} />
         <Route path="site-health" element={<AdminSiteHealth />} />
         <Route path="connections" element={<AdminConnections />} />
+        <Route path="print-orders" element={<AdminPrintOrders />} />
+        <Route path="print-settings" element={<AdminPrintSettings />} />
         <Route path="clients" element={<AdminClients />} />
         <Route path="projects" element={<AdminProjects />} />
         <Route path="documents" element={<AdminDocuments />} />

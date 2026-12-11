@@ -162,7 +162,7 @@ export default function BlogArticle() {
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-text-secondary md:text-xl">{article.excerpt}</p>
                 <p className="mt-8 text-sm text-muted-foreground">
-                  By <Link to={FOUNDER_PATH} className="font-semibold text-foreground hover:text-primary">{article.author}</Link>, Founder of Cardinal Consulting
+                  By <Link to={FOUNDER_PATH} className="font-semibold text-foreground hover:text-primary">{article.author}</Link>
                   <span aria-hidden> · </span>
                   <time dateTime={article.date}>{date}</time>
                   <span aria-hidden> · </span>
@@ -251,27 +251,14 @@ export default function BlogArticle() {
               </motion.div>
 
               {/* Author */}
-              <section className="mt-14 flex gap-5 border-t border-border pt-8" aria-label="About the author">
-                {founder.photo ? (
-                  <img src={founder.photo} alt={article.author} width={56} height={56} loading="lazy" decoding="async" className="h-14 w-14 shrink-0 rounded-full object-cover" />
-                ) : (
-                  <span aria-hidden className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-ink font-display text-lg font-semibold text-ink-foreground">
-                    {article.author.split(" ").map((n) => n[0]).join("")}
-                  </span>
-                )}
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Written by</p>
-                  <p className="mt-1 font-display text-lg font-semibold text-foreground">
-                    <Link to={FOUNDER_PATH} className="hover:text-primary">{article.author}</Link>
-                  </p>
-                  <p className="mt-2 leading-relaxed text-text-secondary">
-                    {founder.shortBio}{" "}
-                    <Link to={FOUNDER_PATH} className="font-medium text-foreground underline-offset-4 hover:text-primary hover:underline">More about Hunain</Link>
-                  </p>
-                  <p className="mt-2 text-sm">
-                    <Link to="/about#how-we-work" className="text-muted-foreground underline underline-offset-4 hover:text-primary">How we write our articles and use AI</Link>
-                  </p>
-                </div>
+              <section className="mt-14 border-t border-border pt-8" aria-label="About the author">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Written by</p>
+                <p className="mt-1 font-display text-lg font-semibold text-foreground">
+                  <Link to={FOUNDER_PATH} className="hover:text-primary">{article.author}</Link>
+                </p>
+                <p className="mt-2 text-sm">
+                  <Link to="/about#how-we-work" className="text-muted-foreground underline underline-offset-4 hover:text-primary">How we write our articles and use AI</Link>
+                </p>
               </section>
 
               {/* Sources */}

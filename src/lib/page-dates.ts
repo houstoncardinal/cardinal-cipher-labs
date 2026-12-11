@@ -24,11 +24,13 @@ const PAGES: Record<string, string> = {
   "/review": "2026-11-25",
   "/privacy-policy": "2026-11-30",
   "/terms-of-service": "2026-11-01",
+  "/print": "2026-12-10",
 };
 
 /** Page families that share one data file and layout. First match wins. */
 const FAMILIES: [RegExp, string][] = [
   [/^\/services\//, "2026-11-25"],
+  [/^\/print\//, "2026-12-10"],
   [/^\/houston-/, "2026-12-09"],
   [/^\/industry\//, "2026-12-09"],
   [/^\/start\//, "2026-11-25"],

@@ -10,6 +10,8 @@ import {
   Lightbulb,
   LineChart,
   Plug,
+  Printer,
+  Settings2,
   ExternalLink,
   FileText,
   FolderKanban,
@@ -29,8 +31,9 @@ import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { ThemeToggle } from '@/components/site/ThemeToggle';
 import { cn } from '@/lib/utils';
+import { useNewPrintOrders } from '@/lib/print/admin';
 
-type NavItem = { name: string; href: string; icon: LucideIcon; badge?: 'newLeads' | 'urgentInsights' };
+type NavItem = { name: string; href: string; icon: LucideIcon; badge?: 'newLeads' | 'urgentInsights' | 'printReview' };
 const NAV: { section: string; items: NavItem[] }[] = [
   { section: 'Overview', items: [{ name: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard }] },
   {
@@ -50,6 +53,13 @@ const NAV: { section: string; items: NavItem[] }[] = [
       { name: 'Website traffic', href: '/admin/traffic', icon: LineChart },
       { name: 'Site health', href: '/admin/site-health', icon: HeartPulse },
       { name: 'Connections', href: '/admin/connections', icon: Plug },
+    ],
+  },
+  {
+    section: 'Print shop',
+    items: [
+      { name: 'Print orders', href: '/admin/print-orders', icon: Printer, badge: 'printReview' },
+      { name: 'Print settings', href: '/admin/print-settings', icon: Settings2 },
     ],
   },
   {
@@ -104,6 +114,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const location = useLocation();
   const { data: newLeads = 0 } = useNewLeadCount();
   const { data: urgent = 0 } = useUrgentInsights();
+  const { data: printReview = 0 } = useNewPrintOrders();
   return (
     <div className="flex h-full flex-col">
       <Link to="/admin/dashboard" onClick={onNavigate} className="flex h-16 items-center gap-3 border-b border-border px-5">
@@ -132,6 +143,9 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                       <span className="flex-1">{item.name}</span>
                       {item.badge === 'urgentInsights' && urgent > 0 && (
                         <span className="min-w-5 rounded-full bg-amber-500 px-1.5 py-0.5 text-center text-[10px] font-bold text-white">{urgent}</span>
+                      )}
+                      {item.badge === 'printReview' && printReview > 0 && (
+                        <span className="min-w-5 rounded-full bg-blue-600 px-1.5 py-0.5 text-center text-[10px] font-bold text-white">{printReview}</span>
                       )}
                       {item.badge === 'newLeads' && newLeads > 0 && (
                         <span className="min-w-5 rounded-full bg-primary px-1.5 py-0.5 text-center text-[10px] font-bold text-primary-foreground">{newLeads}</span>
