@@ -17,6 +17,7 @@ export { homeFaqs } from "./lib/home-faqs";
 export { siteConfig } from "./lib/seo-config";
 export { pageUpdated } from "./lib/page-dates";
 export { printProducts, fromLabel as printFromLabel } from "./lib/print/catalog";
+export { PRINT_SHOP_PUBLIC } from "./lib/features";
 /** Await before render(url): loads anything the page renders from on-demand modules (blog text). */
 export { preloadForPath as preload } from "./lib/blog-content";
 

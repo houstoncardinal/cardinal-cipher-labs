@@ -5,6 +5,7 @@ import { Logo } from "@/components/layout/Header";
 import { services } from "@/lib/services-catalog";
 import { industries } from "@/lib/industries";
 import { houstonLinks } from "@/lib/landing-pages";
+import { PRINT_SHOP_PUBLIC } from "@/lib/features";
 import { Spotlight } from "@/components/site/motion";
 
 const company = [
@@ -14,7 +15,7 @@ const company = [
   { label: "Insights", href: "/blog" },
   { label: "Careers", href: "/careers" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Print Shop", href: "/print" },
+  ...(PRINT_SHOP_PUBLIC ? [{ label: "Print Shop", href: "/print" }] : []),
   { label: "Website Cost Calculator", href: "/website-cost-calculator" },
   { label: "Contact", href: "/contact" },
 ];

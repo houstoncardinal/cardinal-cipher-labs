@@ -11,6 +11,7 @@ import {
   LineChart,
   Plug,
   Printer,
+  Eye,
   Settings2,
   ExternalLink,
   FileText,
@@ -60,6 +61,7 @@ const NAV: { section: string; items: NavItem[] }[] = [
     items: [
       { name: 'Print orders', href: '/admin/print-orders', icon: Printer, badge: 'printReview' },
       { name: 'Print settings', href: '/admin/print-settings', icon: Settings2 },
+      { name: 'Preview shop', href: '/print', icon: Eye },
     ],
   },
   {

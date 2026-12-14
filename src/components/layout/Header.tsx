@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { serviceGroups, services } from "@/lib/services-catalog";
 import { industries } from "@/lib/industries";
 import { houstonLinks } from "@/lib/landing-pages";
+import { PRINT_SHOP_PUBLIC } from "@/lib/features";
 import { ScrollProgress } from "@/components/site/motion";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 
@@ -13,7 +14,7 @@ type PanelId = "services" | "industries" | "company";
 
 // Primary nav stays short; secondary pages live under "Company"
 const simpleLinks = [
-  { label: "Print shop", href: "/print" },
+  ...(PRINT_SHOP_PUBLIC ? [{ label: "Print shop", href: "/print" }] : []),
   { label: "Pricing", href: "/pricing" },
 ];
 const companyLinks = [

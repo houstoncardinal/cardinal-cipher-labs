@@ -14,6 +14,8 @@ import { articles as blogArticles } from "@/lib/blog-data";
 import { redirects } from "@/lib/redirects";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import { useAuth } from "@/contexts/AuthContext";
+import { PRINT_SHOP_PUBLIC } from "@/lib/features";
 import About from "./pages/About";
 import FounderStory from "./pages/FounderStory";
 import PortfolioPage from "./pages/PortfolioPage";
@@ -74,7 +76,7 @@ const staticPages: { path: string; element: JSX.Element }[] = [
   { path: "/review", element: <ReviewPage /> },
   { path: "/privacy-policy", element: <PrivacyPolicy /> },
   { path: "/terms-of-service", element: <TermsOfService /> },
-  { path: "/print", element: <PrintShop /> },
+  ...(PRINT_SHOP_PUBLIC ? [{ path: "/print", element: <PrintShop /> }] : []),
 ];
 
 /** Pre-rendered but kept out of the sitemap (carry noindex). */
@@ -88,13 +90,32 @@ export const publicPaths: string[] = [
   ...startPages.map((p) => p.path),
   ...caseStudies.filter((c) => c.detail).map((c) => `/portfolio/${c.slug}`),
   ...blogArticles.map((a) => `/blog/${a.slug}`),
-  ...printProducts.map((p) => p.path),
+  ...(PRINT_SHOP_PUBLIC ? printProducts.map((p) => p.path) : []),
 ];
 
 export { redirects };
 
 function AdminLoading() {
   return <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">Loading…</div>;
+}
+
+/**
+ * The print shop while it is hidden (PRINT_SHOP_PUBLIC = false): visitors get the 404 page;
+ * signed-in admins see the shop with a preview notice. Renders the 404 page until the session
+ * check finishes, so the pre-rendered 404 hydrates without a mismatch.
+ */
+function PrintGate({ children }: { children: JSX.Element }) {
+  const { user, loading } = useAuth();
+  if (PRINT_SHOP_PUBLIC) return children;
+  if (loading || !user) return <NotFound />;
+  return (
+    <>
+      {children}
+      <div role="status" className="fixed bottom-4 left-1/2 z-[60] -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-4 py-2 text-xs font-semibold text-ink-foreground shadow-lg">
+        Admin preview: the print shop is hidden from the public
+      </div>
+    </>
+  );
 }
 
 function ServiceBySlug() {
@@ -125,10 +146,11 @@ export function AppRoutes() {
       <Route path="/services/:slug" element={<ServiceBySlug />} />
       <Route path="/portfolio/:slug" element={<CaseStudyPage />} />
       <Route path="/blog/:slug" element={<BlogArticle />} />
-      <Route path="/print/cart" element={<Suspense fallback={<AdminLoading />}><PrintCart /></Suspense>} />
-      <Route path="/print/order/:id" element={<Suspense fallback={<AdminLoading />}><PrintOrder /></Suspense>} />
-      <Route path="/print/:slug" element={<PrintProductPage />} />
-      <Route path="/print/:slug/design" element={<Suspense fallback={<AdminLoading />}><PrintDesigner /></Suspense>} />
+      {!PRINT_SHOP_PUBLIC && <Route path="/print" element={<PrintGate><PrintShop /></PrintGate>} />}
+      <Route path="/print/cart" element={<PrintGate><Suspense fallback={<AdminLoading />}><PrintCart /></Suspense></PrintGate>} />
+      <Route path="/print/order/:id" element={<PrintGate><Suspense fallback={<AdminLoading />}><PrintOrder /></Suspense></PrintGate>} />
+      <Route path="/print/:slug" element={<PrintGate><PrintProductPage /></PrintGate>} />
+      <Route path="/print/:slug/design" element={<PrintGate><Suspense fallback={<AdminLoading />}><PrintDesigner /></Suspense></PrintGate>} />
 
       <Route path="/admin/login" element={<Suspense fallback={<AdminLoading />}><AdminLogin /></Suspense>} />
       <Route
