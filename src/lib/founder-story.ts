@@ -8,6 +8,8 @@ export const founder = {
   name: "Hunain Qureshi",
   role: "Founder & CEO, Cardinal Consulting",
   photo: "/team/hunain-qureshi.jpg" as string | undefined,
+  /** Verified professional profiles, emitted as schema.org sameAs */
+  linkedin: "https://www.linkedin.com/in/hunain-m-qureshi/",
   /** One line under the name on the founder page */
   headline: "Hunain builds systems for businesses: the applications that run the work, the virtual infrastructure they run on, and the design that makes it all feel like one company.",
   /** Author box, landing pages, structured data */

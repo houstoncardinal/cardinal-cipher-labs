@@ -28,6 +28,7 @@ export default function FounderStory() {
     homeLocation: { "@type": "City", name: "Houston", containedInPlace: { "@type": "State", name: "Texas" } },
     knowsAbout: ["Systems design", "Application development", "Web development", "Mobile app development", "Virtualization", "Cloud infrastructure", "Graphic design", "Brand identity design", "UX/UI design"],
     ...(founder.photo ? { image: `${siteConfig.url}${founder.photo}` } : {}),
+    sameAs: [founder.linkedin],
   };
   const schemas = [
     { "@context": "https://schema.org", "@type": "ProfilePage", "@id": `${url}#webpage`, url, name: `${founder.name}, Founder of Cardinal Consulting`, mainEntity: { "@id": person["@id"] }, about: { "@id": person["@id"] } },
@@ -115,6 +116,9 @@ export default function FounderStory() {
                   <Link to="/portfolio" className="inline-flex h-12 items-center gap-2 border border-border px-6 font-semibold text-foreground transition-colors hover:border-foreground">
                     See the work
                   </Link>
+                  <a href={founder.linkedin} target="_blank" rel="me noopener noreferrer" className="inline-flex h-12 items-center gap-2 border border-border px-6 font-semibold text-foreground transition-colors hover:border-foreground">
+                    LinkedIn
+                  </a>
                 </div>
               </div>
 

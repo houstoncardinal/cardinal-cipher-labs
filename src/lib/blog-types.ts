@@ -22,6 +22,8 @@ export interface BlogArticle {
   priority: number;
   author: string;
   date: string;
+  /** Exact publication time with time zone (ISO 8601), e.g. "2026-12-13T07:00:00-06:00". News articles should set it. */
+  publishedAt?: string;
   readTime: string;
   featured: boolean;
   keywords: string[];
@@ -64,7 +66,7 @@ export interface BlogPillar {
 }
 
 /** Fields every listing needs: kept in the generated index so pages don't ship article text. */
-export const META_KEYS = ["slug", "format", "title", "seoTitle", "excerpt", "seoDescription", "category", "pillar", "priority", "author", "date", "updated", "readTime", "featured", "relatedService", "cover"] as const;
+export const META_KEYS = ["slug", "format", "title", "seoTitle", "excerpt", "seoDescription", "category", "pillar", "priority", "author", "date", "publishedAt", "updated", "readTime", "featured", "relatedService", "cover"] as const;
 
 export type BlogArticleMeta = Pick<BlogArticle, (typeof META_KEYS)[number]> & {
   /** Module that holds the full article, relative to src/lib, without extension */

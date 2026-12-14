@@ -688,3 +688,493 @@ For most businesses, the right time to plan passkey support is the next time the
     },
   },
 ];
+
+// ── December 2026 ──────────────────────────────────────────────────────────────────────────────
+// Published 2026-12-13. Each claim was checked against the primary source linked in `sources`
+// (Google's Search Status Dashboard and documentation, HUMAN Security's measurements, Chrome and
+// Edge developer documentation, the U.S. Census Bureau, Gartner). Where a fact may change (rollout
+// dates, plan availability, preview features) the article says so and links the official page.
+const DEC = "2026-12-13";
+const SRC2 = {
+  coreDec: { label: "Google Search Status Dashboard — December 2026 core update (preannounced November 24, 2026)", url: "https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X" },
+  spamDec: { label: "Google Search Status Dashboard — December 2026 spam update (December 8–9, 2026)", url: "https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z" },
+  rankingHistory: { label: "Google Search Status Dashboard — Ranking update history", url: "https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history" },
+  stayInformed: { label: "Google Search Central — How to stay informed on Google Search ranking updates (updated December 1, 2026)", url: "https://developers.google.com/search/docs/ranking/stay-informed" },
+  coreGuidance: { label: "Google Search Central — Google Search's core updates and your website", url: "https://developers.google.com/search/docs/appearance/core-updates" },
+  trafficDrops: { label: "Google Search Central — Debugging drops in Google Search traffic", url: "https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops" },
+  cma: { label: "UK Competition and Markets Authority — Google Search fair ranking conduct requirement", url: "https://www.gov.uk/find-digital-markets-measures/google-search-fair-ranking-conduct-requirement" },
+  serDec: { label: "Search Engine Roundtable — Google December 2026 core update preannounced (November 24, 2026)", url: "https://www.seroundtable.com/google-december-2026-core-update-42615.html" },
+  humanNov: { label: "HUMAN Security — State of Agentic Traffic, November 2026 (December 9, 2026)", url: "https://www.humansecurity.com/learn/blog/november-2026-agentic-traffic/" },
+  humanOct: { label: "HUMAN Security — State of Agentic Traffic, October 2026 (November 9, 2026)", url: "https://www.humansecurity.com/learn/blog/october-2026-agentic-traffic/" },
+  webmcpChrome: { label: "Chrome for Developers — WebMCP (updated October 7, 2026)", url: "https://developer.chrome.com/docs/ai/webmcp" },
+  webmcpSpec: { label: "W3C Web Machine Learning Community Group — WebMCP explainer", url: "https://github.com/webmachinelearning/webmcp" },
+  edgeWebmcp: { label: "Microsoft Edge Blog — New in Edge for developers: make your site agent-ready (September 21, 2026)", url: "https://blogs.windows.com/msedgedev/2026/09/21/new-in-edge-for-developers-create-better-components-and-make-your-site-agent-ready/" },
+  geminiAgent: { label: "Google — Bringing the Gemini agent to businesses everywhere, Sundar Pichai (December 9, 2026)", url: "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/" },
+  workspaceAgent: { label: "Google Workspace Blog — Introducing the Gemini agent and minis in Google Workspace (December 9, 2026)", url: "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace" },
+  censusAi: { label: "U.S. Census Bureau — Large firms with at least 20 employees biggest AI users (Business Trends and Outlook Survey, May 2026)", url: "https://www.census.gov/library/stories/2026/05/ai-use-businesses.html" },
+  gartnerHype: { label: "Gartner — What the 2026 Hype Cycle for Agentic AI reveals (April 15, 2026)", url: "https://www.gartner.com/en/articles/hype-cycle-for-agentic-ai" },
+};
+
+export const latestNews: BlogArticle[] = [
+  // 1 ── December 2026 core update ──────────────────────────────────────
+  {
+    slug: "google-december-2026-core-update",
+    format: "news",
+    title: "Google Preannounced Its December 2026 Core Update. Here's What Changes and How to Prepare",
+    seoTitle: "Google's December 2026 Core Update: How to Prepare",
+    seoDescription: "Google has preannounced its December 2026 core update, a first. It targets longer, complex questions and personalized results. What we know and what to do now.",
+    excerpt: "For the first time, Google has announced a core update before releasing it. The December 2026 update will change how Search ranks content for longer, more complex questions and how it personalizes results. Here is what Google has confirmed, what it means, and the checklist we are giving clients before it lands.",
+    category: "News & Analysis",
+    pillar: "news",
+    priority: 1,
+    author: AUTHOR,
+    date: DEC,
+    publishedAt: "2026-12-13T07:00:00-06:00",
+    readTime: "9 min read",
+    featured: true,
+    keywords: ["Google December 2026 core update", "Google core update", "December 2026 core update", "Google algorithm update", "Google preannounced core update", "Google personalized search results", "Google spam update December 2026", "core update recovery", "SEO news"],
+    relatedService: "/services/seo-analytics",
+    cover: { kicker: "The December 2026 core update", motif: "rank" },
+    about: [
+      { name: "Google Search", sameAs: "https://www.wikidata.org/wiki/Q9366" },
+      { name: "search engine optimization", sameAs: "https://www.wikidata.org/wiki/Q180711" },
+    ],
+    sources: [SRC2.coreDec, SRC2.stayInformed, SRC2.coreGuidance, SRC2.rankingHistory, SRC2.spamDec, SRC2.trafficDrops, SRC2.cma, SRC2.serDec],
+    takeaways: [
+      "On November 24, 2026, Google preannounced its December 2026 core update on the Search Status Dashboard: the first time it has announced a core update before releasing it.",
+      "Google says the update improves how its systems understand and rank relevant content, including for longer and more complex questions, and improves personalized results for people who have personalization turned on.",
+      "As of December 13, the update had not started. Google told Search Engine Roundtable it has no release date and will announce the rollout the day it begins.",
+      "Google's own guidance is to wait until an update is marked complete, plus at least a week of data, before judging its effect. The work that matters happens before it starts.",
+    ],
+    faqs: [
+      { question: "When will the Google December 2026 core update roll out?", answer: "Google has said only that it is scheduled for December 2026. As of December 13, 2026, the Search Status Dashboard showed it as preannounced, not rolling out, and a Google spokesperson told Search Engine Roundtable there was no date yet and that Google would announce it the day it starts. Core updates typically take about two weeks to roll out fully." },
+      { question: "What is changing in the December 2026 core update?", answer: "In Google's words, the update \"focuses on multiple improvements to how our systems understand and rank relevant content (including for longer and more complex questions), as well as improving personalized results for people who have personalization turned on.\" It applies to all locations and languages where Google Search is available." },
+      { question: "Why did Google announce this core update in advance?", answer: "Google published a new page in December 2026 explaining when it gives notice of ranking changes. It says it gives notice for actionable policy changes and for broad updates that may cause significant ranking shifts, and that for changes where UK users may see a significant ranking shift it gives advance notice in line with the UK Competition and Markets Authority's fair ranking conduct requirements for Google." },
+      { question: "Should I change my website before the core update?", answer: "Make improvements that would help your visitors regardless of any update: consolidate thin or overlapping pages, answer your customers' real questions completely, show first-hand experience and evidence, and fix technical problems. Avoid sweeping changes during the rollout itself, because they make it impossible to tell what caused any movement." },
+      { question: "My traffic dropped on December 8 or 9. Was it the core update?", answer: "Not likely. The December 2026 core update had not started by then, but Google's December 2026 spam update ran from December 8 to December 9. A drop in that window is more likely related to the spam update, so review Google's spam policies first." },
+    ],
+    content: {
+      sections: [
+        {
+          heading: "What Google announced, and why it is unusual",
+          body: `On November 24, 2026, at 7:03 a.m. Pacific, Google posted an entry to its Search Status Dashboard that site owners had never seen before: a core update announced weeks before its release. The entry reads that the December 2026 core update "focuses on multiple improvements to how our systems understand and rank relevant content (including for longer and more complex questions), as well as improving personalized results for people who have personalization turned on." It applies to every location and language where Google Search is available, and it is "scheduled to be released in December 2026."
+
+That announcement came the same morning Google finished its November 2026 core update, which had started on November 10 and ran for 13 days and 20 hours. Then, on December 8, Google released its December 2026 spam update, which finished the next day.
+
+The date of the core update itself is still unknown. A Google spokesperson told Barry Schwartz of Search Engine Roundtable: "We don't have a date yet -- we will announce it as usual the day it starts rolling out. It's not imminent." When we checked the dashboard on December 13, the update was still listed as preannounced, with no rollout start.
+
+I run [SEO for businesses](/services/seo-analytics) at Cardinal Consulting, and a heads-up like this is rare and useful. Core updates have always arrived without warning. This time, every business has a window to prepare. This article covers what Google has confirmed, what the two named changes are likely to mean in practice, and the preparation checklist we are working through with clients now.`,
+          visual: {
+            kind: "timeline",
+            title: "Google's confirmed ranking updates in 2026",
+            caption: "Start dates from Google's Search Status Dashboard (all times US/Pacific). Checked December 13, 2026.",
+            items: [
+              { when: "Mar 24", title: "March 2026 spam update", body: "Finished in under a day." },
+              { when: "Mar 27", title: "March 2026 core update", body: "Rolled out over about 12 days." },
+              { when: "May 21", title: "May 2026 core update", body: "Rolled out over about 12 days." },
+              { when: "Jun–Sep", title: "Three spam updates", body: "June 24, August 18 and September 24." },
+              { when: "Nov 10", title: "November 2026 core update", body: "Completed on November 24 after 13 days and 20 hours." },
+              { when: "Nov 24", title: "December core update preannounced", body: "A first: Google announced a core update before releasing it." },
+              { when: "Dec 8", title: "December 2026 spam update", body: "The fifth spam update of 2026. Complete as of December 9." },
+              { when: "Dec 2026", title: "December 2026 core update", body: "Scheduled for December. No start date announced." },
+            ],
+          },
+        },
+        {
+          heading: "Why Google is announcing core updates early now",
+          body: `Alongside the announcement, Google published a new help page, [How to stay informed on Google Search ranking updates](https://developers.google.com/search/docs/ranking/stay-informed), last updated December 1, 2026. It explains when Google gives notice, and it names the reason for the change.
+
+According to the page, Google gives notice when an update "introduces actionable policy requirements or may cause broad ranking shifts for site owners." It gives two examples: actionable policy changes, where site owners may need to adjust their site, content or markup to stay compliant, and significant ranking changes such as core updates. It adds that "for changes where UK users may experience a significant ranking shift, we provide advance notice to site owners in accordance with CMA's fair ranking conduct requirements for Google," referring to the conduct requirements set by the UK Competition and Markets Authority.
+
+Two practical points follow. First, Google does not promise to preannounce every core update; the page describes notice "based on the type of change." Second, Google now names one official place to watch: the Search Status Dashboard, which publishes pre-announcements, rollout start dates and completion notices, and offers an RSS feed. If you rely on social media or newsletters to learn about updates, subscribe to the source instead.`,
+          highlight: "For the first time, businesses get a preparation window before a core update. The ones that use it will not be guessing what changed.",
+        },
+        {
+          heading: "What \"longer and more complex questions\" means for your pages",
+          body: `Google has not explained how its systems will change, and nobody outside Google knows the details. What we can do is read the stated goal against how people now search.
+
+People increasingly type or speak whole questions with several parts, such as "how much does a website cost for a law firm that needs online intake forms in Houston," rather than "law firm website cost." Google's own products encourage this: on December 9, Alphabet CEO Sundar Pichai wrote that AI Mode in Search now runs on Neon, one of Google's Gemini 4 models. A search engine built to answer conversational questions has every reason to get better at ranking pages for them.
+
+The pages that tend to struggle with multi-part questions share a pattern: they answer one narrow slice and leave the rest for another page, or they repeat the same general points as every competitor. The pages that tend to do well answer the full question a real customer asks, in plain language, with specifics: prices or price ranges, timelines, conditions, trade-offs and examples from real experience.
+
+That is also what Google's [guidance on core updates](https://developers.google.com/search/docs/appearance/core-updates) has always asked for. The December update does not change the target. Based on Google's description, it is likely to make the distance between a complete answer and a partial one more visible in rankings.`,
+          visual: {
+            kind: "compare",
+            title: "How a page handles a complex question",
+            caption: "Illustrative example for the question \"how much does a law firm website with online intake cost in Houston?\"",
+            columns: ["Partial answer", "Complete answer"],
+            highlight: 1,
+            rows: [
+              { label: "Price", values: ["\"Prices vary\"", "Starting prices and what drives them up"] },
+              { label: "Intake forms", values: ["Mentioned on a separate page", "Explained in place, with options and cost"] },
+              { label: "Local detail", values: ["None", "Texas bar advertising rules, local market"] },
+              { label: "Evidence", values: ["Generic claims", "Real examples, named sources, first-hand experience"] },
+              { label: "Next step", values: ["\"Contact us\"", "Estimate, timeline and what happens next"] },
+            ],
+          },
+        },
+        {
+          heading: "What the personalization change means",
+          body: `The second named change affects "personalized results for people who have personalization turned on." Google lets signed-in users control whether their Search activity is used to tailor results. For those users, the same query can produce different results from one person to the next.
+
+For businesses, the most immediate consequence is about measurement. Rank-tracking tools check positions from a clean, non-personalized browser. If personalization plays a larger role, those reported positions will describe the experience of fewer real searchers. Google Search Console, which reports the impressions and clicks your site actually received, becomes the more reliable source.
+
+The second consequence is strategic, and here we are interpreting rather than reporting. Personalization generally favors what a person has already engaged with. Customers who know your name, have visited your site, or have searched for your business are the ones most likely to be shown it again. That puts weight on things that build familiarity over time: a strong Google Business Profile, reviews, content people return to, email and social channels, and a brand people search for directly.`,
+          bullets: [
+            "Use Search Console clicks and impressions, not rank-tracker positions, as the main measure of how the update affects you.",
+            "Track branded search (people searching your company name) separately. Growth there shows familiarity compounding.",
+            "Expect more variation between what you see when you search and what a customer sees. Check results signed out or in a private window when you compare.",
+          ],
+        },
+        {
+          heading: "The December spam update already finished",
+          body: `Before the core update arrives, rule out the update that already ran. Google released its December 2026 spam update at 12:29 a.m. Pacific on December 8 and marked it complete at 4:45 a.m. on December 9. It was the fifth spam update Google has announced in 2026, after March, June, August and September.
+
+If your traffic fell sharply on December 8 or 9, the spam update is the more likely cause, because the core update had not started. Spam updates target practices described in Google's [spam policies](https://developers.google.com/search/docs/essentials/spam-policies), such as scaled low-value content, site reputation abuse and manipulative links. Review those first, and resist the urge to rewrite content that has nothing to do with them.`,
+        },
+        {
+          heading: "What to do before the update starts",
+          body: `The preparation window is the real news here. These are the steps we are taking with clients, in order of priority. None of them are tricks; each one makes a site better for the people using it, which is the only durable way to come out of a core update ahead.`,
+          visual: {
+            kind: "steps",
+            title: "Preparing for the December 2026 core update",
+            caption: "Do these before the rollout begins. Avoid major site changes once it starts.",
+            items: [
+              { title: "Save a baseline today", body: "Export Search Console performance data by page and by query for the last 16 months, and note the date. You will need a clean before-and-after comparison, and Search Console only keeps 16 months." },
+              { title: "Find your partial answers", body: "List the questions customers actually ask your team. For each, check whether one page on your site answers it completely. Merge overlapping thin pages into one complete answer and redirect the old URLs." },
+              { title: "Show experience and evidence", body: "Add what only you can say: real prices, timelines, process details, photos of your work, named sources for statistics, and a clear author or reviewer. Google calls this E-E-A-T." },
+              { title: "Fix technical basics", body: "Confirm important pages are indexed, load quickly on phones, and carry accurate structured data. A strong page that Google cannot crawl or render cannot benefit from any update." },
+              { title: "Freeze big changes during the rollout", body: "Once the update starts, hold off on redesigns, URL changes and mass content edits until it completes. Otherwise you cannot tell what caused any movement." },
+              { title: "Subscribe to the source", body: "Follow the Search Status Dashboard RSS feed so you know the day the rollout starts and the day it finishes." },
+            ],
+          },
+        },
+        {
+          heading: "How to judge the impact once it rolls out",
+          body: `Google's advice is direct: wait until the update is marked complete on the Search Status Dashboard, "plus at least a week of post-rollout data," before evaluating traffic changes. Rankings often move several times during a rollout, and early swings can reverse.
+
+When you do evaluate, compare like with like. December is a seasonal month for many industries, and the holidays distort week-over-week comparisons. The checks below separate real ranking changes from noise.`,
+          bullets: [
+            "Compare the same days of the week before and after the rollout, and compare with the same period last year where you have the data.",
+            "Segment by page type (service pages, location pages, articles) to see which kinds of content moved.",
+            "Look at clicks and impressions together. Stable impressions with fewer clicks usually point to changes in the results page, not your rankings.",
+            "Use Google's guide to [debugging drops in Search traffic](https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops) before changing anything.",
+            "If a drop persists, improve the affected pages for people. Google states that recovery can take time and may not happen until a later update.",
+          ],
+        },
+        {
+          heading: "What we're telling our clients",
+          body: `Every core update produces a wave of advice promising fast fixes. There are none. Google has been consistent that core updates reward the most helpful, reliable answer for each search, and that the response to a drop is better content, not technical workarounds.
+
+What is new is the warning. For once, there is time to do the work before the update rather than after it. For most businesses, that work is the same short list: answer your customers' real questions completely, show proof that you have done the work before, keep the site technically sound, and build a name people search for. If you would like a second opinion on where your site stands, our team reviews Search Console data and key pages as part of every [SEO engagement](/services/seo-analytics).`,
+          highlight: "Core updates don't reward a new trick. They reward the page that answers the whole question better than anyone else.",
+        },
+      ],
+      cta: "Want to know how your site is positioned before the December core update lands? Send us your website and we'll reply within one business day with the pages most at risk and what we'd fix first.",
+    },
+  },
+
+  // 2 ── AI agents on websites ─────────────────────────────────────────
+  {
+    slug: "ai-agents-website-traffic-agent-ready-websites",
+    format: "news",
+    title: "AI Agents Now Browse and Shop Your Website. Here's How to Make It Agent-Ready",
+    seoTitle: "AI Agent Traffic Is Surging: Make Your Website Agent-Ready",
+    seoDescription: "AI agent traffic to websites grew 173% in November 2026 and reached 42 times its level a year earlier, HUMAN Security found. What it means and how to get ready.",
+    excerpt: "AI assistants no longer just read the web. They visit websites on people's behalf, compare products and start checkouts. New measurements show that traffic surged in November, and browser makers are testing a standard, WebMCP, that lets websites tell agents exactly what they can do. Here is what changed and what to do about it.",
+    category: "News & Analysis",
+    pillar: "news",
+    priority: 1,
+    author: AUTHOR,
+    date: DEC,
+    publishedAt: "2026-12-13T07:30:00-06:00",
+    readTime: "9 min read",
+    featured: true,
+    keywords: ["AI agent traffic", "agentic traffic", "agent-ready website", "WebMCP", "AI agents websites", "agentic browsing", "Meta Muse agent", "ChatGPT Agent", "AI shopping agents", "web development trends"],
+    relatedService: "/services/web-development",
+    cover: { kicker: "AI agents are your new visitors", motif: "chart" },
+    about: [
+      { name: "intelligent agent", sameAs: "https://www.wikidata.org/wiki/Q1142726" },
+      { name: "Model Context Protocol", sameAs: "https://www.wikidata.org/wiki/Q133436854" },
+      { name: "web design", sameAs: "https://www.wikidata.org/wiki/Q190637" },
+    ],
+    sources: [SRC2.humanNov, SRC2.humanOct, SRC2.webmcpChrome, SRC2.webmcpSpec, SRC2.edgeWebmcp, SRC.structured],
+    takeaways: [
+      "HUMAN Security measured AI-agent traffic in November 2026 at 2.7 times October's level and 42 times November 2025's, across the websites it protects.",
+      "Agents built into large platforms dominate: Meta's Muse, ChatGPT Agent and Grok sent 89% of agent requests. Standalone AI browsers are losing share.",
+      "Agents mostly research: 84% of their categorized requests went to product and search pages and 1.5% to checkout and payment, but agents did place real orders over the holiday weekend.",
+      "WebMCP, a proposed web standard, lets a website expose actions such as booking or checkout as structured tools for agents. It is in an origin trial from Chrome 149 and ready for testing in Microsoft Edge.",
+    ],
+    faqs: [
+      { question: "What is agentic traffic?", answer: "Agentic traffic is visits from AI agents acting on a person's behalf: an assistant such as Meta's Muse or ChatGPT Agent opening pages, searching a catalog, filling in forms or starting a checkout to complete a task the person asked for. It is different from crawlers, which collect pages for search indexes or AI training. HUMAN Security measures the two separately." },
+      { question: "Should I block AI agents from my website?", answer: "For most businesses, no. Agents increasingly act for real customers who are comparing options, so blocking them can remove you from the comparison. A better approach is a policy by area of the site: let agents read product, service and pricing pages, and require stronger verification for logins, accounts and payments." },
+      { question: "What is WebMCP?", answer: "WebMCP is a proposed web standard, developed in the W3C Web Machine Learning Community Group, that lets a website declare actions such as search, booking or checkout as structured tools an AI agent can call, with defined inputs and outputs. Chrome is testing it in an origin trial starting with Chrome 149, and Microsoft Edge says its implementation is ready for testing. It is still a draft and may change." },
+      { question: "Do I need to add WebMCP to my website now?", answer: "Not yet for most sites. It is a draft standard in testing. The valuable work today is making your site readable to agents: key facts in plain text, accessible forms, and accurate structured data. Businesses with an important booking or quote flow can pilot WebMCP through the Chrome origin trial to learn early." },
+      { question: "How can I tell if AI agents are visiting my site?", answer: "Usually not from standard analytics, which HUMAN Security notes generally cannot distinguish agents from human visitors. Server logs, a bot-management service, and checks for agents that sign their requests can reveal agent activity. Meta's Muse began signing requests in November 2026, though HUMAN found about 30% of its requests were unsigned." },
+    ],
+    content: {
+      sections: [
+        {
+          heading: "The numbers: agent traffic grew 173% in one month",
+          body: `For most of the web's history, a visitor was a person or a crawler. A third kind of visitor is now arriving in volume: AI agents that browse, compare and act on behalf of a person who asked them to.
+
+HUMAN Security, which protects websites from bots and fraud, publishes a monthly benchmark of this traffic. Its November 2026 report, published December 9, found agentic traffic grew 2.7 times (173%) from October and reached 42 times its November 2025 level. Over the U.S. holiday shopping weekend, from Thanksgiving through Cyber Monday, agent requests were 73 times the same days a year earlier, and 123 times on e-commerce sites. On Black Friday alone, agents sent 77 times as many requests as on Black Friday 2025. Across those five days, about one in every 120 requests to the sites HUMAN monitors came from an AI agent.
+
+Two caveats matter when reading these figures. They reflect applications protected by HUMAN, not the whole web, and they are measured in requests (each page load or search counts as one), not in visitors. HUMAN also counts agents separately from crawlers, so this is not search engines or AI companies collecting content. These are agents doing tasks for people.
+
+I lead [web development](/services/web-development) at Cardinal Consulting, and this is the shift I would put at the top of any 2027 website plan.`,
+          visual: {
+            kind: "stats",
+            title: "AI agent traffic, November 2026",
+            caption: "Across applications protected by HUMAN Security, measured in requests. Source: HUMAN, State of Agentic Traffic, November 2026.",
+            items: [
+              { value: "173%", label: "Growth from October to November" },
+              { value: "42x", label: "November 2025's level" },
+              { value: "1 in 120", label: "Requests from agents over the holiday weekend" },
+            ],
+          },
+        },
+        {
+          heading: "Who is sending the agents",
+          body: `The agents visiting websites now come mainly from platforms people already use every day. Meta's Muse sent 74% of agentic requests in November, up from 59% in October. ChatGPT Agent was next at 10%, followed by xAI's Grok at 4.3%. Together, those three sent 89% of agent requests. OpenAI's Codex Browser and Codex Chrome extension followed, and Google Agent rose to sixth place in its first full month.
+
+Standalone AI browsers are moving the other way. Perplexity's Comet, which HUMAN measured at 41% of agentic traffic in August, fell to 0.82% in November.
+
+For businesses, the takeaway is that agent visits are not a niche behavior of early adopters using specialized software. They come from the assistants built into the messaging, social and search apps your customers already have open.`,
+          visual: {
+            kind: "bars",
+            title: "Share of AI agent requests by agent, November 2026",
+            caption: "Source: HUMAN Security, State of Agentic Traffic, November 2026.",
+            items: [
+              { label: "Meta Muse", value: 74, display: "74%", highlight: true },
+              { label: "ChatGPT Agent", value: 10, display: "10%" },
+              { label: "Grok (xAI)", value: 4.3, display: "4.3%" },
+              { label: "Codex Browser", value: 3.2, display: "3.2%" },
+              { label: "Codex Chrome extension", value: 2.6, display: "2.6%" },
+              { label: "Google Agent", value: 2.0, display: "2.0%" },
+            ],
+          },
+        },
+        {
+          heading: "What agents actually do on a website",
+          body: `Agents are doing the research phase of a purchase. In November, 84% of the agent requests HUMAN could categorize went to product and search pages. Content pages drew 7.0%, account management 3.2% and login pages 2.5%. Checkout and payment accounted for 1.5%.
+
+That small share still represents real purchases. Over the holiday weekend, checkout requests from agents ran well above their November average, and HUMAN reports that Muse placed 59% of the orders agents made over the weekend, with Grok placing 17%.
+
+The sector mix shows where this is heading. E-commerce received 56% of agent traffic, media 25% and travel 16%. Smaller sectors are growing fast from a low base: financial services and federal and government sites each grew roughly 3.5 times in a month. Healthcare grew 34%, the only sector HUMAN measured that did not at least double.
+
+The practical meaning for a business website is simple. Before a person ever lands on your site, an agent may already have read your product pages, compared your prices with a competitor's and summarized the result. If the agent could not find or understand your information, you may not have been in that summary at all.`,
+          highlight: "Agents do the comparison shopping before your customer arrives. A website an agent cannot read is a website that drops out of the shortlist.",
+        },
+        {
+          heading: "Why your analytics probably can't see it",
+          body: `Most businesses have no idea how much of this traffic they receive. HUMAN states plainly that most analytics tools cannot distinguish AI agents from human visitors, let alone identify which agent is visiting or what it intends.
+
+There is a partial technical fix emerging. Muse began cryptographically signing its requests on November 6 using Web Bot Auth, a proposed method for agents to prove who they are. But HUMAN found that from November 17 to 30, about 30% of Muse's requests were still unsigned, so a site that trusts signatures alone misses three in ten.
+
+This matters beyond curiosity. Agent visits can inflate traffic counts, depress conversion rates, and trigger security tools built to block bots. If you have seen unexplained swings in product-page views or a falling conversion rate with steady sales, agent traffic is worth investigating.`,
+          bullets: [
+            "Review server or CDN logs for agent user agents and signed requests, not just your analytics dashboard.",
+            "If you use a bot-management or web application firewall service, check whether it identifies AI agents separately from scrapers and attackers.",
+            "Watch for pages with high views and unusually short sessions. They may be agent reads rather than lost customers.",
+          ],
+        },
+        {
+          heading: "WebMCP: websites can now tell agents what they can do",
+          body: `Today, most agents use a website the way a person squinting at a screenshot would: they read the page, guess which button does what, and click. That works, but it is slow and error-prone, especially on complex forms.
+
+WebMCP is a proposed web standard designed to fix that. Developed in the W3C's Web Machine Learning Community Group, it lets a website declare its actions as structured "tools" an agent can call directly, such as searching a catalog, filtering results, booking an appointment or starting a checkout. Each tool describes its inputs and outputs with a JSON Schema, so the agent knows exactly what information to supply. As Chrome's documentation puts it: "Instead of an agent reviewing the element, such as a button or a field, to understand its purpose, the website declares the element's purpose, so it's used as intended."
+
+Sites can define tools two ways: with JavaScript (the imperative API) or by annotating existing HTML forms (the declarative API). Tools run visibly on the page, and sensitive actions such as purchases can require the user to confirm in a dialog. The name echoes the Model Context Protocol, the open standard AI assistants use to connect to business tools, and WebMCP brings that idea to the website itself.
+
+The status is early but real. Chrome is running an origin trial starting with Chrome 149, so sites can test WebMCP with real users, and developers can enable it locally with a flag. Microsoft's Edge team wrote in September that its implementation "is ready for testing." Chrome lists the current limitations honestly: the API is designed mainly for browsing with a person involved rather than fully automated, headless use, complex sites may need extra work to expose their state, and agents only discover a site's tools by visiting it.`,
+        },
+        {
+          heading: "An agent-ready checklist for your website",
+          body: `You do not need to rebuild your website for agents. Most of what makes a site agent-ready is what makes it good for people, search engines and assistive technology at the same time. Here is the order we recommend.`,
+          visual: {
+            kind: "steps",
+            title: "Making a business website agent-ready",
+            caption: "In order of impact for most businesses. Steps 1 to 4 help human visitors and search engines too.",
+            items: [
+              { title: "Put key facts in plain text", body: "Prices or price ranges, availability, service areas, hours, policies and lead times should be written on the page, not locked in images, PDFs or chat widgets. An agent can only compare what it can read." },
+              { title: "Build forms with real structure", body: "Use proper HTML form fields, visible labels and clear error messages. Forms built for screen readers are far easier for agents to fill in correctly." },
+              { title: "Add accurate structured data", body: "Mark up products, offers, services, reviews and your business details with schema.org structured data, and keep it in sync with the visible page." },
+              { title: "Set an agent policy by area", body: "Let agents read product, service and pricing pages. Protect login, account and payment flows with verification instead of blocking all automation." },
+              { title: "Pilot WebMCP on one flow", body: "If a booking, quote or search flow drives revenue, register for the Chrome origin trial and expose it as a WebMCP tool, keeping a confirmation step for anything that commits the customer." },
+              { title: "Measure agent visits", body: "Check logs or your bot-management service monthly, and annotate analytics so agent activity is not mistaken for lost customers." },
+            ],
+          },
+        },
+        {
+          heading: "What this means for small and mid-sized businesses",
+          body: `It is easy to file this under "big retailer problem." The numbers suggest otherwise. Agents are now built into apps used by billions of people, and they are being asked to do ordinary local tasks: find a contractor with availability next week, compare two clinics, book a table, request a quote.
+
+The businesses that benefit will be the ones whose websites answer those tasks clearly: what you offer, what it costs, where you work, when you are available and how to book. That has always been good web design. What changes is the reader. Some of your most important visitors will now be software acting for a customer, and they reward clarity even more strictly than people do.
+
+If you are planning a new site or a redesign in 2027, include agent readiness in the brief from the start. Retrofitting structure and plain-text facts into an existing site is possible, but building them in costs far less. Our [web development team](/services/web-development) now reviews agent readiness alongside speed, accessibility and SEO on every project.`,
+          highlight: "Agent-ready is not a new kind of website. It is a clear website, built so that software can read it as easily as people can.",
+        },
+      ],
+      cta: "Curious how agents see your website today? Send us your URL and we'll reply within one business day with what an AI agent can and cannot find on your key pages, and what we'd fix first.",
+    },
+  },
+
+  // 3 ── Gemini agent and minis in Workspace ───────────────────────────
+  {
+    slug: "google-gemini-agent-minis-workspace-small-business",
+    format: "news",
+    title: "Google Just Put AI Agents Inside Gmail and Sheets. What Small Businesses Should Do Next",
+    seoTitle: "Gemini Agent in Gmail and Sheets: A Small Business Guide",
+    seoDescription: "Google brought its Gemini agent and AI 'minis' into Gmail, Sheets and Docs on December 9. What they do, who gets them, the risks, and a small business plan.",
+    excerpt: "On December 9, 2026, Google began rolling out its Gemini agent inside Gmail, Docs, Sheets and Chat, along with \"minis,\" specialized AI coworkers with their own accounts. For businesses on Google Workspace, it is the most accessible business automation launch yet. Here is what it does, who gets it, and how to adopt it without creating new risks.",
+    category: "News & Analysis",
+    pillar: "news",
+    priority: 1,
+    author: AUTHOR,
+    date: DEC,
+    publishedAt: "2026-12-13T08:00:00-06:00",
+    readTime: "8 min read",
+    featured: true,
+    keywords: ["Gemini agent", "Google Workspace AI agent", "Gemini minis", "AI agents for small business", "AI business automation", "Gmail AI Inbox", "agentic AI", "Google Workspace Gemini business plans", "workflow automation"],
+    relatedService: "/services/ai-automation",
+    cover: { kicker: "AI agents arrive in Gmail and Sheets", motif: "spark" },
+    about: [
+      { name: "Google Workspace", sameAs: "https://www.wikidata.org/wiki/Q509284" },
+      { name: "intelligent agent", sameAs: "https://www.wikidata.org/wiki/Q1142726" },
+      { name: "artificial intelligence", sameAs: "https://www.wikidata.org/wiki/Q11660" },
+    ],
+    sources: [SRC2.geminiAgent, SRC2.workspaceAgent, SRC2.censusAi, SRC2.gartnerHype],
+    takeaways: [
+      "Google's Gemini agent can now carry out multi-step work inside Gmail, Docs, Sheets, Slides, Drive and Chat, and connect to tools such as Salesforce, Slack, Jira and Microsoft 365 through the Model Context Protocol.",
+      "\"Minis\" are specialized agents. Team minis get their own Workspace account and email address and start with no access to company data until someone shares it.",
+      "It is rolling out first to new self-service customers on Business Standard and Business Plus; existing customers on eligible plans phase in over the coming weeks.",
+      "Census data shows about one in five U.S. businesses used AI in early 2026, and use among firms with fewer than 20 employees did not significantly change. Small firms that adopt carefully can gain ground.",
+    ],
+    faqs: [
+      { question: "What is the Gemini agent in Google Workspace?", answer: "It is Google's AI agent for business, introduced for enterprise customers in October 2026 and expanded globally on December 9, 2026. Given an objective rather than step-by-step instructions, it can do multi-step work across Gmail, Docs, Sheets, Slides, Drive and Chat, such as drafting replies, building a tracker in Sheets or coordinating meeting times, and it asks for approval before external actions." },
+      { question: "What are Gemini minis?", answer: "Minis are specialized AI agents for a focused role or project. Personal minis work privately under your own account. Team minis are shared coworker agents with their own Workspace account, email address, Drive storage and calendar; they start with no access to company data and see only what people share with them. Minis launched in preview, starting with team minis." },
+      { question: "Which Google Workspace plans get the Gemini agent?", answer: "Google says it is rolling out first to new self-service customers on Business Standard and Business Plus (inside Workspace apps and as a standalone agent) and Business Starter (standalone agent only). Existing customers on eligible Business and Enterprise plans phase in over the coming weeks or can join the Gemini Beta program. The initial rollout excludes Enterprise Starter, Education and personal Google One accounts. Check Google's page for current availability." },
+      { question: "Does Google use my business data to train its AI?", answer: "Google states that Workspace content is not reviewed by humans or used to train its foundation Gemini models without explicit permission. Administrators can also set approval rules, view usage and spending, and apply compliance controls from a new admin console." },
+      { question: "Should a small business start using AI agents now?", answer: "Yes, if you start small and keep a person in control. Begin with one or two well-understood workflows such as inbox triage with drafted replies or a weekly report, keep approval required for anything sent outside the company, and share only the files the agent needs. Expand once you can measure the time saved." },
+    ],
+    content: {
+      sections: [
+        {
+          heading: "What Google announced on December 9",
+          body: `On December 9, 2026, Alphabet CEO Sundar Pichai announced that Google is bringing its Gemini agent to businesses worldwide. Google introduced the agent for enterprise customers in October; this expansion puts it directly inside the Google Workspace apps millions of small and mid-sized businesses already pay for.
+
+Pichai described the shift Google is seeing as moving "from wanting Gemini to know things to wanting Gemini to do things." In practice, the agent takes an objective rather than step-by-step instructions and completes multi-step work across apps. Google's Workspace team gave examples: consolidate a month of vendor email threads into a budget tracker in Sheets, turn two weeks of project threads into an executive summary in Slides, or set up a client visit by finding the right people, drafting the outreach and proposing times.
+
+Several details matter for businesses evaluating it:`,
+          bullets: [
+            "It works where work already happens: Gmail's new AI Inbox flags what needs attention and lets you hand off a multi-step task in one click.",
+            "It pauses for approval. External emails and invites go out only after you approve them, and they go out as you.",
+            "It keeps working after you log off: scheduled, recurring and long-running workflows continue in Google's cloud.",
+            "It connects beyond Google through the Model Context Protocol, an open standard, to tools including Jira, Microsoft 365, Salesforce, ServiceNow and Slack.",
+            "Teams can turn a proven process into a reusable \"skill\" written in plain language, which colleagues can then run under their own permissions.",
+            "Administrators can add Anthropic's Claude models alongside Google's, and Google said OpenAI models would arrive in preview the following week.",
+          ],
+        },
+        {
+          heading: "Minis: AI coworkers with their own accounts",
+          body: `The most novel part of the launch is "minis," specialized agents for a focused role or project. Google built them around a question every business should ask about AI: if an agent can see everyone's email and also message anyone, how do you stop an accidental leak? Google's answer is to separate personal agents from coworker agents.
+
+A personal mini works privately under your own account, with access only to the tools and files you grant it, and cannot send external messages without your approval. A team mini is a coworker agent with its own verified Workspace account, its own email address on a separate agents subdomain, its own Drive storage, calendar and cloud computer. A new team mini starts with no access to company data. You onboard it like a new hire: share specific folders, forward relevant threads, or invite it into a Chat space. Team members can then mention it in Chat or in a Google Docs comment, where it suggests edits under its own name with every change tracked.
+
+Minis launched in preview, starting with team minis; personal minis and multi-user collaboration are following in waves. For enterprise organizations, the ability to create team minis is off by default, and administrators decide who can use it.`,
+          visual: {
+            kind: "compare",
+            title: "The Gemini agent and minis at a glance",
+            caption: "Based on Google's December 9, 2026 announcement. Preview features may change.",
+            columns: ["Gemini agent", "Personal mini", "Team mini"],
+            highlight: 2,
+            rows: [
+              { label: "Works as", values: ["You", "You", "Its own account and email"] },
+              { label: "Sees", values: ["Your Workspace context", "Only what you grant", "Only what the team shares"] },
+              { label: "Sends externally", values: ["After your approval", "After your approval", "Under your admin's approval rules"] },
+              { label: "Best for", values: ["Ad hoc multi-step tasks", "A part of your own role", "Standing team functions"] },
+              { label: "Status", values: ["Rolling out", "Coming in waves", "Preview"] },
+            ],
+          },
+        },
+        {
+          heading: "Who gets it, and when",
+          body: `Availability is the first question for most businesses, so here is exactly what Google's Workspace team published on December 9. These details can change, so check [Google's announcement](https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace) before planning around them.`,
+          bullets: [
+            "New self-service customers on Business Standard and Business Plus: rolling out now, both inside Workspace apps and as a standalone agent on web and mobile.",
+            "Business Starter: the standalone Gemini agent on web and mobile only.",
+            "Existing customers on eligible Business and Enterprise plans: phasing in over the coming weeks, with earlier access through the Gemini Beta program, starting with Plus plans.",
+            "Not included in the initial rollout: Enterprise Starter, Google Workspace for Education and personal Google One accounts.",
+            "Regulated organizations: additional data-residency and compliance controls are rolling out progressively in early 2027.",
+          ],
+        },
+        {
+          heading: "Where small businesses stand on AI",
+          body: `The timing matters because of how unevenly AI has spread. The U.S. Census Bureau's Business Trends and Outlook Survey, which asks a nationally representative sample of businesses every two weeks whether they used AI, found that overall use hovered between 17% and 20% from December 2025 to May 2026. In the survey period ending May 3, the national rate was 19.8%.
+
+The gap by size is large. In that period, 37% of firms with at least 250 employees used AI, and 32% of firms with 100 to 249 employees did. Use grew among firms with 20 or more employees but did not change significantly among firms with fewer than 20, and fewer than 20% of firms with four or fewer employees reported using AI.
+
+Larger organizations are moving to agents specifically. According to the 2026 Gartner CIO and Technology Executive Survey, cited in Gartner's Hype Cycle for Agentic AI, only 17% of organizations had deployed AI agents, but more than 60% expected to within two years. Gartner also cautions that most deployments remain narrowly scoped and that fully autonomous agents are not ready for most enterprise uses.
+
+Read together, the data points to an opportunity. The tools that larger companies built custom are now arriving inside software small businesses already own. The firms that adopt them carefully have a chance to close the gap.`,
+          visual: {
+            kind: "stats",
+            title: "AI use at U.S. businesses, early 2026",
+            caption: "Share of businesses that used AI in any business function in the previous two weeks. Source: U.S. Census Bureau, Business Trends and Outlook Survey (period ending May 3, 2026).",
+            items: [
+              { value: "19.8%", label: "All U.S. businesses" },
+              { value: "37%", label: "Firms with 250 or more employees" },
+              { value: "<20%", label: "Firms with four or fewer employees" },
+            ],
+          },
+        },
+        {
+          heading: "Three workflows worth delegating first",
+          body: `The fastest way to waste an AI agent is to give it vague, open-ended work. The fastest way to get value is to pick a workflow your team already does the same way every week, write down how it is done, and hand over the repetitive part while keeping the judgment. These three are where we would start for most small businesses on Workspace.`,
+          visual: {
+            kind: "steps",
+            title: "A first rollout for a small team",
+            caption: "Keep approval on for anything sent outside the company until you trust the results.",
+            items: [
+              { title: "Inbox triage with drafted replies", body: "Let the agent surface what needs attention and draft replies using the right files from Drive, such as current pricing or a project timeline. A person reviews and sends. Start with one shared inbox, like sales or support." },
+              { title: "Scheduling with clients and vendors", body: "Hand off the back-and-forth of finding a meeting time, with the agent drafting outreach and pausing for approval before anything goes out." },
+              { title: "A weekly report", body: "Have the agent pull the numbers you already track into a Sheets tracker and summarize them in Slides or a Doc for your Monday meeting. Once it works, save it as a skill so anyone can run it." },
+            ],
+          },
+        },
+        {
+          heading: "The risks, and the controls to set on day one",
+          body: `An agent that can act is more useful than a chatbot, and it carries more risk. Google built in safeguards, including approval steps, separate identities for team agents, filtering of malicious instructions, and sandboxes for code and web browsing. Those protections only work alongside sensible settings and habits on your side.`,
+          visual: {
+            kind: "flags",
+            title: "Before you turn it on",
+            caption: "Practical controls for a small business adopting the Gemini agent and minis.",
+            green: [
+              "Share specific folders with agents, not entire drives",
+              "Keep approval required for anything sent outside the company",
+              "Archive or label outdated pricing, policies and templates in Drive",
+              "Review usage and spending in the new Gemini admin console monthly",
+              "Write down each delegated process before you automate it",
+            ],
+            red: [
+              "Letting an agent answer customers from outdated documents",
+              "Giving a team mini access to HR, payroll or legal folders it doesn't need",
+              "Turning off approvals to \"save time\" in the first weeks",
+              "Assuming compliance controls cover regulated data before they roll out",
+              "Measuring success by enthusiasm instead of hours saved",
+            ],
+          },
+        },
+        {
+          heading: "When you need more than Workspace",
+          body: `The Gemini agent handles work that lives inside Workspace and the tools it connects to. Many of the automations that move revenue for a small business sit outside it: capturing a website lead and routing it to the right person in your CRM within a minute, sending a quote automatically when a form is complete, syncing orders with inventory, or answering customer questions on your website around the clock with accurate, approved information.
+
+Those still need to be designed. The questions are the same ones Gartner flags for larger organizations: who is accountable for what the automation does, how it is secured, and what it costs to run. For businesses that are new to this, we usually recommend proving value inside Workspace first, then building custom automation around the handful of processes where speed or accuracy directly affects revenue. Our [AI and automation team](/services/ai-automation) does exactly that work, and our guide on [where AI and automation pay off](/blog/ai-and-automation-for-business-where-it-pays-off) covers how to choose.`,
+          highlight: "Start with the work you already do every week. Delegate the repetitive part, keep the judgment, and measure the hours you get back.",
+        },
+      ],
+      cta: "Planning to roll out AI agents in your business? Tell us which tools you use and what eats your team's week, and we'll reply within one business day with the first workflows we'd automate and what it would take.",
+    },
+  },
+];

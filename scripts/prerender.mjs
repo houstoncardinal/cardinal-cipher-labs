@@ -91,10 +91,10 @@ fs.writeFileSync(
 // reference it permanently.
 const NEWS_WINDOW_MS = 2 * 24 * 60 * 60 * 1000;
 const newsEntries = articles
-  .filter((a) => a.format === "news" && Date.now() - new Date(`${a.date}T12:00:00Z`).getTime() <= NEWS_WINDOW_MS)
+  .filter((a) => a.format === "news" && Date.now() - new Date(a.publishedAt ?? `${a.date}T12:00:00Z`).getTime() <= NEWS_WINDOW_MS)
   .map(
     (a) =>
-      `  <url>\n    <loc>${xml(`${SITE}/blog/${a.slug}`)}</loc>\n    <news:news>\n      <news:publication><news:name>Cardinal Consulting</news:name><news:language>en</news:language></news:publication>\n      <news:publication_date>${a.date}</news:publication_date>\n      <news:title>${xml(a.title)}</news:title>\n    </news:news>\n  </url>`,
+      `  <url>\n    <loc>${xml(`${SITE}/blog/${a.slug}`)}</loc>\n    <news:news>\n      <news:publication><news:name>Cardinal Consulting</news:name><news:language>en</news:language></news:publication>\n      <news:publication_date>${a.publishedAt ?? a.date}</news:publication_date>\n      <news:title>${xml(a.title)}</news:title>\n    </news:news>\n  </url>`,
   );
 fs.writeFileSync(
   path.join(dist, "news-sitemap.xml"),

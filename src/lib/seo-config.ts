@@ -24,7 +24,8 @@ export const siteConfig = {
    */
   verifiedProfiles: [
     // Confirmed 2026-11-21: the Facebook page and Instagram account connected to the business's
-    // Windsor.ai workspace. Add LinkedIn, Clutch, Yelp etc. here once those profiles are live.
+    // Windsor.ai workspace. Add a company LinkedIn, Clutch, Yelp etc. here once those profiles are live.
+    // (Hunain's personal LinkedIn, confirmed by him 2026-12-13, lives in founder-story.ts.)
     'https://www.facebook.com/1853073011682492',
     'https://www.instagram.com/cardinalhouston/',
   ] as string[],
@@ -126,7 +127,7 @@ export const siteConfig = {
         'HubSpot SEO Certified',
       ],
       image: '/team/hunain-qureshi.jpg',
-      linkedin: 'https://linkedin.com/in/hunain-qureshi',
+      linkedin: 'https://www.linkedin.com/in/hunain-m-qureshi/',
       twitter: 'https://twitter.com/cardinalconsult',
       description: "Hunain Qureshi is the Founder and CEO of Cardinal Consulting, a Houston-based web design, app development, and digital growth firm. With 15+ years of software engineering experience and a Stanford MS in Computer Science, he leads a team that has delivered 750+ websites, mobile apps, and SEO campaigns for Houston businesses across all industries.",
       worksFor: 'Cardinal Consulting LLC',

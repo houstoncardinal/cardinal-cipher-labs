@@ -3,6 +3,7 @@
 import { Helmet } from 'react-helmet-async';
 import { siteConfig } from '@/lib/seo-config';
 import { organizationSchema, websiteSchema, ORG_ID } from '@/lib/site-schema';
+import { founder } from '@/lib/founder-story';
 
 export interface SEOProps {
   title?: string;
@@ -45,6 +46,8 @@ export function canonicalUrl(url?: string): string {
  * Legacy www/http URLs are rewritten to the canonical origin.
  */
 const STRIPPED_KEYS = new Set(['aggregateRating', 'review', 'award', 'hasCredential', 'faxNumber', 'sameAs']);
+/** Profiles the owner has confirmed exist and belongs to them; any other sameAs is dropped. */
+const VERIFIED_PROFILES = new Set<string>([...siteConfig.verifiedProfiles, founder.linkedin]);
 const ORG_TYPES = new Set(['Organization', 'ProfessionalService', 'LocalBusiness', 'Corporation']);
 
 const typesOf = (n: Record<string, unknown>) => ([] as unknown[]).concat(n['@type'] ?? []).map(String);
@@ -63,10 +66,10 @@ function sanitize(node: unknown, depth = 0): unknown {
     if (obj['@type'] === 'HowTo') return undefined;
     const out: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(obj)) {
-      // sameAs links to Wikidata identify places and topics (Houston, web design), not our own
-      // profiles, so they are kept; any other sameAs on page-level markup is still stripped.
+      // sameAs is kept only for Wikidata topics (Houston, web design) and profiles the owner has
+      // verified (VERIFIED_PROFILES); any other sameAs on page-level markup is stripped.
       if (k === 'sameAs') {
-        const entityLinks = ([] as unknown[]).concat(v).filter((u) => typeof u === 'string' && u.startsWith('https://www.wikidata.org/'));
+        const entityLinks = ([] as unknown[]).concat(v).filter((u) => typeof u === 'string' && (u.startsWith('https://www.wikidata.org/') || VERIFIED_PROFILES.has(u)));
         if (entityLinks.length) out[k] = entityLinks.length === 1 ? entityLinks[0] : entityLinks;
         continue;
       }

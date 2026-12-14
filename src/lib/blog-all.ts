@@ -4,9 +4,9 @@ import type { BlogArticle } from "./blog-types";
 import { houstonGuides } from "./blog-houston-guides";
 import { serviceGuidesBuild } from "./blog-service-guides-build";
 import { serviceGuidesGrow } from "./blog-service-guides-grow";
-import { newsArticles } from "./blog-news";
+import { latestNews, newsArticles } from "./blog-news";
 import { seoGuides } from "./blog-seo";
 import { legalGuides } from "./blog-legal";
 import { coreArticles } from "./blog-core";
 
-export const allArticles: BlogArticle[] = [...legalGuides, ...seoGuides, ...newsArticles, ...serviceGuidesBuild, ...serviceGuidesGrow, ...houstonGuides, ...coreArticles];
+export const allArticles: BlogArticle[] = [...latestNews, ...legalGuides, ...seoGuides, ...newsArticles, ...serviceGuidesBuild, ...serviceGuidesGrow, ...houstonGuides, ...coreArticles];

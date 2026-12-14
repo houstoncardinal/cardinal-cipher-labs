@@ -81,8 +81,8 @@ export default function BlogArticle() {
       "@id": `${url}#article`,
       headline: article.title,
       description: article.excerpt,
-      datePublished: article.date,
-      dateModified: article.updated ?? article.date,
+      datePublished: article.publishedAt ?? article.date,
+      dateModified: article.updated ?? article.publishedAt ?? article.date,
       author: {
         "@type": "Person",
         "@id": personId,
@@ -91,6 +91,7 @@ export default function BlogArticle() {
         url: `${siteConfig.url}${FOUNDER_PATH}`,
         ...(founder.photo ? { image: `${siteConfig.url}${founder.photo}` } : {}),
         worksFor: { "@id": `${siteConfig.url}#organization` },
+        sameAs: [founder.linkedin],
         knowsAbout: ["Web design", "Search engine optimization", "App development", "AI and automation", "Digital marketing"],
       },
       publisher: { "@id": `${siteConfig.url}#organization` },
@@ -162,9 +163,15 @@ export default function BlogArticle() {
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-relaxed text-text-secondary md:text-xl">{article.excerpt}</p>
                 <p className="mt-8 text-sm text-muted-foreground">
-                  By <Link to={FOUNDER_PATH} className="font-semibold text-foreground hover:text-primary">{article.author}</Link>
+                  By <Link to={FOUNDER_PATH} rel="author" className="font-semibold text-foreground hover:text-primary">{article.author}</Link>, Cardinal Consulting
                   <span aria-hidden> · </span>
-                  <time dateTime={article.date}>{date}</time>
+                  <time dateTime={article.publishedAt ?? article.date}>{date}</time>
+                  {article.updated && article.updated !== article.date && (
+                    <>
+                      <span aria-hidden> · </span>
+                      Updated <time dateTime={article.updated}>{new Date(`${article.updated}T12:00:00`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</time>
+                    </>
+                  )}
                   <span aria-hidden> · </span>
                   {article.readTime}
                 </p>
@@ -254,9 +261,14 @@ export default function BlogArticle() {
               <section className="mt-14 border-t border-border pt-8" aria-label="About the author">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Written by</p>
                 <p className="mt-1 font-display text-lg font-semibold text-foreground">
-                  <Link to={FOUNDER_PATH} className="hover:text-primary">{article.author}</Link>
+                  <Link to={FOUNDER_PATH} rel="author" className="hover:text-primary">{article.author}</Link>
                 </p>
-                <p className="mt-2 text-sm">
+                <p className="text-sm text-muted-foreground">{founder.role}</p>
+                <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-text-secondary">{founder.shortBio}</p>
+                <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                  <a href={founder.linkedin} target="_blank" rel="me noopener noreferrer" className="text-muted-foreground underline underline-offset-4 hover:text-primary">
+                    LinkedIn
+                  </a>
                   <Link to="/about#how-we-work" className="text-muted-foreground underline underline-offset-4 hover:text-primary">How we write our articles and use AI</Link>
                 </p>
               </section>
