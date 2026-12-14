@@ -19,8 +19,9 @@ export const redirects: Record<string, string> = {
 
   // Houston duplicates of service pages → the service page
   "/houston-web-developer": "/services/web-development",
-  "/houston-seo": "/services/seo-analytics",
-  "/houston-seo-company": "/services/seo-analytics",
+  "/houston-seo": "/houston-seo-company",
+  "/houston-seo-services": "/houston-seo-company",
+  "/seo-company-houston": "/houston-seo-company",
   "/houston-app-development": "/services/mobile-apps",
 
   // Industry pages duplicated by Houston industry pages

@@ -5,6 +5,7 @@ import {
   LineChart, Cpu, Bot, HardHat, Camera, ClipboardList, Megaphone, Star, BookOpen, Layers, Globe,
 } from "lucide-react";
 import type { ResearchStat } from "@/lib/services-catalog";
+import { HOUSTON_ENTITY, SEO_ENTITY } from "@/lib/site-schema";
 
 /**
  * Industry and Houston landing pages. One template (LandingPageLayout) renders all of them.
@@ -43,6 +44,28 @@ export interface LandingPage {
   related: string[];
   caseStudies?: string[];
   seo: { title: string; description: string; keywords: string[] };
+  /** A top-level Houston hub: its breadcrumb sits directly under Home (like /houston-web-design). */
+  hub?: boolean;
+  /**
+   * Wording overrides for Houston pages about something other than websites (the template's
+   * defaults are written for web design). Anything left out keeps the default.
+   */
+  copy?: {
+    problems?: string;
+    featuresEyebrow?: string;
+    featuresTitle?: string;
+    featuresDescription?: string;
+    researchTitle?: string;
+    workTitle?: string;
+    /** Secondary pricing button; null hides it */
+    estimate?: { label: string; href: string } | null;
+    areasLink?: { label: string; href: string };
+    ctaTitle?: string;
+    ctaBody?: string;
+    schemaCategory?: string;
+    alternateName?: string[];
+    about?: object[];
+  };
 }
 
 const HOUSTON_AREAS = [
@@ -225,6 +248,152 @@ export const landingPages: LandingPage[] = [
       title: "Web Design Houston | Houston Web Design Company from $3,500",
       description: "Cardinal Consulting is a Houston web design company near the Galleria. Custom, fast websites built to rank on Google and AI search. Fixed price from $3,500.",
       keywords: ["web design Houston", "Houston web design", "Houston web design company", "website design Houston TX", "Houston web designer", "web design agency Houston", "small business website design Houston", "website redesign Houston", "custom website design Houston", "AI website design Houston", "Houston web designers", "web development Houston", "web design company in Houston"],
+    },
+  },
+
+  // ─────────────────────────── Houston SEO company ───────────────────────────
+  // The one page that owns "SEO company Houston" searches. /services/seo-analytics describes the
+  // service and its plans in general terms; this page is the Houston answer.
+  {
+    path: "/houston-seo-company",
+    hub: true,
+    accent: "found first",
+    kind: "houston",
+    name: "Houston SEO Company",
+    eyebrow: "SEO company Houston, TX",
+    headline: "Houston SEO company for businesses that want to be found first",
+    summary:
+      "Cardinal Consulting is a Houston SEO company headquartered in Uptown near the Galleria. We help Houston businesses show up where customers look: the Google Maps results, the regular search results and AI answers from Google and ChatGPT. Our work covers local SEO, Google Business Profile management, technical SEO, content and links, with a monthly report on rankings, calls and leads. Plans start at $1,500 a month, month-to-month.",
+    primaryService: "seo-analytics",
+    facts: [
+      { value: "$1,500/mo", label: "SEO plans from" },
+      { value: "No contract", label: "Plans run month-to-month" },
+      { value: "Monthly", label: "Rankings, calls & leads report" },
+      { value: "24 hrs", label: "Reply to every inquiry" },
+    ],
+    atAGlance: [
+      "Local SEO and Google Business Profile management",
+      "Technical SEO audits and fixes",
+      "Service pages and content that answer Houston searches",
+      "Plans from $1,500/mo, month-to-month",
+      "Monthly report on rankings, calls and leads",
+      "Local team at 2100 West Loop S Fwy, Houston",
+    ],
+    challenges: [
+      "Competitors show up above you in Google Maps, even when your work is better",
+      "You rank for your own business name but not for the services you sell",
+      "Your current SEO reports are full of charts, but you can't connect them to calls or customers",
+      "Traffic dropped after a Google update and no one can tell you why",
+    ],
+    features: [
+      { icon: MapPin, title: "Google Maps & Business Profile", description: "Categories, services, photos, posts and a steady review program, so you compete in the map pack for the searches near you." },
+      { icon: Gauge, title: "Technical SEO", description: "Speed, indexing, crawl errors, structured data and redirects fixed first, so Google can read and trust every page." },
+      { icon: PenLine, title: "Service & location pages", description: "One strong page per service, written for how Houston customers search, with real local detail instead of thin copies." },
+      { icon: Globe, title: "Links & citations", description: "Consistent listings on the directories that matter and links earned from real Houston and industry sites. Never bought links." },
+      { icon: Bot, title: "AI search visibility", description: "Clear answers, structured data and crawler access so Google AI Overviews, ChatGPT and Perplexity can understand and cite you." },
+      { icon: LineChart, title: "Reporting you can read", description: "A monthly report on rankings, traffic, calls and form leads, what we did, and what comes next, in plain English." },
+    ],
+    considerations: [
+      { title: "How Google ranks local businesses", body: "Google says local results are based mainly on relevance, distance and prominence. Relevance and prominence are the parts you can improve: a complete Business Profile, pages that match the search, reviews, and mentions of your business across the web." },
+      { title: "No guaranteed rankings", body: "Google warns that no one can guarantee a #1 ranking. We don't promise positions. We promise a written plan, honest reporting and work you can see every month." },
+      { title: "You own every account", body: "Your Business Profile, Search Console, analytics and content stay in your name. If you leave, everything stays with you." },
+      { title: "Clean methods only", body: "No private blog networks, bought links or fake reviews. These break Google's spam policies and can get a site or a Business Profile penalized." },
+    ],
+    sections: [
+      {
+        id: "where-houston-searches",
+        eyebrow: "How Houston customers find you",
+        title: "Three places you need to show up",
+        intro: "Search \"web design Houston\" or \"plumber near me\" and Google shows three things before most people scroll: a map with three businesses, the regular results, and often an AI-written answer. Each one ranks on different signals, so we work on all three.",
+        items: [
+          { title: "The map pack", body: "The three businesses under the map get a large share of local calls. Rankings depend on your Google Business Profile, reviews, and how close you are to the person searching.", href: "/blog/houston-local-seo-guide", linkLabel: "Houston local SEO guide" },
+          { title: "The regular results", body: "The blue links below the map. Rankings depend on your pages answering the search well, your site working smoothly, and other trusted sites linking to you.", href: "/blog/how-to-rank-higher-on-google", linkLabel: "How to rank higher on Google" },
+          { title: "AI answers", body: "Google AI Overviews and ChatGPT summarize the web and name the businesses they trust. Clear facts, structured data and mentions on other sites make you easier to cite.", href: "/blog/google-ai-overviews-what-it-means-for-business-websites", linkLabel: "What AI Overviews mean for you" },
+        ],
+      },
+      {
+        id: "process",
+        eyebrow: "How it works",
+        title: "Our Houston SEO process",
+        intro: "A written plan and price before any work starts, then the same senior team every month.",
+        items: [
+          { title: "Audit and baseline", body: "We review your rankings, Search Console, Business Profile, reviews, links and the businesses that outrank you, and record where you start so progress is measurable." },
+          { title: "Fix the foundations", body: "Technical problems come first: speed, indexing, broken pages, duplicate content, structured data and redirects." },
+          { title: "Business Profile and citations", body: "We complete and tune your profile, set up a review program that follows Google's rules, and make your name, address and phone match on every listing." },
+          { title: "Pages and content", body: "We improve your service pages and write content that answers what Houston customers search for, one strong page per topic." },
+          { title: "Authority", body: "We earn mentions and links from real local and industry sources: associations, partners, press and directories that matter." },
+          { title: "Report and adjust", body: "Every month you see rankings, traffic, calls and leads, what we did, and what we'll do next. Plans are month-to-month." },
+        ],
+      },
+      {
+        id: "timeline",
+        eyebrow: "What to expect",
+        title: "How long SEO takes in Houston",
+        intro: "Google's own guidance says SEO usually needs four months to a year to make improvements and see the benefit. Here is how that time is typically spent.",
+        items: [
+          { title: "Month 1", body: "Audit, baseline, technical fixes and a complete Business Profile. Fixes to indexing problems can show up within weeks." },
+          { title: "Months 2–3", body: "Pages improved, listings cleaned up and reviews coming in. Map pack movement often starts here for less competitive services." },
+          { title: "Months 4–6", body: "Content and links build up. Rankings for your main searches climb as Google sees steady, real signals." },
+          { title: "Months 6–12", body: "The compounding phase. Competitive searches like \"SEO company Houston\" take the longest and depend most on links and reviews." },
+        ],
+      },
+      {
+        id: "how-to-choose",
+        eyebrow: "Buyer's guide",
+        title: "How to choose an SEO company in Houston",
+        intro: "Houston has hundreds of SEO agencies and freelancers. These questions separate the ones worth hiring, whether or not you choose us.",
+        items: [
+          { title: "Do they guarantee rankings?", body: "If yes, walk away. Google says no one can guarantee a #1 ranking." },
+          { title: "Who owns the accounts?", body: "Your Business Profile, Search Console, analytics and website should stay in your name." },
+          { title: "How do they get links?", body: "Ask for examples. Bought links and private blog networks break Google's spam policies." },
+          { title: "What do they report?", body: "Rankings alone aren't enough. Ask to see calls, form leads and revenue from search." },
+          { title: "What's the contract?", body: "Long lock-in contracts protect the agency, not you. Ours are month-to-month." },
+          { title: "What do they do every month?", body: "You should get a clear list of work done and planned, not a vague retainer.", href: "/blog/how-to-choose-an-seo-company-in-houston", linkLabel: "Read the full guide" },
+        ],
+      },
+    ],
+    research: [
+      { value: "27.6%", label: "average click-through rate for the #1 organic Google result, about 10x more than the #10 result.", source: "Backlinko, Google CTR study of 4M search results", year: "2023", url: "https://backlinko.com/google-ctr-stats" },
+      REVIEWS_READ,
+    ],
+    investment: [
+      { label: "SEO Foundation", value: "From $1,500/mo", note: "For single-market businesses: Business Profile optimization, on-page and technical SEO, citations and a monthly report." },
+      { label: "SEO Growth", value: "From $2,500/mo", note: "Adds four articles a month, link building, competitor gap analysis and strategy calls every two weeks." },
+      { label: "SEO Domination", value: "From $4,000/mo", note: "For multi-location or very competitive markets: long-form content, PR outreach and weekly reporting." },
+    ],
+    faqs: [
+      { question: "How much does SEO cost in Houston?", answer: "Cardinal's SEO plans start at $1,500 per month for a single-market business, $2,500 per month with content and link building, and $4,000 per month for multi-location or very competitive markets. All plans are month-to-month. Prices vary widely across Houston agencies and freelancers, so compare what's actually included each month and how results are reported." },
+      { question: "How long does SEO take to work?", answer: "Google's guidance says SEO usually needs four months to a year to implement improvements and see potential benefit. Technical fixes and Business Profile improvements can show results within weeks, while competitive searches take longer." },
+      { question: "Can you guarantee first-page rankings?", answer: "No. Google itself warns that no one can guarantee a #1 ranking, and any company that does is a red flag. We guarantee a written plan, the work we list each month and honest reporting on rankings, calls and leads." },
+      { question: "How do I get into the Google Maps results in Houston?", answer: "Google ranks map results on relevance, distance and prominence. Choose the right primary category, complete every field in your Business Profile, list your services, add real photos, post regularly, and earn reviews steadily from real customers. Keep your name, address and phone identical on your website and every directory. We handle all of this on every SEO plan." },
+      { question: "What's the difference between local SEO and regular SEO?", answer: "Local SEO gets you into the map pack and \"near me\" results, mainly through your Business Profile, reviews and local listings. Regular (organic) SEO ranks your website in the results below the map, through your pages, site health and links. Most Houston businesses need both, and they reinforce each other." },
+      { question: "Do I need a new website to rank?", answer: "Not always. We start with an audit. Many sites only need technical fixes and better service pages. If your site is slow, hard to update or can't be read by search engines, we'll tell you, and our Houston web design team can rebuild it without losing the rankings you already have." },
+      { question: "Will you help us get more Google reviews?", answer: "Yes. We set up a simple review request process, give you a direct review link and templates, and show you how to reply to reviews. We follow Google's rules: every customer is asked the same way, and we never write, buy or filter reviews." },
+      { question: "Can you help us show up in Google AI Overviews and ChatGPT?", answer: "No one can guarantee an AI citation, but the same things that help rankings help AI answers: clear facts on your pages, structured data, crawler access, reviews, and mentions of your business on trusted sites. We include AI search visibility in our SEO work." },
+      { question: "Are you an SEO company near me in Houston?", answer: "Yes. Cardinal Consulting is based at 2100 West Loop S Fwy, Suite 1110, near the Galleria. We work with businesses across Greater Houston, including Katy, Sugar Land, The Woodlands, Pearland and Cypress, and we're glad to meet in person. The first consultation is free." },
+      { question: "Am I locked into a contract?", answer: "No. Our SEO plans are month-to-month. Your accounts and content stay yours, so you can leave at any time with everything we built." },
+    ],
+    related: ["web-development", "digital-marketing", "ai-automation"],
+    caseStudies: ["hougenpros", "hda-studio", "vargas"],
+    copy: {
+      problems: "What usually keeps Houston businesses off page one — and what we fix first.",
+      featuresEyebrow: "What we do",
+      featuresTitle: "Houston SEO services",
+      featuresDescription: "Everything that decides whether Houston customers find you, handled by one senior team.",
+      researchTitle: "Why ranking matters",
+      workTitle: "Client work with SEO built in",
+      estimate: { label: "Compare all pricing", href: "/pricing" },
+      areasLink: { label: "See all our services", href: "/services" },
+      ctaTitle: "Ready to be found first in Houston?",
+      ctaBody: "Book a free consultation. We'll review your rankings, Business Profile and competitors, then send a clear written plan and price — no obligation.",
+      schemaCategory: "Search engine optimization",
+      alternateName: ["SEO Company Houston", "Houston SEO Agency", "Houston SEO Services"],
+      about: [HOUSTON_ENTITY, SEO_ENTITY],
+    },
+    seo: {
+      title: "SEO Company Houston | Houston SEO Agency from $1,500/mo",
+      description: "Cardinal Consulting is a Houston SEO company near the Galleria. Local SEO, Google Maps, technical SEO and AI search. Month-to-month from $1,500/mo.",
+      keywords: ["SEO company Houston", "Houston SEO company", "Houston SEO", "SEO Houston", "Houston SEO agency", "SEO agency Houston", "SEO services Houston", "local SEO Houston", "Houston SEO expert", "Google Maps SEO Houston", "SEO company near me Houston"],
     },
   },
 

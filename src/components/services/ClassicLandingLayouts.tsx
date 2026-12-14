@@ -40,7 +40,7 @@ const HOUSTON_HUB = "/houston-web-design";
 
 /** Breadcrumb trail. The Houston hub sits directly under Home; other Houston pages sit under the hub. */
 export function crumbs(page: LandingPage): { name: string; path: string }[] {
-  if (page.path === HOUSTON_HUB) return [{ name: "Home", path: "/" }, { name: page.name, path: page.path }];
+  if (page.path === HOUSTON_HUB || page.hub) return [{ name: "Home", path: "/" }, { name: page.name, path: page.path }];
   const parent = page.kind === "houston" ? { name: "Web Design Houston", path: HOUSTON_HUB } : { name: "Services", path: "/services" };
   return [{ name: "Home", path: "/" }, parent, { name: page.name, path: page.path }];
 }
@@ -76,16 +76,16 @@ export function buildSchemas(page: LandingPage) {
       ...webPageSchema({ url, name: page.seo.title, description: page.seo.description }),
       breadcrumb: { "@id": `${url}#breadcrumb` },
       mainEntity: { "@id": `${url}#service` },
-      ...(houston ? { about: [HOUSTON_ENTITY, WEB_DESIGN_ENTITY] } : {}),
+      ...(houston ? { about: page.copy?.about ?? [HOUSTON_ENTITY, WEB_DESIGN_ENTITY] } : {}),
     },
     {
       "@context": "https://schema.org",
       "@type": "Service",
       "@id": `${url}#service`,
       name: houston ? page.name : page.headline,
-      alternateName: page.path === HOUSTON_HUB ? ["Houston Web Design", "Website Design Houston, TX"] : undefined,
+      alternateName: page.copy?.alternateName ?? (page.path === HOUSTON_HUB ? ["Houston Web Design", "Website Design Houston, TX"] : undefined),
       serviceType: service.seo.serviceName,
-      category: houston ? "Web design" : service.seo.category,
+      category: page.copy?.schemaCategory ?? (houston ? "Web design" : service.seo.category),
       description: page.summary,
       url,
       provider: { "@id": `${siteConfig.url}#organization` },
@@ -163,6 +163,8 @@ export function LandingLayout({ page }: { page: LandingPage }) {
     ? houstonLinks.filter((l) => l.href !== page.path)
     : industries.filter((i) => i.href !== page.path).map((i) => ({ label: i.name, href: i.href }));
   const startingAt = page.investment[0];
+  const copy = page.copy ?? {};
+  const estimate = copy.estimate === undefined ? { label: "Estimate your website cost", href: "/website-cost-calculator" } : copy.estimate;
 
   return (
     <>
@@ -260,7 +262,7 @@ export function LandingLayout({ page }: { page: LandingPage }) {
           <section className="py-14 lg:py-20">
             <Container className="grid gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
               <div className="lg:sticky lg:top-28 lg:self-start">
-                <Heading eyebrow="Sound familiar?" title="The problems we solve" description={`What usually holds ${page.name.toLowerCase()} websites back — and what we fix first.`} />
+                <Heading eyebrow="Sound familiar?" title="The problems we solve" description={copy.problems ?? `What usually holds ${page.name.toLowerCase()} websites back — and what we fix first.`} />
               </div>
               <ol className="divide-y divide-gray-100 border-y border-gray-100">
                 {page.challenges.map((c, i) => (
@@ -277,9 +279,9 @@ export function LandingLayout({ page }: { page: LandingPage }) {
           <section className="border-t border-gray-100 bg-gray-50/70 py-14 lg:py-20">
             <Container>
               <Heading
-                eyebrow="What we build"
-                title={houston ? `${page.name} features that convert` : `${page.name} solutions`}
-                description={houston ? "Everything your website needs to win customers in Houston, built and tested by our team." : "Websites, marketing, and technology built around how your industry works."}
+                eyebrow={copy.featuresEyebrow ?? "What we build"}
+                title={copy.featuresTitle ?? (houston ? `${page.name} features that convert` : `${page.name} solutions`)}
+                description={copy.featuresDescription ?? (houston ? "Everything your website needs to win customers in Houston, built and tested by our team." : "Websites, marketing, and technology built around how your industry works.")}
               />
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
                 {page.features.map((f, i) => (
@@ -370,7 +372,7 @@ export function LandingLayout({ page }: { page: LandingPage }) {
           {page.research && page.research.length > 0 && (
             <section className="py-14 lg:py-20">
               <Container>
-                <Heading eyebrow="What the research says" title={houston ? "Why your website matters" : "The numbers behind it"} />
+                <Heading eyebrow="What the research says" title={copy.researchTitle ?? (houston ? "Why your website matters" : "The numbers behind it")} />
                 <div className="grid gap-8 md:grid-cols-2 lg:gap-12">
                   {page.research.map((r, i) => (
                     <motion.figure key={r.label} {...stagger(i)} className="border-t-2 border-brand-600 pt-6">
@@ -397,7 +399,7 @@ export function LandingLayout({ page }: { page: LandingPage }) {
             <section className="border-t border-gray-100 bg-gray-50/70 py-14 lg:py-20">
               <Container>
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-                  <Heading eyebrow="Selected work" title={houston ? "Websites we've built" : "Work in your space"} />
+                  <Heading eyebrow="Selected work" title={copy.workTitle ?? (houston ? "Websites we've built" : "Work in your space")} />
                   <Link to="/portfolio" className="mb-10 inline-flex shrink-0 items-center gap-1 font-semibold text-brand-600 hover:text-brand-700 lg:mb-12">
                     View the full portfolio <ArrowRight className="h-4 w-4" />
                   </Link>
@@ -455,9 +457,11 @@ export function LandingLayout({ page }: { page: LandingPage }) {
                 <Link to={cta} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand-600 px-7 font-semibold text-white transition-colors hover:bg-brand-700">
                   Get your free quote <ArrowRight className="h-4 w-4" />
                 </Link>
-                <Link to="/website-cost-calculator" className="inline-flex h-12 items-center justify-center rounded-full border border-gray-200 px-7 font-semibold text-gray-800 transition-colors hover:border-gray-400">
-                  Estimate your website cost
-                </Link>
+                {estimate && (
+                  <Link to={estimate.href} className="inline-flex h-12 items-center justify-center rounded-full border border-gray-200 px-7 font-semibold text-gray-800 transition-colors hover:border-gray-400">
+                    {estimate.label}
+                  </Link>
+                )}
               </div>
               {startPage && (
                 <p className="mt-5 text-center text-sm">
@@ -520,7 +524,7 @@ export function LandingLayout({ page }: { page: LandingPage }) {
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">Areas we serve</p>
                   <h2 className="mt-3 font-display text-2xl text-gray-900 lg:text-3xl">Houston and beyond</h2>
-                  <p className="mt-3 text-gray-600">Headquartered at 2100 West Loop S Fwy. We meet clients across greater Houston and work with businesses nationwide.</p>
+                  <p className="mt-3 text-gray-600">Headquartered at {siteConfig.contact.address.streetAddress}. We meet clients across greater Houston and work with businesses nationwide.</p>
                   <address className="mt-5 space-y-1 text-sm not-italic text-gray-700">
                     <p className="font-semibold text-gray-900">{siteConfig.name}</p>
                     <p>{siteConfig.contact.address.streetAddress}, {siteConfig.contact.address.addressLocality}, {siteConfig.contact.address.addressRegion} {siteConfig.contact.address.postalCode}</p>
@@ -535,8 +539,8 @@ export function LandingLayout({ page }: { page: LandingPage }) {
                       ))}
                     </div>
                   ) : (
-                    <Link to="/houston-web-design" className="inline-flex items-center gap-1.5 font-semibold text-brand-600 hover:text-brand-700">
-                      Houston web design: where we work and how we meet clients <ArrowRight className="h-4 w-4" />
+                    <Link to={copy.areasLink?.href ?? "/houston-web-design"} className="inline-flex items-center gap-1.5 font-semibold text-brand-600 hover:text-brand-700">
+                      {copy.areasLink?.label ?? "Houston web design: where we work and how we meet clients"} <ArrowRight className="h-4 w-4" />
                     </Link>
                   )}
                   {page.path === "/houston-web-design" && (
@@ -578,7 +582,7 @@ export function LandingLayout({ page }: { page: LandingPage }) {
                 ))}
               </div>
               <div className="mt-10 border-t border-gray-100 pt-8">
-                <p className="mb-4 text-sm font-semibold text-gray-900">{houston ? "More Houston web design" : "Other industries we serve"}</p>
+                <p className="mb-4 text-sm font-semibold text-gray-900">{houston ? "More for Houston businesses" : "Other industries we serve"}</p>
                 <div className="flex flex-wrap gap-2">
                   {siblings.map((l) => (
                     <Link key={l.href} to={l.href} className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:border-brand-300 hover:text-brand-700">
@@ -597,8 +601,8 @@ export function LandingLayout({ page }: { page: LandingPage }) {
                 <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.06]" style={{ backgroundImage: "linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px)", backgroundSize: "48px 48px" }} />
                 <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-brand-500" />
                 <div className="relative">
-                  <h2 className="mx-auto max-w-3xl font-display text-3xl leading-tight text-white md:text-4xl lg:text-5xl">{houston ? "Ready to grow your business online?" : "Ready to build what's next?"}</h2>
-                  <p className="mx-auto mt-4 max-w-2xl text-white/60">Book a free consultation. We'll review your goals and current website, then send a clear written plan and price — no obligation.</p>
+                  <h2 className="mx-auto max-w-3xl font-display text-3xl leading-tight text-white md:text-4xl lg:text-5xl">{copy.ctaTitle ?? (houston ? "Ready to grow your business online?" : "Ready to build what's next?")}</h2>
+                  <p className="mx-auto mt-4 max-w-2xl text-white/60">{copy.ctaBody ?? "Book a free consultation. We'll review your goals and current website, then send a clear written plan and price — no obligation."}</p>
                   <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                     <Link to={cta} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand-500 px-7 font-semibold text-white transition-colors hover:bg-brand-600">
                       Get a free consultation <ArrowRight className="h-4 w-4" />
@@ -608,7 +612,7 @@ export function LandingLayout({ page }: { page: LandingPage }) {
                     </a>
                   </div>
                   <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-sm text-white/50">
-                    <span className="flex items-center gap-2"><MapPin className="h-4 w-4" />2100 West Loop S Fwy, Houston, TX 77027</span>
+                    <span className="flex items-center gap-2"><MapPin className="h-4 w-4" />2100 West Loop S Fwy, Suite 1110, Houston, TX 77027</span>
                     <span className="flex items-center gap-2"><Mail className="h-4 w-4" />Hunain@visitcardinal.com</span>
                     <span className="flex items-center gap-2"><Clock className="h-4 w-4" />Mon–Fri 9AM–6PM CST</span>
                   </div>

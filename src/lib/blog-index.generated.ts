@@ -708,7 +708,7 @@ export const articleIndex: BlogArticleMeta[] = [
     "date": "2026-10-31",
     "readTime": "11 min read",
     "featured": true,
-    "relatedService": "/services/seo-analytics",
+    "relatedService": "/houston-seo-company",
     "cover": {
       "kicker": "How to vet a Houston SEO agency",
       "motif": "rank"
@@ -728,7 +728,7 @@ export const articleIndex: BlogArticleMeta[] = [
     "date": "2026-10-31",
     "readTime": "10 min read",
     "featured": false,
-    "relatedService": "/services/seo-analytics",
+    "relatedService": "/houston-seo-company",
     "cover": {
       "kicker": "What SEO really costs in Houston",
       "motif": "bars"
@@ -748,7 +748,7 @@ export const articleIndex: BlogArticleMeta[] = [
     "date": "2026-10-31",
     "readTime": "13 min read",
     "featured": true,
-    "relatedService": "/services/seo-analytics",
+    "relatedService": "/houston-seo-company",
     "cover": {
       "kicker": "Win Houston's map pack",
       "motif": "pins"
@@ -937,7 +937,7 @@ export const articleIndex: BlogArticleMeta[] = [
     "date": "2026-10-28",
     "readTime": "8 min read",
     "featured": true,
-    "relatedService": "/services/seo-analytics",
+    "relatedService": "/houston-seo-company",
     "cover": {
       "kicker": "Google Business Profile, done right",
       "motif": "pins"

@@ -35,7 +35,9 @@ export const siteConfig = {
    * which ties this website to your map listing — the strongest local ranking signal for
    * "web design Houston" map-pack results. Leave empty until the listing is verified.
    */
-  mapsUrl: '',
+  // Verified 2026-12-14 from the live Maps listing "Cardinal Consulting | Web Design Company"
+  // (place ID ChIJIVhpJ2LBQIYRIbZF1FN9C4Q). The cid link is Google's permanent URL for the listing.
+  mapsUrl: 'https://www.google.com/maps?cid=9514836436747400737',
   /**
    * Where clients can leave a review (shown on /review and in admin → Search growth). Paste the
    * Google review link (Business Profile → "Ask for reviews") as soon as the profile is verified;
@@ -43,7 +45,7 @@ export const siteConfig = {
    * policies forbid sending only happy customers to Google ("review gating").
    */
   reviewLinks: [
-    { name: 'Google', url: '' },
+    { name: 'Google', url: 'https://search.google.com/local/writereview?placeid=ChIJIVhpJ2LBQIYRIbZF1FN9C4Q' },
     { name: 'Facebook', url: 'https://www.facebook.com/1853073011682492/reviews' },
   ] as { name: string; url: string }[],
   
@@ -60,15 +62,17 @@ export const siteConfig = {
     formattedPhone: '(281) 901-7016',
     fax: '+1-281-901-7017',
     address: {
-      streetAddress: '2100 West Loop S Fwy',
+      // Matches the Google Business Profile (suite included) so name, address and phone agree everywhere.
+      streetAddress: '2100 West Loop S Fwy, Suite 1110',
       addressLocality: 'Houston',
       addressRegion: 'TX',
       postalCode: '77027',
       addressCountry: 'US',
     },
     geo: {
-      latitude: 29.7399,
-      longitude: -95.4617,
+      // The Business Profile's map pin
+      latitude: 29.7459,
+      longitude: -95.4579,
     },
   },
   

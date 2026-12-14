@@ -18,6 +18,7 @@ export const HOUSTON_ENTITY = {
   containedInPlace: TEXAS_ENTITY,
 };
 export const WEB_DESIGN_ENTITY = { "@type": "Thing", name: "Web design", sameAs: "https://www.wikidata.org/wiki/Q190637" };
+export const SEO_ENTITY = { "@type": "Thing", name: "Search engine optimization", sameAs: "https://www.wikidata.org/wiki/Q180711" };
 
 /** Houston, the suburbs we list on the site, and a ~50-mile radius around our Uptown office. */
 export function houstonAreaServed() {

@@ -580,7 +580,7 @@ export const coreArticles: BlogArticle[] = [
     readTime: "8 min read",
     featured: true,
     keywords: ["Google Business Profile Houston", "Google Business Profile optimization", "local SEO Houston", "Google Maps ranking", "Google My Business Houston"],
-    relatedService: "/services/seo-analytics",
+    relatedService: "/houston-seo-company",
     sources: [SRC.brightlocal, SRC.gbpGuidelines],
     content: {
       sections: [

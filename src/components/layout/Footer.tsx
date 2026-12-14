@@ -65,7 +65,7 @@ export function Footer({ showCta = true }: { showCta?: boolean }) {
               Houston web design and app development company. Websites, apps, brands and growth marketing for businesses across Greater Houston and nationwide.
             </p>
             <address className="mt-6 space-y-1.5 text-sm not-italic text-ink-foreground/80">
-              <p>2100 West Loop S Fwy, Houston, TX 77027</p>
+              <p>2100 West Loop S Fwy, Suite 1110, Houston, TX 77027</p>
               <p><a href="mailto:Hunain@visitcardinal.com" className="hover:text-ink-foreground">Hunain@visitcardinal.com</a></p>
               <p><a href="tel:281-901-7016" className="hover:text-ink-foreground">(281) 901-7016</a></p>
             </address>

@@ -987,7 +987,7 @@ export const services: ServiceDefinition[] = [
     highlights: ["250% Avg Traffic", "Page 1 Rankings", "180+ #1 Keywords"],
     faqs: [
       { question: "How long until I see results?", answer: "Most clients see measurable improvement in 3–4 months and strong results at 6–12 months. Technical fixes can show results within weeks. SEO compounds — the longer you invest, the stronger it gets." },
-      { question: "Do you guarantee first-page rankings?", answer: "No honest SEO company can guarantee rankings — Google uses 200+ factors. What we guarantee is a proven process and transparent reporting. 85% of our clients reach page one for their target keywords within 6–12 months." },
+      { question: "Do you guarantee first-page rankings?", answer: "No honest SEO company can guarantee rankings — Google uses 200+ factors. What we guarantee is a proven process and transparent reporting. Google itself says SEO usually needs four months to a year to show its full benefit, and you see our progress every month in your report." },
       { question: "Which plan should I choose?", answer: "Foundation is best for a single-location business focused on its city. Growth adds content and link building to outrank competitors. Domination is for multi-location businesses or very competitive markets." },
       { question: "What will I see in my monthly report?", answer: "Your keyword rankings, website traffic, calls and form leads from search, what we did that month, and what's planned next — in plain English." },
       { question: "Can SEO work alongside paid ads?", answer: "Yes — they work best together. Ads bring traffic right away while SEO builds long-term traffic you don't pay for per click. We can coordinate both." },
@@ -997,14 +997,16 @@ export const services: ServiceDefinition[] = [
     ],
     related: ["digital-marketing", "web-development", "ux-ui"],
     localLinks: [
+      { label: "Houston SEO Company", href: "/houston-seo-company" },
       { label: "Web Design Houston", href: "/houston-web-design" },
       { label: "Law Firm Websites", href: "/houston-law-firm-website-design" },
       { label: "Medical Practice Websites", href: "/houston-medical-website-design" },
       { label: "Construction", href: "/industry/construction" },
     ],
     seo: {
-      title: "Houston SEO Company — Local & Technical",
-      description: "Local SEO, technical SEO, content and Google Business Profile optimization for Houston businesses, with a monthly report. Plans from $1,500/mo.",
+      // "Houston SEO company" searches belong to /houston-seo-company; this page is the general service.
+      title: "SEO Services — Local, Technical & AI Search",
+      description: "SEO services from Cardinal Consulting: local SEO, technical SEO, content, links and AI search visibility, with a monthly report. Plans from $1,500/mo.",
       keywords: [
         "SEO company Houston", "Houston SEO company", "local SEO Houston",
         "SEO services Houston TX", "Houston SEO agency", "technical SEO Houston", "schema markup Houston", "link building Houston",

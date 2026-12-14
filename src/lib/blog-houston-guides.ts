@@ -335,7 +335,7 @@ Avoid it with one rule: every account is created in your company's name, and the
     readTime: "11 min read",
     featured: true,
     keywords: ["Houston SEO company", "Houston SEO agency", "SEO agencies in Houston", "best SEO company Houston", "SEO services Houston", "SEO company near me", "local SEO Houston"],
-    relatedService: "/services/seo-analytics",
+    relatedService: "/houston-seo-company",
     cover: { kicker: "How to vet a Houston SEO agency", motif: "rank" },
     sources: [SRC.doINeedSeo, SRC.starter, SRC.spam, SRC.helpful, SRC.localRank],
     takeaways: [
@@ -483,7 +483,7 @@ Whoever you choose, insist on the same things we hold ourselves to: a clear plan
     readTime: "10 min read",
     featured: false,
     keywords: ["SEO cost Houston", "how much does SEO cost", "Houston SEO pricing", "SEO services Houston", "monthly SEO cost", "local SEO cost", "affordable SEO Houston"],
-    relatedService: "/services/seo-analytics",
+    relatedService: "/houston-seo-company",
     cover: { kicker: "What SEO really costs in Houston", motif: "bars" },
     sources: [SRC.doINeedSeo, SRC.spam, SRC.starter],
     takeaways: [
@@ -601,7 +601,7 @@ If you want to run both together, our [digital marketing team](/services/digital
     readTime: "13 min read",
     featured: true,
     keywords: ["local SEO Houston", "Houston local SEO", "Google Maps ranking Houston", "near me SEO", "map pack ranking", "Google Business Profile Houston", "Houston SEO company"],
-    relatedService: "/services/seo-analytics",
+    relatedService: "/houston-seo-company",
     cover: { kicker: "Win Houston's map pack", motif: "pins" },
     sources: [SRC.localRank, SRC.gbpGuidelines, SRC.spam, SRC.census, SRC.helpful],
     takeaways: [
@@ -692,7 +692,7 @@ Never buy reviews, offer incentives for positive ones, or filter out unhappy cus
           heading: "Measuring what matters",
           body: `Rankings move around from street to street, so measure outcomes instead. Your Google Business Profile shows calls, direction requests, and website clicks; Google Search Console shows which searches bring people to your site; and call and form tracking connects all of it to real leads. Review those numbers monthly and you will know whether your local SEO is working long before rankings settle.
 
-If you would rather have a team handle it, our [Houston SEO services](/services/seo-analytics) include Google Business Profile optimization, local citation building, technical audits, and monthly reporting on rankings, traffic, and leads.`,
+If you would rather have a team handle it, our [Houston SEO services](/houston-seo-company) include Google Business Profile optimization, local citation building, technical audits, and monthly reporting on rankings, traffic, and leads.`,
         },
       ],
       cta: "Want to know why a competitor outranks you in the map pack? We'll compare your profile and site against theirs for free and send you the gaps.",

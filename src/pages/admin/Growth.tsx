@@ -32,11 +32,13 @@ const CREDIT_HTML = `<a href="${siteConfig.url}" target="_blank" rel="noopener">
 
 /** Listings, most important first. Each must show the exact same name, address and phone. */
 const LISTINGS = [
-  { id: 'gbp', name: 'Google Business Profile', url: 'https://business.google.com/', note: 'Biggest local ranking factor. Then paste the review link into seo-config.ts (reviewLinks) and the map link into mapsUrl.' },
+  { id: 'gbp', name: 'Google Business Profile', url: 'https://business.google.com/', note: 'Live and linked from the site (mapsUrl + review link set 2026-12-14). It has 0 reviews; the Houston map pack median is ~36. Consider trimming the name to "Cardinal Consulting": keywords in the name break Google’s guidelines and risk suspension.' },
   { id: 'bing', name: 'Bing Places', url: 'https://www.bingplaces.com/', note: 'Import from Google once verified. Feeds Bing, Copilot and ChatGPT search.' },
   { id: 'apple', name: 'Apple Business Connect', url: 'https://businessconnect.apple.com/', note: 'Apple Maps and Siri.' },
   { id: 'linkedin', name: 'LinkedIn company page', url: 'https://www.linkedin.com/company/setup/new/', note: 'Link it from Hunain’s profile too.' },
-  { id: 'clutch', name: 'Clutch', url: 'https://clutch.co/get-listed', note: 'Ranks for "web design Houston" lists; ask 3–5 clients for verified Clutch reviews.' },
+  { id: 'clutch', name: 'Clutch', url: 'https://clutch.co/get-listed', note: 'Its Houston list sits on page 1 for "web design houston"; ask 3–5 clients for verified Clutch reviews.' },
+  { id: 'manifest', name: 'The Manifest', url: 'https://themanifest.com/', note: 'Clutch’s sister site; its Houston SEO list ranks on page 1 for "seo company houston".' },
+  { id: 'semrush', name: 'Semrush Agency Partners', url: 'https://www.semrush.com/agencies/', note: 'Its "Best SEO Companies in Houston" list ranks on page 1 for "seo company houston".' },
   { id: 'yelp', name: 'Yelp for Business', url: 'https://biz.yelp.com/', note: '' },
   { id: 'bbb', name: 'Better Business Bureau', url: 'https://www.bbb.org/get-listed', note: '' },
   { id: 'designrush', name: 'DesignRush', url: 'https://www.designrush.com/agency/get-listed', note: '' },
@@ -52,6 +54,7 @@ const TOOLS = [
   { name: 'Google Search Console', url: 'https://search.google.com/search-console' },
   { name: 'Bing Webmaster Tools', url: 'https://www.bing.com/webmasters' },
   { name: 'Rich Results Test', url: `https://search.google.com/test/rich-results?url=${encodeURIComponent(`${siteConfig.url}/houston-web-design`)}` },
+  { name: 'Rich Results Test (Houston SEO)', url: `https://search.google.com/test/rich-results?url=${encodeURIComponent(`${siteConfig.url}/houston-seo-company`)}` },
   { name: 'PageSpeed Insights', url: `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(`${siteConfig.url}/houston-web-design`)}` },
   { name: 'Google Business Profile', url: 'https://business.google.com/' },
 ];
@@ -116,7 +119,7 @@ export function AdminGrowth() {
   return (
     <div className="space-y-6">
       <p className="text-sm text-muted-foreground">
-        Rankings for “web design Houston” depend on reviews, links and consistent listings as much as on the website. Work through these every week.
+        Rankings for “web design Houston” and “SEO company Houston” depend on reviews, links and consistent listings as much as on the website. Work through these every week. Baseline (Dec 14, 2026): about #50 for “web design houston”, not in the top 100 for “seo company houston”, 0 Google reviews, no quality backlinks yet.
       </p>
 
       <Section icon={Star} title="Ask for reviews" intro="Send to every client after launch. Aim for 10 Google reviews in the first 30 days, then 2–4 a month.">

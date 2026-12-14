@@ -749,7 +749,7 @@ export function StartLandingLayout({ page }: { page: StartPage }) {
             </nav>
           </Container>
           <Container className="flex flex-col items-center justify-between gap-3 text-center text-sm text-gray-500 md:flex-row md:text-left">
-            <p>© {new Date().getFullYear()} {siteConfig.legalName} · 2100 West Loop S Fwy, Houston, TX 77027</p>
+            <p>© {new Date().getFullYear()} {siteConfig.legalName} · 2100 West Loop S Fwy, Suite 1110, Houston, TX 77027</p>
             <nav aria-label="Legal" className="flex gap-5">
               <Link to="/privacy-policy" className="hover:text-gray-900">Privacy</Link>
               <Link to="/terms-of-service" className="hover:text-gray-900">Terms</Link>

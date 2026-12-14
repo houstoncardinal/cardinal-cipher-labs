@@ -161,7 +161,7 @@ export default function About() {
                 {[
                   ["Company", "Cardinal Consulting LLC"],
                   ["Founded", "2020, in Houston, Texas"],
-                  ["Headquarters", "2100 West Loop S Fwy, Houston, TX 77027"],
+                  ["Headquarters", "2100 West Loop S Fwy, Suite 1110, Houston, TX 77027"],
                   ["Service area", "Houston and the greater Houston area in person; clients across the United States remotely"],
                   ["Contact", "(281) 901-7016 · Hunain@visitcardinal.com"],
                   ["Services", services.map((s) => s.name).join(", ")],

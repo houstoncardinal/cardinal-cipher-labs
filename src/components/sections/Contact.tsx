@@ -50,7 +50,7 @@ export function Contact() {
             <div className="flex items-center gap-2.5">
               <MapPin className="h-4 w-4 shrink-0 text-primary" strokeWidth={1.75} />
               <dt className="sr-only">Headquarters</dt>
-              <dd className="text-muted-foreground">2100 West Loop S Fwy, Houston, TX 77027</dd>
+              <dd className="text-muted-foreground">2100 West Loop S Fwy, Suite 1110, Houston, TX 77027</dd>
             </div>
             <div className="flex items-center gap-2.5">
               <Clock className="h-4 w-4 shrink-0 text-primary" strokeWidth={1.75} />
