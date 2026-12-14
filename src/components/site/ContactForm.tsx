@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { services } from "@/lib/services-catalog";
 import { isMonthly, MONTHLY_BUDGETS, NEEDS, ONE_TIME_BUDGETS, PROMPTS, TIMELINES } from "@/lib/contact-options";
 import { trackEvent } from "@/lib/analytics";
-import { getAttribution, lastViewedService } from "@/lib/contact-intent";
+import { getAttribution } from "@/lib/contact-intent";
 import { submitLead } from "@/lib/leads";
 import {
   adoptQuote, clearQuote, decodeQuote, needsForQuote, quoteEstimate, quoteJson, quoteSummary, resolveQuote, serviceWithMenu, storedQuoteService,
@@ -128,7 +128,9 @@ export function ContactForm({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [quoteKey]);
 
-  // Client-only intelligence: remembered service and how the visit started
+  // Client-only intelligence: the service a link or saved quote points to, and how the visit
+  // started. Pages the visitor merely browsed don't preselect anything, so a general "Start a
+  // project" click (header, home page) opens a neutral form.
   useEffect(() => {
     const fromUrl = params.get("service");
     const linked = fromUrl && services.some((s) => s.slug === fromUrl) ? fromUrl : null;
@@ -136,8 +138,8 @@ export function ContactForm({
     if (params.get("plan")) setPlan(params.get("plan")!);
     if (params.get("from")) setSourcePage(params.get("from")!);
     if (!serviceSlug && !linked) {
-      const remembered = storedQuoteService() ?? lastViewedService();
-      if (remembered && services.some((s) => s.slug === remembered)) setServiceSlug(remembered);
+      const quoted = storedQuoteService();
+      if (quoted && services.some((s) => s.slug === quoted)) setServiceSlug(quoted);
     }
     const a = getAttribution();
     if (a) setAttribution({ landing: a.landingPage, referrer: a.referrer, utmSource: a.utmSource, utmMedium: a.utmMedium, utmCampaign: a.utmCampaign });

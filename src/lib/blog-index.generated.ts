@@ -4,6 +4,72 @@ import type { BlogArticleMeta } from "./blog-types";
 
 export const articleIndex: BlogArticleMeta[] = [
   {
+    "slug": "google-december-2026-core-update",
+    "format": "news",
+    "title": "Google Preannounced Its December 2026 Core Update. Here's What Changes and How to Prepare",
+    "seoTitle": "Google's December 2026 Core Update: How to Prepare",
+    "excerpt": "For the first time, Google has announced a core update before releasing it. The December 2026 update will change how Search ranks content for longer, more complex questions and how it personalizes results. Here is what Google has confirmed, what it means, and the checklist we are giving clients before it lands.",
+    "seoDescription": "Google has preannounced its December 2026 core update, a first. It targets longer, complex questions and personalized results. What we know and what to do now.",
+    "category": "News & Analysis",
+    "pillar": "news",
+    "priority": 1,
+    "author": "Hunain Qureshi",
+    "date": "2026-12-13",
+    "publishedAt": "2026-12-13T07:00:00-06:00",
+    "readTime": "9 min read",
+    "featured": true,
+    "relatedService": "/services/seo-analytics",
+    "cover": {
+      "kicker": "The December 2026 core update",
+      "motif": "rank"
+    },
+    "source": "blog-news"
+  },
+  {
+    "slug": "ai-agents-website-traffic-agent-ready-websites",
+    "format": "news",
+    "title": "AI Agents Now Browse and Shop Your Website. Here's How to Make It Agent-Ready",
+    "seoTitle": "AI Agent Traffic Is Surging: Make Your Website Agent-Ready",
+    "excerpt": "AI assistants no longer just read the web. They visit websites on people's behalf, compare products and start checkouts. New measurements show that traffic surged in November, and browser makers are testing a standard, WebMCP, that lets websites tell agents exactly what they can do. Here is what changed and what to do about it.",
+    "seoDescription": "AI agent traffic to websites grew 173% in November 2026 and reached 42 times its level a year earlier, HUMAN Security found. What it means and how to get ready.",
+    "category": "News & Analysis",
+    "pillar": "news",
+    "priority": 1,
+    "author": "Hunain Qureshi",
+    "date": "2026-12-13",
+    "publishedAt": "2026-12-13T07:30:00-06:00",
+    "readTime": "9 min read",
+    "featured": true,
+    "relatedService": "/services/web-development",
+    "cover": {
+      "kicker": "AI agents are your new visitors",
+      "motif": "chart"
+    },
+    "source": "blog-news"
+  },
+  {
+    "slug": "google-gemini-agent-minis-workspace-small-business",
+    "format": "news",
+    "title": "Google Just Put AI Agents Inside Gmail and Sheets. What Small Businesses Should Do Next",
+    "seoTitle": "Gemini Agent in Gmail and Sheets: A Small Business Guide",
+    "excerpt": "On December 9, 2026, Google began rolling out its Gemini agent inside Gmail, Docs, Sheets and Chat, along with \"minis,\" specialized AI coworkers with their own accounts. For businesses on Google Workspace, it is the most accessible business automation launch yet. Here is what it does, who gets it, and how to adopt it without creating new risks.",
+    "seoDescription": "Google brought its Gemini agent and AI 'minis' into Gmail, Sheets and Docs on December 9. What they do, who gets them, the risks, and a small business plan.",
+    "category": "News & Analysis",
+    "pillar": "news",
+    "priority": 1,
+    "author": "Hunain Qureshi",
+    "date": "2026-12-13",
+    "publishedAt": "2026-12-13T08:00:00-06:00",
+    "readTime": "8 min read",
+    "featured": true,
+    "relatedService": "/services/ai-automation",
+    "cover": {
+      "kicker": "AI agents arrive in Gmail and Sheets",
+      "motif": "spark"
+    },
+    "source": "blog-news"
+  },
+  {
     "slug": "law-firm-website-design",
     "title": "Law Firm Website Design: Build the Site a Stressed Client Trusts at 11 P.M.",
     "seoTitle": "Law Firm Website Design: What Wins Clients in 2026",

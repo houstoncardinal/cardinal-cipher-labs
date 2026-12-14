@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Check, CheckCircle2, HelpCircle, Mail, MessageSq
 import { cn } from "@/lib/utils";
 import { services } from "@/lib/services-catalog";
 import { trackEvent } from "@/lib/analytics";
-import { getAttribution, lastViewedService } from "@/lib/contact-intent";
+import { getAttribution } from "@/lib/contact-intent";
 import { isMonthly, MONTHLY_BUDGETS, NEEDS, ONE_TIME_BUDGETS, PROMPTS, TIMELINES } from "@/lib/contact-options";
 import { submitLead } from "@/lib/leads";
 import { clearQuote, needsForQuote, quoteEstimate, quoteJson, quoteSummary, resolveQuote, storedQuoteService, useQuoteItems } from "@/lib/quote-store";
@@ -108,9 +108,10 @@ export function GuidedContactForm({ defaultService, plan: planProp, startAtProje
   const needsPhone = method !== "Email";
 
   useEffect(() => {
+    // Only a saved quote preselects a service here; browsing history doesn't (see ContactForm)
     if (!serviceSlug) {
-      const remembered = storedQuoteService() ?? lastViewedService();
-      if (remembered && services.some((s) => s.slug === remembered)) setServiceSlug(remembered);
+      const quoted = storedQuoteService();
+      if (quoted && services.some((s) => s.slug === quoted)) setServiceSlug(quoted);
     }
     const a = getAttribution();
     if (a) setAttribution({ landing: a.landingPage, referrer: a.referrer, utmSource: a.utmSource, utmMedium: a.utmMedium, utmCampaign: a.utmCampaign });

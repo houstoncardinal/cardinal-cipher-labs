@@ -14,7 +14,6 @@ import { faqSchema, organizationSchema, webPageSchema, websiteSchema } from "@/l
 import { siteConfig } from "@/lib/seo-config";
 import { homeFaqs } from "@/lib/home-faqs";
 import { Link } from "react-router-dom";
-import { VelocityMarquee } from "@/components/site/canvas";
 
 const Index = () => {
   // Search targeting: the homepage is the site's strongest page, so it carries the core
@@ -63,7 +62,6 @@ const Index = () => {
           <section id="services"><Services /></section>
           <section id="process"><Process /></section>
           <section id="faq"><FAQ /></section>
-          <VelocityMarquee words={["Let's build", "something", "remarkable"]} baseVelocity={1.8} className="border-t border-border" />
           <section id="contact"><Contact /></section>
 
           {/* Industry-specific web design — internal link hub */}
