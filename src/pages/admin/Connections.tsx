@@ -5,6 +5,7 @@ import { ArrowUpRight, BarChart3, Check, CheckCircle2, Copy, ExternalLink, Loade
 import { googleApi, useGoogleStatus, useSync, type GoogleStatus } from "@/lib/search-intel/client";
 import { Notice, Panel, Spinner } from "@/components/admin/intel/ui";
 import { FirecrawlKeyPanel } from "@/components/admin/FirecrawlKeyPanel";
+import { PageSpeedKeyPanel } from "@/components/admin/PageSpeedKeyPanel";
 import { timeAgo } from "@/lib/admin";
 import { cn } from "@/lib/utils";
 
@@ -348,6 +349,7 @@ export function AdminConnections() {
       )}
 
       <FirecrawlKeyPanel />
+      <PageSpeedKeyPanel />
     </div>
   );
 }

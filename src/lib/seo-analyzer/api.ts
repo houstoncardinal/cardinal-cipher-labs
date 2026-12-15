@@ -87,3 +87,17 @@ export const adminTransport: AuditTransport = {
   start: (urls) => firecrawlApi<{ id: string }>("start", { urls }),
   poll: (id) => firecrawlApi("poll", { id }),
 };
+
+// ── PageSpeed key (Admin → Connections) ──────────────────────────────────────────────────────────
+export type PageSpeedStatus = { configured: boolean; source?: "env" | "saved"; hint?: string };
+export function usePageSpeedStatus() {
+  return useQuery({ queryKey: ["pagespeed", "status"], queryFn: () => firecrawlApi<PageSpeedStatus>("pagespeed-status"), retry: false, staleTime: 60_000 });
+}
+export function useSavePageSpeedKey() {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: (key: string) => firecrawlApi("save-pagespeed", { key }), onSuccess: () => qc.invalidateQueries({ queryKey: ["pagespeed"] }) });
+}
+export function useRemovePageSpeedKey() {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: () => firecrawlApi("remove-pagespeed"), onSuccess: () => qc.invalidateQueries({ queryKey: ["pagespeed"] }) });
+}

@@ -30,14 +30,24 @@ async function get(url: string, opts: { redirect?: RequestRedirect; maxBytes?: n
 }
 
 export async function probe(u: URL) {
-  const origin = u.origin;
-  const altHost = u.hostname.startsWith("www.") ? u.hostname.slice(4) : `www.${u.hostname}`;
-  const [robots, llms, home, httpHome, altHome, missing] = await Promise.all([
+  // Follow redirects first: "example.com" often redirects to "https://www.example.com/", and every
+  // other check (www duplicate, http redirect, robots, sitemap) must run against the real site.
+  const home = await get(u.href, { maxBytes: 900_000 });
+  let final = u;
+  try {
+    const f = new URL(home.url);
+    if (f.hostname.replace(/^www\./, "") === u.hostname.replace(/^www\./, "")) final = f;
+  } catch {
+    /* keep what was entered */
+  }
+  const origin = final.origin;
+  const host = final.hostname;
+  const altHost = host.startsWith("www.") ? host.slice(4) : `www.${host}`;
+  const [robots, llms, httpHome, altHome, missing] = await Promise.all([
     get(`${origin}/robots.txt`, { maxBytes: 60_000 }),
     get(`${origin}/llms.txt`, { maxBytes: 4_000 }),
-    get(u.href, { maxBytes: 900_000 }),
-    get(`http://${u.hostname}/`, { redirect: "manual", timeout: 3500 }),
-    get(`${u.protocol}//${altHost}/`, { redirect: "manual", timeout: 3500 }),
+    get(`http://${host}/`, { redirect: "manual", timeout: 3500 }),
+    get(`${final.protocol}//${altHost}/`, { redirect: "manual", timeout: 3500 }),
     get(`${origin}/cardinal-audit-${Math.random().toString(36).slice(2, 10)}`, { maxBytes: 2_000, timeout: 3500 }),
   ]);
   const robotsText = robots.ok && !/<html/i.test(robots.body.slice(0, 500)) ? robots.body : "";

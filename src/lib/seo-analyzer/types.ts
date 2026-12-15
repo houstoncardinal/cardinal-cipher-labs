@@ -120,7 +120,8 @@ export type Competitor = { url: string; domain: string; position: number; title:
 export type SerpResult = { url: string; title: string; description: string; position: number };
 
 export type Report = {
-  version: 1;
+  /** Engine version. Bump when scoring or checks change, so cached public results from older engines aren't reused. */
+  version: number;
   url: string;
   origin: string;
   domain: string;

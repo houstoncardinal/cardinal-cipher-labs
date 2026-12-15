@@ -17,7 +17,7 @@ export async function auditApi<T = unknown>(action: string, body: Record<string,
   return json as T;
 }
 
-export type PublicConfig = { enabled: boolean; maxPages: number; allowKeyword: boolean };
+export type PublicConfig = { enabled: boolean; maxPages: number; allowKeyword: boolean; psiKey?: string | null };
 export type PublicAudit = { id: string; token: string; maxPages: number; keyword: string | null; cached: Report | null };
 
 export const publicConfig = () => auditApi<PublicConfig>("config");

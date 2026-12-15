@@ -119,9 +119,20 @@ export async function runAudit(input: AuditInput, onStep: (steps: AuditStep[]) =
   const [probe, mapped, serp] = await Promise.all([probeP, mapP, serpP]);
   guard();
 
-  // 2. Pick pages (+ top competitors for the keyword)
+  // 2. Audit the address the site actually serves ("example.com" → "https://www.example.com/"), so a
+  //    redirecting entry URL isn't scanned as a second copy of the homepage.
+  let target = start;
+  try {
+    const f = new URL(probe.home.finalUrl);
+    if (bareHost(f.hostname) === bareHost(start.hostname) && probe.home.status >= 200 && probe.home.status < 400) {
+      f.hash = "";
+      target = f;
+    }
+  } catch {
+    /* keep what was entered */
+  }
   const discovered = [...new Set([...mapped, ...probe.sitemap.sample])];
-  const pages = choosePages(start.href, [start.href, ...discovered], input.maxPages);
+  const pages = choosePages(target.href, [target.href, ...discovered], input.maxPages);
   const host = bareHost(start.hostname);
   const competitorUrls = (serp ?? [])
     .filter((r) => {
@@ -137,7 +148,7 @@ export async function runAudit(input: AuditInput, onStep: (steps: AuditStep[]) =
 
   // 3. PageSpeed (runs in the browser while Firecrawl scrapes)
   set("speed", { state: "running" });
-  const speedP = runSpeed(start.origin + "/", "mobile").then((r) => {
+  const speedP = runSpeed(target.origin + "/", "mobile").then((r) => {
     set("speed", r.error ? { state: "error", note: r.error } : { state: "done", note: `Performance ${Math.round((r.scores.performance ?? 0) * 100)}/100` });
     return r.error ? null : r;
   });
@@ -166,7 +177,7 @@ export async function runAudit(input: AuditInput, onStep: (steps: AuditStep[]) =
   // 5. Analyze
   set("analyze", { state: "running" });
   const compSet = new Set(competitorUrls.map(normalize));
-  const facts: PageFacts[] = result.pages.map((p) => {
+  const parsed: PageFacts[] = result.pages.map((p) => {
     const competitor = compSet.has(normalize(p.sourceURL)) || compSet.has(normalize(p.url));
     let own = host;
     try {
@@ -176,6 +187,14 @@ export async function runAudit(input: AuditInput, onStep: (steps: AuditStep[]) =
     }
     return parsePage(p, competitor ? "competitor" : "site", own);
   });
+  // Two requested URLs that land on the same page (redirects) count once
+  const seenFinal = new Set<string>();
+  const facts = parsed.filter((f) => {
+    const key = `${f.role}:${f.url}`;
+    if (seenFinal.has(key)) return false;
+    seenFinal.add(key);
+    return true;
+  });
   // Nothing readable (blocked, offline or not HTML): say so instead of scoring an empty site
   const readable = facts.filter((f) => f.role === "site" && f.status >= 200 && f.status < 300 && f.isHtml && f.words > 0);
   if (!readable.length) {
@@ -184,7 +203,7 @@ export async function runAudit(input: AuditInput, onStep: (steps: AuditStep[]) =
     throw new ApiError(422, `We couldn't read any pages on this site${codes.length ? ` (it answered with status ${codes.join(", ")})` : ""}. It may be offline, password-protected or blocking automated visitors, which can also keep Google out.`);
   }
   const speed = await speedP;
-  const report = analyze({ url: start.href, keyword, location, probe, pages: facts, discovered, speed, serp, creditsUsed: result.creditsUsed + 1 + (keyword ? 2 : 0), startedAt });
+  const report = analyze({ url: target.href, keyword, location, probe, pages: facts, discovered, speed, serp, creditsUsed: result.creditsUsed + 1 + (keyword ? 2 : 0), startedAt });
   set("analyze", { state: "done", note: `${report.issues.length} issues found` });
   return report;
 }

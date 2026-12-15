@@ -7,7 +7,7 @@
 // Every action finishes well inside Netlify's 10-second function limit: multi-page scraping runs as
 // a Firecrawl batch job that the browser starts ("start") and then polls ("poll").
 import { HttpError, db, encrypt, json, requireAdmin, serverReady } from "../lib/google";
-import { batchResult, firecrawl, loadKey, mapSite, needKey, publicUrl, searchWeb, startBatch } from "../lib/firecrawl";
+import { batchResult, checkPageSpeedKey, firecrawl, loadKey, loadPageSpeedKey, mapSite, needKey, publicUrl, searchWeb, startBatch } from "../lib/firecrawl";
 import { probe } from "../lib/seo-probe";
 
 // ── Handler ──────────────────────────────────────────────────────────────────────────────────────
@@ -50,6 +50,30 @@ export default async (req: Request) => {
       case "remove-key": {
         await db("api_keys?provider=eq.firecrawl", { method: "DELETE" });
         await loadKey(true);
+        return json({ ok: true });
+      }
+
+      case "pagespeed-status": {
+        const k = await loadPageSpeedKey(true);
+        return json(k ? { configured: true, source: k.source, hint: k.hint } : { configured: false });
+      }
+
+      case "save-pagespeed": {
+        const key = String(body.key ?? "").trim();
+        if (!/^AIza[0-9A-Za-z_-]{30,}$/.test(key)) throw new HttpError(400, "Paste a Google API key. It starts with AIza.");
+        await checkPageSpeedKey(key, `${new URL(req.url).origin}/`);
+        await db("api_keys", {
+          method: "POST",
+          prefer: "resolution=merge-duplicates",
+          body: JSON.stringify({ provider: "pagespeed", key_enc: encrypt(key), key_hint: key.slice(-4), updated_at: new Date().toISOString() }),
+        });
+        await loadPageSpeedKey(true);
+        return json({ ok: true });
+      }
+
+      case "remove-pagespeed": {
+        await db("api_keys?provider=eq.pagespeed", { method: "DELETE" });
+        await loadPageSpeedKey(true);
         return json({ ok: true });
       }
 

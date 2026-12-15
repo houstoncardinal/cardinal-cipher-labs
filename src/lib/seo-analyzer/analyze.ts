@@ -18,6 +18,8 @@ export const CATEGORIES: { id: CategoryId; label: string; weight: number }[] = [
 ];
 const SEV_WEIGHT: Record<Severity, number> = { critical: 35, high: 18, medium: 9, low: 4 };
 export const SEV_ORDER: Severity[] = ["critical", "high", "medium", "low"];
+/** 2: audits the redirect target and dedupes pages (2026-12-15) */
+export const REPORT_VERSION = 2;
 
 /** Crawlers that decide whether a site can appear in AI answers. Training-only bots are informational. */
 const AI_BOTS = [
@@ -416,7 +418,7 @@ export function analyze(input: {
   const topTerms = [...freq.entries()].sort((a, b) => b[1] - a[1]).slice(0, 24).map(([term, count]) => ({ term, count: Math.round(count) }));
 
   return {
-    version: 1,
+    version: REPORT_VERSION,
     url: input.url,
     origin: probe.origin,
     domain: siteHost,

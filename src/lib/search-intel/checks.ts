@@ -137,13 +137,27 @@ export async function runCrawl(onProgress: (done: number, total: number, label: 
 type Audit = { id: string; title: string; details?: { type?: string; overallSavingsMs?: number } };
 
 // ── PageSpeed Insights ───────────────────────────────────────────────────────────────────────────
+// Without a key, requests share Google's anonymous daily quota (usually used up). The key saved in
+// /admin/connections is a browser key restricted to this site; the public audit config hands it out.
+let psiKey: Promise<string | null> | null = null;
+function pageSpeedKey() {
+  if (!psiKey)
+    psiKey = fetch("/.netlify/functions/seo-audit", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "config" }) })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => (j?.psiKey as string | null) ?? null)
+      .catch(() => null);
+  return psiKey;
+}
+
 export async function runSpeed(url: string, strategy: "mobile" | "desktop"): Promise<SpeedResult> {
   const p = new URLSearchParams({ url, strategy });
+  const key = await pageSpeedKey();
+  if (key) p.set("key", key);
   for (const c of ["performance", "seo", "accessibility", "best-practices"]) p.append("category", c);
   try {
     const res = await fetch(`https://www.googleapis.com/pagespeedonline/v5/runPagespeed?${p}`);
     const j = await res.json();
-    if (!res.ok) throw new Error(res.status === 429 ? "Google's free PageSpeed limit was reached. Try again in a few minutes." : (j.error?.message ?? `PageSpeed error ${res.status}`));
+    if (!res.ok) throw new Error(res.status === 429 ? (key ? "Google's PageSpeed limit was reached. Try again in a few minutes." : "Google's shared PageSpeed quota is used up. Add a free PageSpeed API key in Admin → Connections.") : (j.error?.message ?? `PageSpeed error ${res.status}`));
     const lh = j.lighthouseResult;
     const a = lh.audits;
     const exp = j.loadingExperience?.metrics ? j.loadingExperience : j.originLoadingExperience;

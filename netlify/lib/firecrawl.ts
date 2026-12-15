@@ -128,3 +128,34 @@ export async function startBatch(urls: string[]) {
   });
   return { id: r.id, invalid: r.invalidURLs ?? [] };
 }
+
+// ── Google PageSpeed Insights key ────────────────────────────────────────────────────────────────
+// A browser key (Google's intended use: restricted to this site's referrer and the PageSpeed API),
+// handed to the audit page through the public config. Stored encrypted like the Firecrawl key.
+let psiCached: { key: string; source: "env" | "saved"; hint: string } | null | undefined;
+export async function loadPageSpeedKey(fresh = false) {
+  if (psiCached !== undefined && !fresh) return psiCached;
+  const env = process.env.PAGESPEED_API_KEY?.trim();
+  if (env) return (psiCached = { key: env, source: "env", hint: env.slice(-4) });
+  const row = (await db("api_keys?provider=eq.pagespeed&select=key_enc,key_hint").catch(() => null))?.[0];
+  if (!row) return (psiCached = null);
+  try {
+    return (psiCached = { key: decrypt(row.key_enc), source: "saved", hint: row.key_hint ?? "" });
+  } catch {
+    return (psiCached = null);
+  }
+}
+
+/** Quick check (no real test is run): Google rejects bad keys and disabled APIs before doing any work. */
+export async function checkPageSpeedKey(key: string, referer: string) {
+  let res: Response;
+  try {
+    res = await fetch(`https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=not-a-url&key=${encodeURIComponent(key)}`, { headers: { referer }, signal: AbortSignal.timeout(7000) });
+  } catch {
+    throw new HttpError(504, "Couldn't reach Google to check the key. Try again.");
+  }
+  const msg = ((await res.json().catch(() => ({}))) as { error?: { message?: string } }).error?.message ?? "";
+  if (/API key not valid|API_KEY_INVALID/i.test(msg)) throw new HttpError(400, "Google says this API key isn't valid. Copy it again from Google Cloud → Credentials.");
+  if (/has not been used|is disabled|SERVICE_DISABLED/i.test(msg)) throw new HttpError(400, "The PageSpeed Insights API isn't enabled for this key's project. Enable it in Google Cloud, wait a minute, then save again.");
+  if (res.status === 403 && /referer|referrer/i.test(msg)) throw new HttpError(400, "This key is restricted to other websites. Add www.visitcardinal.com/* under Website restrictions, then save again.");
+}

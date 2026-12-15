@@ -7,8 +7,11 @@
 // the site registered at "begin" (plus the competitors its search returned). That keeps this from
 // being usable as a general-purpose scraper on the site owner's Firecrawl credits.
 import { HttpError, db, json, serverReady, sign } from "../lib/google";
-import { batchResult, loadKey, mapSite, publicUrl, searchWeb, startBatch } from "../lib/firecrawl";
+import { batchResult, loadKey, loadPageSpeedKey, mapSite, publicUrl, searchWeb, startBatch } from "../lib/firecrawl";
 import { probe } from "../lib/seo-probe";
+
+/** Must match REPORT_VERSION in src/lib/seo-analyzer/analyze.ts: only reuse results from the current engine */
+const REPORT_VERSION = 2;
 
 type Settings = { public_enabled: boolean; daily_limit: number; per_visitor_limit: number; max_pages: number; allow_keyword: boolean };
 type AuditRow = { id: string; url: string; domain: string; keyword: string | null; status: string; job_id: string | null; serp: { url: string }[] | null; created_at: string; report?: unknown };
@@ -52,7 +55,9 @@ export default async (req: Request, context?: { ip?: string }) => {
       case "config": {
         const s = await settings();
         const ready = s.public_enabled && !!(await loadKey());
-        return json({ enabled: ready, maxPages: s.max_pages, allowKeyword: s.allow_keyword });
+        // The PageSpeed key is a browser key restricted to this site, so it can be shared with the page
+        const psi = await loadPageSpeedKey();
+        return json({ enabled: ready, maxPages: s.max_pages, allowKeyword: s.allow_keyword, psiKey: psi?.key ?? null });
       }
 
       case "begin": {
@@ -68,7 +73,7 @@ export default async (req: Request, context?: { ip?: string }) => {
 
         // A recent finished audit of the same page and keyword is reused (instant, and free).
         const kwFilter = keyword ? `keyword=eq.${enc(keyword)}` : "keyword=is.null";
-        const recent = (await db(`seo_audits?select=report&status=eq.done&url=eq.${enc(u.href)}&${kwFilter}&created_at=gte.${enc(new Date(Date.now() - 12 * 3_600_000).toISOString())}&report=not.is.null&order=created_at.desc&limit=1`))?.[0];
+        const recent = (await db(`seo_audits?select=report&status=eq.done&url=eq.${enc(u.href)}&${kwFilter}&created_at=gte.${enc(new Date(Date.now() - 12 * 3_600_000).toISOString())}&report->>version=eq.${REPORT_VERSION}&order=created_at.desc&limit=1`))?.[0];
 
         if ((await count(`ip_hash=eq.${ipHash}&created_at=gte.${enc(day)}`, s.per_visitor_limit)) >= s.per_visitor_limit) {
           throw new HttpError(429, `You've run ${s.per_visitor_limit} free audits today. Want a deeper review? Call (281) 901-7016 or book a free consultation and we'll walk through your site with you.`);
