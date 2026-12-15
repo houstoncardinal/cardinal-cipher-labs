@@ -94,9 +94,21 @@ export async function runAudit(input: AuditInput, onStep: (steps: AuditStep[]) =
       throw e;
     },
   );
-  const mapP = transport.map(start.href).then(
-    (links) => (set("map", { state: "done", note: `${links.length} URLs found` }), links),
-    (e) => (set("map", { state: "error", note: `${(e as Error).message} Using the sitemap instead.` }), [] as string[]),
+  // Page discovery: a sitemap that lists plenty of pages is enough (fast and free). Firecrawl's map
+  // runs only when the sitemap is missing, a sitemap index, or too short to choose from.
+  const mapP = probeP.then(
+    (pr) => {
+      const enough = pr.sitemap.valid && !pr.sitemap.index && pr.sitemap.sample.length >= input.maxPages * 2;
+      if (enough) {
+        set("map", { state: "done", note: `${pr.sitemap.count} URLs in your sitemap` });
+        return [] as string[];
+      }
+      return transport.map(start.href).then(
+        (links) => (set("map", { state: "done", note: `${links.length} URLs found` }), links),
+        (e) => (set("map", { state: "error", note: `${(e as Error).message} Using the sitemap instead.` }), [] as string[]),
+      );
+    },
+    () => [] as string[],
   );
   const serpP: Promise<SerpResult[] | null> = keyword && transport.search
     ? transport.search(keyword, location).then(
