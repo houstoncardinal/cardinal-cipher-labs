@@ -65,7 +65,7 @@ const Chip = ({ s }: { s: Severity }) => (
 function IssueItem({ issue, open, onToggle }: { issue: Issue; open: boolean; onToggle: () => void }) {
   const area = CATEGORIES.find((c) => c.id === issue.category)?.label;
   return (
-    <li id={`issue-${issue.id}`} className={cn("scroll-mt-28 rounded-2xl border bg-white transition-shadow print:break-inside-avoid", open ? "border-gray-300 shadow-[0_20px_40px_-30px_rgba(17,24,39,0.45)]" : "border-gray-200")}>
+    <li id={`issue-${issue.id}`} className={cn("scroll-mt-36 rounded-2xl border bg-white transition-shadow print:break-inside-avoid", open ? "border-gray-300 shadow-[0_20px_40px_-30px_rgba(17,24,39,0.45)]" : "border-gray-200")}>
       <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-start gap-3 p-4 text-left sm:p-5">
         <span className="flex min-w-0 flex-1 flex-col items-start gap-2 sm:flex-row sm:gap-3">
           <span className="sm:mt-0.5">
@@ -107,7 +107,7 @@ function IssueItem({ issue, open, onToggle }: { issue: Issue; open: boolean; onT
             <ul className="mt-1.5 flex flex-wrap gap-1.5">
               {issue.pages.slice(0, 12).map((u) => (
                 <li key={u}>
-                  <a href={u} target="_blank" rel="noreferrer nofollow" className="inline-flex max-w-full items-center gap-1 break-all rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700 hover:bg-gray-200">
+                  <a href={u} target="_blank" rel="noreferrer nofollow" className="inline-flex min-h-9 max-w-full items-center gap-1 break-all rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-200">
                     {path(u)} <ArrowUpRight className="h-3 w-3 shrink-0" />
                   </a>
                 </li>
@@ -123,7 +123,7 @@ function IssueItem({ issue, open, onToggle }: { issue: Issue; open: boolean; onT
 
 function Section({ id, icon: Icon, title, sub, children, className }: { id?: string; icon?: typeof Search; title: string; sub?: string; children: ReactNode; className?: string }) {
   return (
-    <section id={id} className={cn("scroll-mt-28 rounded-3xl border border-gray-200 bg-white p-5 sm:p-8 print:break-inside-avoid print:rounded-none print:border-0 print:px-0", className)}>
+    <section id={id} className={cn("scroll-mt-36 rounded-3xl border border-gray-200 bg-white p-5 sm:p-8 print:break-inside-avoid print:rounded-none print:border-0 print:px-0", className)}>
       <div className="flex items-start gap-3">
         {Icon && (
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-50 text-gray-700 ring-1 ring-gray-100">
@@ -151,9 +151,9 @@ function Previews({ report }: { report: Report }) {
     <Section id="preview" icon={Search} title="How you look in Google and when shared" sub="A preview of your homepage's search result and link card, built from your own tags.">
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.25fr_1fr]">
         <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-[0_10px_30px_-24px_rgba(17,24,39,0.5)]">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-400">Google search result</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gray-400">Google search result</p>
           <div className="mt-3 flex items-center gap-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gray-100 text-[11px] font-bold uppercase text-gray-600">{report.domain[0]}</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gray-100 text-xs font-bold uppercase text-gray-600">{report.domain[0]}</span>
             <span className="min-w-0">
               <span className="block truncate text-sm text-gray-900">{report.domain}</span>
               <span className="block truncate text-xs text-gray-500">{p.crumb}</span>
@@ -171,7 +171,7 @@ function Previews({ report }: { report: Report }) {
           </ul>
         </div>
         <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-[0_10px_30px_-24px_rgba(17,24,39,0.5)]">
-          <p className="px-5 pt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-400">Link preview (LinkedIn, iMessage, Slack)</p>
+          <p className="px-5 pt-4 text-xs font-semibold uppercase tracking-[0.14em] text-gray-400">Link preview (LinkedIn, iMessage, Slack)</p>
           <div className="mt-3 aspect-[1.91/1] bg-gray-100">
             {p.ogImage ? (
               <img src={p.ogImage} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-full w-full object-cover" onError={(e) => (e.currentTarget.style.display = "none")} />
@@ -182,7 +182,7 @@ function Previews({ report }: { report: Report }) {
             )}
           </div>
           <div className="border-t border-gray-100 bg-gray-50 px-4 py-3">
-            <p className="text-[11px] uppercase text-gray-500">{report.domain}</p>
+            <p className="text-xs uppercase text-gray-500">{report.domain}</p>
             <p className="truncate font-semibold text-gray-900">{p.ogTitle ?? "No title"}</p>
             <p className="line-clamp-1 text-sm text-gray-500">{p.ogDescription ?? ""}</p>
           </div>
@@ -363,6 +363,8 @@ function NextSteps({ report, requested, onFollowUp, shareUrl }: { report: Report
 // ── Full report sections ────────────────────────────────────────────────────────────────────────
 function RoadmapView({ report, onOpen }: { report: Report; onOpen: (id: string) => void }) {
   const rm = roadmap(report);
+  const [expanded, setExpanded] = useState<string[]>([]);
+  const LIMIT = 6;
   const cols: { key: keyof typeof rm; title: string; sub: string }[] = [
     { key: "now", title: "This week", sub: "Highest impact for the effort" },
     { key: "next", title: "This month", sub: "Important, a little more work" },
@@ -383,7 +385,7 @@ function RoadmapView({ report, onOpen }: { report: Report; onOpen: (id: string) 
             <p className="text-xs text-gray-500">{c.sub}</p>
             {rm[c.key].length ? (
               <ul className="mt-3 space-y-1.5">
-                {rm[c.key].map((i) => (
+                {(expanded.includes(c.key) ? rm[c.key] : rm[c.key].slice(0, LIMIT)).map((i) => (
                   <li key={i.id}>
                     <button type="button" onClick={() => onOpen(i.id)} className="flex w-full items-start gap-2.5 rounded-xl bg-white px-3 py-2.5 text-left text-sm text-gray-800 ring-1 ring-gray-100 transition-shadow hover:shadow-[0_8px_20px_-14px_rgba(17,24,39,0.45)]">
                       <span className={cn("mt-1.5 h-2 w-2 shrink-0 rounded-full", SEV[i.severity].dot)} />
@@ -391,6 +393,13 @@ function RoadmapView({ report, onOpen }: { report: Report; onOpen: (id: string) 
                     </button>
                   </li>
                 ))}
+                {rm[c.key].length > LIMIT && !expanded.includes(c.key) && (
+                  <li>
+                    <button type="button" onClick={() => setExpanded([...expanded, c.key])} className="flex min-h-11 w-full items-center justify-center rounded-xl text-sm font-semibold text-brand-600 hover:bg-white print:hidden">
+                      Show {rm[c.key].length - LIMIT} more
+                    </button>
+                  </li>
+                )}
               </ul>
             ) : (
               <p className="mt-3 rounded-xl bg-white px-3 py-2.5 text-sm text-gray-500 ring-1 ring-gray-100">Nothing here. Nice.</p>
@@ -481,7 +490,7 @@ function Speed({ report }: { report: Report }) {
     <div className="rounded-2xl bg-gray-50 p-4 ring-1 ring-gray-100">
       <p className="text-xs text-gray-500">{label}</p>
       <p className={cn("mt-1 font-display text-2xl font-semibold tabular-nums", good == null ? "text-gray-400" : good ? "text-emerald-600" : "text-amber-600")}>{v ?? "n/a"}</p>
-      <p className="text-[11px] text-gray-400">Target {target}</p>
+      <p className="text-xs text-gray-400">Target {target}</p>
     </div>
   );
   return (
@@ -646,7 +655,7 @@ function Pages({ report }: { report: Report }) {
         </table>
       </div>
       {rows.length > 8 && (
-        <button type="button" onClick={() => setAll(!all)} className="mt-3 text-sm font-semibold text-brand-600 print:hidden">
+        <button type="button" onClick={() => setAll(!all)} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-brand-600 print:hidden">
           {all ? "Show fewer" : `Show all ${rows.length} pages`}
         </button>
       )}
@@ -688,6 +697,7 @@ export function PublicReport({
   const [open, setOpen] = useState<string | null>(report.issues[0]?.id ?? null);
   const [sev, setSev] = useState<Severity | "all">("all");
   const [active, setActive] = useState("summary");
+  const [allPasses, setAllPasses] = useState(false);
   const counts = ORDER.map((s) => [s, report.issues.filter((i) => i.severity === s).length] as const);
   const summary = useMemo(() => summarize(report), [report]);
   const stats = useMemo(() => keyStats(report), [report]);
@@ -706,6 +716,14 @@ export function PublicReport({
     return () => io.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [unlocked, report]);
+
+  // Keep the active chip in view on phones
+  useEffect(() => {
+    if (!unlocked || window.innerWidth >= 1024) return;
+    const chip = document.querySelector<HTMLElement>(`nav[aria-label="Report sections"].sticky a[href="#${active}"]`);
+    const bar = chip?.closest("ul");
+    if (chip && bar) bar.scrollTo({ left: chip.offsetLeft - bar.clientWidth / 2 + chip.clientWidth / 2, behavior: "smooth" });
+  }, [active, unlocked]);
 
   const openIssue = (id: string) => {
     setSev("all");
@@ -775,7 +793,7 @@ export function PublicReport({
           <div key={s.label} className="rounded-2xl bg-gray-50 p-4 ring-1 ring-gray-100">
             <dt className="text-xs text-gray-500">{s.label}</dt>
             <dd className="mt-1 font-display text-2xl font-semibold tabular-nums text-gray-900">{s.value}</dd>
-            <dd className="text-[11px] text-gray-400">{s.sub}</dd>
+            <dd className="text-xs text-gray-400">{s.sub}</dd>
           </div>
         ))}
       </dl>
@@ -791,7 +809,7 @@ export function PublicReport({
             const n = s === "all" ? report.issues.length : report.issues.filter((i) => i.severity === s).length;
             if (s !== "all" && !n) return null;
             return (
-              <button key={s} type="button" onClick={() => setSev(s)} className={cn("h-9 rounded-full px-3.5 text-sm font-semibold transition-colors", sev === s ? "bg-gray-900 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200")}>
+              <button key={s} type="button" onClick={() => setSev(s)} className={cn("h-10 rounded-full px-4 text-sm font-semibold transition-colors", sev === s ? "bg-gray-900 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200")}>
                 {s === "all" ? "All" : SEV[s].label} <span className="tabular-nums opacity-60">{n}</span>
               </button>
             );
@@ -823,7 +841,7 @@ export function PublicReport({
             ))}
           </ul>
           <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-white/20 via-white/70 to-white">
-            <a href="#unlock" className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-4 py-2 text-sm font-semibold text-white shadow-lg">
+            <a href="#unlock" className="inline-flex h-11 items-center gap-2 rounded-full bg-gray-900 px-5 text-sm font-semibold text-white shadow-lg">
               <Lock className="h-4 w-4" /> {report.issues.length - FREE_ISSUES} more issue{report.issues.length - FREE_ISSUES === 1 ? "" : "s"} in your full report
             </a>
           </div>
@@ -868,6 +886,18 @@ export function PublicReport({
   return (
     <div className="space-y-6">
       {hero}
+      {/* Phones & tablets: sticky section chips (on desktop the menu is the left column) */}
+      <nav aria-label="Report sections" className="sticky top-[72px] z-20 -mx-4 border-b border-gray-200 bg-gray-50/95 px-4 py-2.5 backdrop-blur sm:-mx-6 sm:px-6 lg:hidden print:hidden">
+        <ul className="flex gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {nav.map((n) => (
+            <li key={n.id} className="shrink-0">
+              <a href={`#${n.id}`} className={cn("inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-sm font-medium transition-colors", active === n.id ? "bg-gray-900 text-white" : "bg-white text-gray-600 ring-1 ring-gray-200")}>
+                <n.icon className="h-3.5 w-3.5" /> {n.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <div className="grid gap-6 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-8">
         <nav aria-label="Report sections" className="hidden lg:block print:hidden">
           <ul className="sticky top-24 space-y-0.5">
@@ -905,12 +935,17 @@ export function PublicReport({
           {report.passes.length > 0 && (
             <Section id="working" icon={Trophy} title="What's already working" sub={`${report.passes.length} checks passed`}>
               <ul className="grid gap-x-6 gap-y-2 text-[15px] sm:grid-cols-2">
-                {report.passes.map((p) => (
+                {(allPasses ? report.passes : report.passes.slice(0, 12)).map((p) => (
                   <li key={p.id} className="flex items-start gap-2 text-gray-800">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" /> {p.title}
                   </li>
                 ))}
               </ul>
+              {report.passes.length > 12 && !allPasses && (
+                <button type="button" onClick={() => setAllPasses(true)} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-brand-600 print:hidden">
+                  Show all {report.passes.length} passed checks
+                </button>
+              )}
             </Section>
           )}
           <NextSteps report={report} requested={requested} onFollowUp={onFollowUp} shareUrl={shareUrl} />

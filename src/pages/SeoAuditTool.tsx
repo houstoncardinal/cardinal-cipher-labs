@@ -211,6 +211,7 @@ export default function SeoAuditTool() {
   const [saved, setSaved] = useState<Saved | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const results = useRef<HTMLDivElement>(null);
+  const autoRun = useRef(false);
   const hp = useRef<HTMLInputElement>(null);
 
   const persist = (s: Saved | null) => {
@@ -231,6 +232,12 @@ export default function SeoAuditTool() {
     if (q.get("keyword")) {
       setKeyword(q.get("keyword")!);
       setShowKeyword(true);
+    }
+    if (q.get("location")) setLocation(q.get("location")!);
+    // Launched from another page (e.g. the SEO service page): start right away
+    if (q.get("run") === "1" && q.get("url")) {
+      autoRun.current = true;
+      return;
     }
     // Shared report link
     const id = q.get("report");
@@ -257,8 +264,8 @@ export default function SeoAuditTool() {
     }
   }, []);
 
-  async function run(e: FormEvent) {
-    e.preventDefault();
+  async function run(e?: FormEvent) {
+    e?.preventDefault();
     if (!url.trim() || phase === "running") return;
     setError(null);
     persist(null);
@@ -289,6 +296,15 @@ export default function SeoAuditTool() {
       setPhase([429, 503, 422, 502, 504].includes(status) ? "manual" : "idle");
     }
   }
+
+  // Auto-run once the config has loaded (and the URL from the link is in state)
+  useEffect(() => {
+    if (!autoRun.current || !cfg || !url) return;
+    autoRun.current = false;
+    window.history.replaceState(null, "", PATH);
+    if (cfg.enabled) void run();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cfg, url]);
 
   async function unlock(lead: { name: string; email: string; phone: string; company: string }) {
     if (!saved) return;
@@ -387,7 +403,7 @@ export default function SeoAuditTool() {
             <Container className="relative grid items-center gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
               <div className="min-w-0">
                 <nav aria-label="Breadcrumb" className="mb-5 text-sm text-gray-500">
-                  <Link to="/" className="hover:text-gray-900">Home</Link>
+                  <Link to="/" className="-my-2 inline-block py-2 hover:text-gray-900">Home</Link>
                   <span className="mx-1.5">/</span>
                   <span className="text-gray-900" aria-current="page">Free SEO audit</span>
                 </nav>
@@ -460,7 +476,7 @@ export default function SeoAuditTool() {
                         <div key={l} className="px-2">
                           <dt className="sr-only">{l}</dt>
                           <dd className="font-display text-xl font-semibold tabular-nums text-gray-900 sm:text-2xl">{v}</dd>
-                          <dd className="text-[11px] text-gray-500 sm:text-xs">{l}</dd>
+                          <dd className="text-xs text-gray-500">{l}</dd>
                         </div>
                       ))}
                     </dl>

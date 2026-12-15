@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate, useParams } from "react-router-dom";
 import { ServicePageLayout } from "@/components/services/ServicePageLayout";
 import { GraphicDesignPage } from "@/components/services/GraphicDesignPage";
+import { SeoServicePage } from "@/components/services/seo/SeoServicePage";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { HoustonClassicLayout, IndustryClassicLayout } from "@/components/services/ClassicLandingLayouts";
 import { IndustryPage, hasIndustryTheme } from "@/components/industry";
@@ -126,7 +127,10 @@ function ServiceBySlug() {
   const service = services.find((s) => s.slug === slug);
   if (!service) return <NotFound />;
   // À la carte services get the visual price-list page
-  return service.menu ? <GraphicDesignPage service={service} /> : <ServicePageLayout service={service} />;
+  if (service.menu) return <GraphicDesignPage service={service} />;
+  // SEO has its own sections and the free analyzer built in
+  if (service.slug === "seo-analytics") return <SeoServicePage service={service} />;
+  return <ServicePageLayout service={service} />;
 }
 
 export function AppRoutes() {

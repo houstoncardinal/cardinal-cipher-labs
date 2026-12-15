@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
@@ -57,6 +57,7 @@ const SECTIONS = [
   { id: "plans", label: "Packages" },
   { id: "faq", label: "FAQ" },
 ];
+type NavItem = { id: string; label: string };
 
 /** "SEO" stays uppercase when a service name is used mid-sentence. */
 const inSentence = (name: string) => (name.startsWith("SEO") || name.startsWith("UX") || name.startsWith("AI") ? name : name.toLowerCase());
@@ -87,7 +88,7 @@ function Heading({ eyebrow, title, intro, center }: { eyebrow: string; title: st
 }
 
 /** Sticky in-page navigation that tracks the section in view. */
-function SectionNav() {
+function SectionNav({ items = SECTIONS }: { items?: NavItem[] }) {
   const [active, setActive] = useState("overview");
   const bar = useRef<HTMLElement>(null);
   // Keep the active pill visible on narrow screens
@@ -97,7 +98,7 @@ function SectionNav() {
     if (nav && pill) nav.scrollTo({ left: pill.offsetLeft - nav.clientWidth / 2 + pill.clientWidth / 2, behavior: "smooth" });
   }, [active]);
   useEffect(() => {
-    const els = SECTIONS.map((s) => document.getElementById(s.id)).filter(Boolean) as HTMLElement[];
+    const els = items.map((s) => document.getElementById(s.id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
       (entries) => {
         const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
@@ -107,24 +108,24 @@ function SectionNav() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [items]);
   return (
     <div className="sticky top-[72px] z-30 border-y border-gray-100 bg-white/95 backdrop-blur-sm">
       <Container className="flex items-center gap-6">
         <nav ref={bar} aria-label="On this page" className="-mx-1 flex flex-1 gap-1 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {SECTIONS.map((s) => (
+          {items.map((s) => (
             <a
               key={s.id}
               href={`#${s.id}`}
               aria-current={active === s.id ? "true" : undefined}
-              className={cn("relative shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors", active === s.id ? "text-gray-900" : "text-gray-500 hover:text-gray-900")}
+              className={cn("relative inline-flex h-10 shrink-0 items-center rounded-full px-3.5 text-sm font-medium transition-colors", active === s.id ? "text-gray-900" : "text-gray-500 hover:text-gray-900")}
             >
               {active === s.id && <motion.span layoutId="svc-section" className="absolute inset-0 rounded-full bg-gray-100" transition={{ duration: 0.35, ease: EASE }} />}
               <span className="relative">{s.label}</span>
             </a>
           ))}
         </nav>
-        <a href="#start" className="hidden h-9 shrink-0 items-center gap-1.5 rounded-full bg-brand-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-700 md:inline-flex">
+        <a href="#start" className="hidden h-10 shrink-0 items-center gap-1.5 rounded-full bg-brand-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-700 md:inline-flex">
           Get started <ArrowRight className="h-3.5 w-3.5" />
         </a>
       </Container>
@@ -142,8 +143,8 @@ function PackageCard({ t, i, service }: { t: ServiceTier; i: number; service: Se
         featured ? "bg-gray-950 text-white shadow-[0_40px_80px_-40px_rgba(15,23,42,0.7)] lg:-my-5 lg:py-12" : "border border-gray-200 bg-white",
       )}
     >
-      {featured && <span className="absolute -top-3 left-7 rounded-full bg-brand-500 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">Most popular</span>}
-      <p className={cn("text-[11px] font-bold uppercase tracking-[0.16em]", featured ? "text-brand-300" : "text-brand-600")}>{t.level}</p>
+      {featured && <span className="absolute -top-3 left-7 rounded-full bg-brand-500 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-white">Most popular</span>}
+      <p className={cn("text-xs font-bold uppercase tracking-[0.16em]", featured ? "text-brand-300" : "text-brand-600")}>{t.level}</p>
       <h3 className="mt-2 font-display text-2xl font-semibold leading-tight">{t.name}</h3>
       <p className={cn("mt-2 text-[15px] leading-relaxed", featured ? "text-white/65" : "text-gray-600")}>{t.bestFor}</p>
 
@@ -190,7 +191,17 @@ function PackageCard({ t, i, service }: { t: ServiceTier; i: number; service: Se
  * Hero + packages panel → section nav → facts → fit → included (bento) → process → packages
  * → research → work → FAQ → start (inline form) → related.
  */
-export function ServicePageLayout({ service }: { service: ServiceDefinition }) {
+/** Optional extras for services with their own page (e.g. SEO): a custom hero panel, extra sections at
+ *  fixed points, and extra entries for the in-page navigation. */
+export type ServicePageSlots = {
+  heroAside?: ReactNode;
+  afterFit?: ReactNode;
+  afterIncluded?: ReactNode;
+  afterProcess?: ReactNode;
+  nav?: NavItem[];
+};
+
+export function ServicePageLayout({ service, slots = {} }: { service: ServiceDefinition; slots?: ServicePageSlots }) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const related = service.related.map(getService);
   const work = getCaseStudies(service.caseStudies ?? []);
@@ -229,9 +240,9 @@ export function ServicePageLayout({ service }: { service: ServiceDefinition }) {
             <Container className="relative grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
               <div>
                 <nav aria-label="Breadcrumb" className="mb-5 text-sm text-gray-500">
-                  <Link to="/" className="hover:text-gray-900">Home</Link>
+                  <Link to="/" className="-my-2 inline-block py-2 hover:text-gray-900">Home</Link>
                   <span className="mx-1.5">/</span>
-                  <Link to="/services" className="hover:text-gray-900">Services</Link>
+                  <Link to="/services" className="-my-2 inline-block py-2 hover:text-gray-900">Services</Link>
                   <span className="mx-1.5">/</span>
                   <span className="text-gray-900">{service.name}</span>
                 </nav>
@@ -275,7 +286,8 @@ export function ServicePageLayout({ service }: { service: ServiceDefinition }) {
                 )}
               </div>
 
-              {/* Packages panel */}
+              {slots.heroAside ?? (
+              /* Packages panel */
               <motion.a
                 href="#plans"
                 initial={{ opacity: 0, y: 24 }}
@@ -288,7 +300,7 @@ export function ServicePageLayout({ service }: { service: ServiceDefinition }) {
                 <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-brand-500" />
                 <div className="relative">
                   <div className="flex items-center justify-between">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/50">Packages</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/50">Packages</p>
                     <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-brand-300">
                       <service.icon className="h-4 w-4" />
                     </span>
@@ -297,9 +309,9 @@ export function ServicePageLayout({ service }: { service: ServiceDefinition }) {
                     {service.tiers.map((t) => (
                       <li key={t.name} className="flex items-center justify-between gap-4 py-4">
                         <div className="min-w-0">
-                          <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-300">
+                          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-brand-300">
                             {t.level}
-                            {t.popular && <span className="rounded-full bg-brand-500 px-1.5 py-px text-[9px] text-white">Popular</span>}
+                            {t.popular && <span className="rounded-full bg-brand-500 px-1.5 py-px text-xs text-white">Popular</span>}
                           </p>
                           <p className="mt-1 truncate font-semibold text-white">{t.name}</p>
                         </div>
@@ -315,10 +327,11 @@ export function ServicePageLayout({ service }: { service: ServiceDefinition }) {
                   </span>
                 </div>
               </motion.a>
+              )}
             </Container>
           </section>
 
-          <SectionNav />
+          <SectionNav items={slots.nav} />
 
           {/* ── FACTS ──────────────────────────────────────────────────── */}
           <section className="border-b border-gray-100">
@@ -350,6 +363,8 @@ export function ServicePageLayout({ service }: { service: ServiceDefinition }) {
               </ol>
             </Container>
           </section>
+
+          {slots.afterFit}
 
           {/* ── INCLUDED (bento) ───────────────────────────────────────── */}
           <section id="included" className="scroll-mt-32 border-t border-gray-100 bg-gray-50/70 py-14 lg:py-20">
@@ -391,6 +406,8 @@ export function ServicePageLayout({ service }: { service: ServiceDefinition }) {
             </Container>
           </section>
 
+          {slots.afterIncluded}
+
           {/* ── PROCESS ────────────────────────────────────────────────── */}
           <section id="process" className="scroll-mt-32 py-14 lg:py-20">
             <Container>
@@ -417,6 +434,8 @@ export function ServicePageLayout({ service }: { service: ServiceDefinition }) {
             </Container>
           </section>
 
+          {slots.afterProcess}
+
           {/* ── PACKAGES ───────────────────────────────────────────────── */}
           <section id="plans" className="scroll-mt-32 border-t border-gray-100 bg-gray-50/70 py-14 lg:py-24">
             <Container>
@@ -435,10 +454,10 @@ export function ServicePageLayout({ service }: { service: ServiceDefinition }) {
                   <span className="font-semibold text-gray-900">Not sure which package fits?</span> Tell us your goals and we'll recommend one — free.
                 </p>
                 <div className="flex shrink-0 items-center gap-5 text-sm font-semibold">
-                  <a href="#start" className="inline-flex items-center gap-1.5 text-brand-600 hover:text-brand-700">
+                  <a href="#start" className="inline-flex min-h-11 items-center gap-1.5 text-brand-600 hover:text-brand-700">
                     Get a recommendation <ArrowRight className="h-4 w-4" />
                   </a>
-                  <Link to="/pricing" className="text-gray-600 hover:text-gray-900">All pricing</Link>
+                  <Link to="/pricing" className="inline-flex min-h-11 items-center text-gray-600 hover:text-gray-900">All pricing</Link>
                 </div>
               </motion.div>
             </Container>
@@ -496,7 +515,7 @@ export function ServicePageLayout({ service }: { service: ServiceDefinition }) {
                         <h3 className="mt-3 font-display text-xl font-semibold text-gray-900">{c.client}</h3>
                         <p className="mt-2 text-sm leading-relaxed text-gray-600">{c.summary}</p>
                         {c.detail && (
-                          <Link to={`/portfolio/${c.slug}`} data-cursor="View case study" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700">
+                          <Link to={`/portfolio/${c.slug}`} data-cursor="View case study" className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700">
                             Read the case study <ArrowRight className="h-4 w-4" />
                           </Link>
                         )}
@@ -571,8 +590,8 @@ export function ServicePageLayout({ service }: { service: ServiceDefinition }) {
                       ))}
                     </ol>
                     <div className="mt-10 space-y-3 border-t border-white/10 pt-8 text-sm text-white/70">
-                      <a href="tel:+12819017016" className="flex items-center gap-3 hover:text-white"><Phone className="h-4 w-4 text-brand-300" /> (281) 901-7016</a>
-                      <a href="mailto:Hunain@visitcardinal.com" className="flex items-center gap-3 break-all hover:text-white"><Mail className="h-4 w-4 shrink-0 text-brand-300" /> Hunain@visitcardinal.com</a>
+                      <a href="tel:+12819017016" className="-my-1.5 flex items-center gap-3 py-2.5 hover:text-white"><Phone className="h-4 w-4 text-brand-300" /> (281) 901-7016</a>
+                      <a href="mailto:Hunain@visitcardinal.com" className="-my-1.5 flex items-center gap-3 break-all py-2.5 hover:text-white"><Mail className="h-4 w-4 shrink-0 text-brand-300" /> Hunain@visitcardinal.com</a>
                       <p className="flex items-center gap-3"><MapPin className="h-4 w-4 shrink-0 text-brand-300" /> 2100 West Loop S Fwy, Houston, TX</p>
                       <p className="flex items-center gap-3"><ShieldCheck className="h-4 w-4 shrink-0 text-brand-300" /> No obligation · Your information stays private</p>
                     </div>
