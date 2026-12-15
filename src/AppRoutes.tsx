@@ -29,6 +29,7 @@ import ServicesPage from "./pages/ServicesPage";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import WebsiteCostCalculator from "./pages/WebsiteCostCalculator";
+import SeoAuditTool from "./pages/SeoAuditTool";
 import ReviewPage from "./pages/ReviewPage";
 import PrintShop from "./pages/print/PrintShop";
 import PrintProductPage from "./pages/print/PrintProductPage";
@@ -56,6 +57,7 @@ const AdminInsights = lazy(() => import("./pages/admin/Insights").then((m) => ({
 const AdminSearchPerformance = lazy(() => import("./pages/admin/SearchPerformance").then((m) => ({ default: m.AdminSearchPerformance })));
 const AdminTraffic = lazy(() => import("./pages/admin/Traffic").then((m) => ({ default: m.AdminTraffic })));
 const AdminSiteHealth = lazy(() => import("./pages/admin/SiteHealth").then((m) => ({ default: m.AdminSiteHealth })));
+const AdminSeoAnalyzer = lazy(() => import("./pages/admin/SeoAnalyzer").then((m) => ({ default: m.AdminSeoAnalyzer })));
 const AdminConnections = lazy(() => import("./pages/admin/Connections").then((m) => ({ default: m.AdminConnections })));
 const AdminPrintOrders = lazy(() => import("./pages/admin/PrintOrders").then((m) => ({ default: m.AdminPrintOrders })));
 const AdminPrintSettings = lazy(() => import("./pages/admin/PrintSettings").then((m) => ({ default: m.AdminPrintSettings })));
@@ -73,6 +75,7 @@ const staticPages: { path: string; element: JSX.Element }[] = [
   { path: "/careers", element: <Careers /> },
   { path: "/pricing", element: <Pricing /> },
   { path: "/website-cost-calculator", element: <WebsiteCostCalculator /> },
+  { path: "/seo-audit", element: <SeoAuditTool /> },
   { path: "/review", element: <ReviewPage /> },
   { path: "/privacy-policy", element: <PrivacyPolicy /> },
   { path: "/terms-of-service", element: <TermsOfService /> },
@@ -173,6 +176,7 @@ export function AppRoutes() {
         <Route path="search" element={<AdminSearchPerformance />} />
         <Route path="traffic" element={<AdminTraffic />} />
         <Route path="site-health" element={<AdminSiteHealth />} />
+        <Route path="seo-analyzer" element={<AdminSeoAnalyzer />} />
         <Route path="connections" element={<AdminConnections />} />
         <Route path="print-orders" element={<AdminPrintOrders />} />
         <Route path="print-settings" element={<AdminPrintSettings />} />

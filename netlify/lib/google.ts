@@ -86,6 +86,9 @@ export function decrypt(blob: string) {
   return Buffer.concat([d.update(data), d.final()]).toString("utf8");
 }
 
+/** HMAC of `value` for a purpose (public audit tokens, visitor fingerprints). Not reversible. */
+export const sign = (purpose: string, value: string) => createHmac("sha256", secret(purpose)).update(value).digest("base64url");
+
 /** OAuth state: signed, expires in 10 minutes, remembers the site origin for the redirect URI. */
 export function signState(origin: string) {
   const body = Buffer.from(JSON.stringify({ o: origin, e: Date.now() + 10 * 60_000, n: randomBytes(8).toString("hex") })).toString("base64url");

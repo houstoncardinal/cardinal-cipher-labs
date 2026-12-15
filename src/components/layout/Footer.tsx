@@ -16,6 +16,7 @@ const company = [
   { label: "Careers", href: "/careers" },
   { label: "Pricing", href: "/pricing" },
   ...(PRINT_SHOP_PUBLIC ? [{ label: "Print Shop", href: "/print" }] : []),
+  { label: "Free SEO Audit", href: "/seo-audit" },
   { label: "Website Cost Calculator", href: "/website-cost-calculator" },
   { label: "Contact", href: "/contact" },
 ];

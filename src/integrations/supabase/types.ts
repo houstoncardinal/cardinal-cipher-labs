@@ -39,6 +39,28 @@ export type Database = {
   }
   public: {
     Tables: {
+      api_keys: {
+        Row: {
+          key_enc: string
+          key_hint: string | null
+          provider: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          key_enc: string
+          key_hint?: string | null
+          provider: string
+          updated_at?: string
+        }
+        Update: {
+          key_enc?: string
+          key_hint?: string | null
+          provider?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       activity_logs: {
         Row: {
           action: string
@@ -679,6 +701,76 @@ export type Database = {
           },
         ]
       }
+      seo_audits: {
+        Row: {
+          created_at: string
+          domain: string
+          id: string
+          ip_hash: string | null
+          issues: number
+          job_id: string | null
+          keyword: string | null
+          lead_company: string | null
+          lead_email: string | null
+          lead_name: string | null
+          lead_phone: string | null
+          pages: number
+          report: Json | null
+          requests: Json
+          score: number
+          serp: Json | null
+          source: string
+          status: string
+          unlocked_at: string | null
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          domain: string
+          id?: string
+          ip_hash?: string | null
+          issues?: number
+          job_id?: string | null
+          keyword?: string | null
+          lead_company?: string | null
+          lead_email?: string | null
+          lead_name?: string | null
+          lead_phone?: string | null
+          pages?: number
+          report?: Json | null
+          requests?: Json
+          score?: number
+          serp?: Json | null
+          source?: string
+          status?: string
+          unlocked_at?: string | null
+          url: string
+        }
+        Update: {
+          created_at?: string
+          domain?: string
+          id?: string
+          ip_hash?: string | null
+          issues?: number
+          job_id?: string | null
+          keyword?: string | null
+          lead_company?: string | null
+          lead_email?: string | null
+          lead_name?: string | null
+          lead_phone?: string | null
+          pages?: number
+          report?: Json | null
+          requests?: Json
+          score?: number
+          serp?: Json | null
+          source?: string
+          status?: string
+          unlocked_at?: string | null
+          url?: string
+        }
+        Relationships: []
+      }
       seo_insights: {
         Row: {
           active: boolean
@@ -812,6 +904,37 @@ export type Database = {
           period_end?: string | null
           period_start?: string | null
           source?: string
+        }
+        Relationships: []
+      }
+      seo_tool_settings: {
+        Row: {
+          allow_keyword: boolean
+          daily_limit: number
+          id: number
+          max_pages: number
+          per_visitor_limit: number
+          public_enabled: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          allow_keyword?: boolean
+          daily_limit?: number
+          id?: number
+          max_pages?: number
+          per_visitor_limit?: number
+          public_enabled?: boolean
+          updated_at?: string
+        }
+        Update: {
+          allow_keyword?: boolean
+          daily_limit?: number
+          id?: number
+          max_pages?: number
+          per_visitor_limit?: number
+          public_enabled?: boolean
+          updated_at?: string
         }
         Relationships: []
       }

@@ -12,20 +12,21 @@ import { cn } from "@/lib/utils";
  * animated motif, laid out as a bento mosaic. Styles live in index.css under "Industries mosaic".
  */
 type Sector = {
-  acc: string;
-  accDark: string;
   /** Takes two columns on tablet and desktop */
   wide?: boolean;
   art: () => JSX.Element;
 };
 
 const SECTORS: Record<string, Sector> = {
-  "/houston-medical-website-design": { acc: "174 62% 34%", accDark: "174 60% 56%", wide: true, art: HealthcareArt },
-  "/houston-law-firm-website-design": { acc: "38 78% 40%", accDark: "40 85% 62%", art: LegalArt },
-  "/industry/financial": { acc: "152 55% 32%", accDark: "152 55% 56%", art: FinanceArt },
-  "/industry/technology": { acc: "230 68% 52%", accDark: "230 85% 72%", art: TechArt },
-  "/industry/ai-automation": { acc: "272 58% 48%", accDark: "272 70% 72%", wide: true, art: AiArt },
-  "/industry/construction": { acc: "24 85% 46%", accDark: "28 90% 64%", art: ConstructionArt },
+  "/houston-medical-website-design": { wide: true, art: HealthcareArt },
+  "/houston-law-firm-website-design": { art: LegalArt },
+  "/industry/financial": { art: FinanceArt },
+  "/industry/technology": { art: TechArt },
+  "/industry/ai-automation": { wide: true, art: AiArt },
+  "/industry/construction": { art: ConstructionArt },
+  "/houston-ecommerce-website-design": { wide: true, art: CommerceArt },
+  "/houston-restaurant-website-design": { art: HospitalityArt },
+  "/houston-real-estate-website-design": { art: RealEstateArt },
 };
 
 export function Industries() {
@@ -35,8 +36,8 @@ export function Industries() {
       <Container>
         <SectionHeader
           eyebrow="Industries"
-          title="Deep expertise in regulated and high-stakes industries"
-          description="We understand the compliance, security, and trust requirements that come with your sector."
+          title="Built for the way your industry wins customers"
+          description="From regulated firms where trust is the product to restaurants and online stores where every tap counts, each industry gets its own playbook."
         />
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Industries we serve">
           {industries.map((ind, i) => (
@@ -53,7 +54,7 @@ function Tile({ industry: ind, sector, index }: { industry: Industry; sector: Se
   return (
     <motion.li
       {...revealDelay(index)}
-      style={{ "--acc": sector.acc, "--acc-dark": sector.accDark } as CSSProperties}
+      style={{ "--acc": ind.accent, "--acc-dark": ind.accentDark } as CSSProperties}
       className={cn("ind-tile group relative", sector.wide && "lg:col-span-2")}
     >
       <Link
@@ -306,6 +307,87 @@ function ConstructionArt() {
         </g>
       </g>
       <line x1="8" y1="112" x2="212" y2="112" className="ind-acc-stroke" strokeWidth="2" opacity="0.7" />
+    </svg>
+  );
+}
+
+/** Checkout: the order moves cart → shipping → paid while daily sales bars grow */
+function CommerceArt() {
+  const bars = [34, 52, 44, 70, 62, 88, 80];
+  return (
+    <svg viewBox="0 0 320 130" {...svgProps}>
+      {/* Product card */}
+      <g transform="translate(8 14)">
+        <rect width="96" height="104" rx="6" className="ind-acc-fill" opacity="0.08" />
+        <rect x="0.5" y="0.5" width="95" height="103" rx="6" fill="none" className="ind-acc-stroke" opacity="0.45" />
+        <rect x="10" y="10" width="76" height="46" rx="4" className="ind-acc-fill" opacity="0.18" />
+        <path d="M24 44 q14 -18 28 -6 q10 8 22 -4" fill="none" className="ind-acc-stroke" strokeWidth="2" strokeLinecap="round" />
+        <rect x="10" y="64" width="50" height="5" rx="2.5" className="ind-acc-fill" opacity="0.7" />
+        <rect x="10" y="74" width="30" height="5" rx="2.5" className="ind-acc-fill" opacity="0.35" />
+        <rect x="10" y="86" width="76" height="12" rx="6" className="ind-acc-fill ind-float" />
+      </g>
+      {/* Checkout steps */}
+      <g transform="translate(122 22)">
+        <line x1="8" y1="8" x2="182" y2="8" className="ind-acc-stroke" strokeWidth="2" opacity="0.18" />
+        <line x1="8" y1="8" x2="182" y2="8" className="ind-acc-stroke ind-draw" strokeWidth="2.5" strokeLinecap="round" pathLength={1} />
+        {[8, 95, 182].map((x) => (
+          <circle key={x} cx={x} cy="8" r="6" className="ind-acc-fill" />
+        ))}
+      </g>
+      {/* Sales bars */}
+      <g transform="translate(122 112)">
+        {bars.map((h, i) => (
+          <rect key={i} x={i * 27} y={-h * 0.72} width="16" height={h * 0.72} rx="2" className="ind-acc-fill ind-bar" opacity={0.3 + i * 0.1} style={{ animationDelay: `${i * 90}ms`, transformOrigin: `${i * 27}px 0px` }} />
+        ))}
+      </g>
+      <line x1="118" y1="112" x2="312" y2="112" className="ind-acc-stroke" strokeWidth="1.5" opacity="0.5" />
+    </svg>
+  );
+}
+
+/** A reservation: time slots, one confirmed, under a cloche that draws itself */
+function HospitalityArt() {
+  return (
+    <svg viewBox="0 0 220 130" {...svgProps}>
+      <path d="M40 86 a70 70 0 0 1 140 0" fill="none" className="ind-acc-stroke ind-draw" strokeWidth="2.5" strokeLinecap="round" pathLength={1} />
+      <circle cx="110" cy="14" r="5" className="ind-acc-fill" opacity="0.85" />
+      <line x1="26" y1="90" x2="194" y2="90" className="ind-acc-stroke" strokeWidth="2.5" strokeLinecap="round" />
+      {[
+        [30, "6:30"],
+        [88, "7:15"],
+        [146, "8:00"],
+      ].map(([x, t], i) => (
+        <g key={t as string} transform={`translate(${x} 100)`}>
+          {/* The animation sits on an inner group: a CSS transform would replace the translate above */}
+          <g className={i === 1 ? "ind-float" : undefined}>
+            <rect width="46" height="22" rx="11" className="ind-acc-fill" opacity={i === 1 ? 1 : 0.14} />
+            <text x="23" y="15" textAnchor="middle" fontSize="10" fontWeight="600" fill={i === 1 ? "white" : "currentColor"} className={i === 1 ? undefined : "ind-acc-text"}>
+              {t}
+            </text>
+          </g>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** A home draws itself on a street grid; the map pin settles over it */
+function RealEstateArt() {
+  return (
+    <svg viewBox="0 0 220 130" {...svgProps}>
+      <g className="ind-acc-stroke" opacity="0.14" strokeWidth="1">
+        {[30, 70, 110].map((y) => <line key={y} x1="0" y1={y} x2="220" y2={y} />)}
+        {[40, 100, 160].map((x) => <line key={x} x1={x} y1="0" x2={x} y2="130" />)}
+      </g>
+      <path d="M62 112 V70 L110 36 L158 70 V112 Z M96 112 V86 H124 V112" fill="none" className="ind-acc-stroke ind-draw" strokeWidth="2.5" strokeLinejoin="round" pathLength={1} />
+      <rect x="62" y="70" width="96" height="42" className="ind-acc-fill ind-area" />
+      <g transform="translate(96 4)">
+        <g className="ind-float">
+          <path d="M14 0 a14 14 0 0 1 14 14 c0 11 -14 24 -14 24 s-14 -13 -14 -24 a14 14 0 0 1 14 -14 z" className="ind-acc-fill" />
+          <circle cx="14" cy="14" r="5" fill="white" />
+        </g>
+      </g>
+      <line x1="20" y1="112" x2="200" y2="112" className="ind-acc-stroke" strokeWidth="2" opacity="0.7" />
     </svg>
   );
 }

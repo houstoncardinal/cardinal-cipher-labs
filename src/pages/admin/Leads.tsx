@@ -233,6 +233,15 @@ function LeadDetail({ lead, onClose }: { lead: Lead; onClose: () => void }) {
         <div>
           <p className="text-xs text-muted-foreground">Message</p>
           <p className="mt-1 whitespace-pre-wrap border border-border bg-secondary/50 p-3 text-sm text-foreground">{lead.message}</p>
+          {(() => {
+            // Free SEO audit leads: open the exact report they saw
+            const audit = lead.message.match(/seo-analyzer\?audit=([0-9a-f-]{36})/)?.[1];
+            return audit ? (
+              <a href={`/admin/seo-analyzer?audit=${audit}`} className="mt-2 inline-flex h-9 items-center gap-2 bg-foreground px-3 text-sm font-semibold text-background">
+                Open their SEO audit report
+              </a>
+            ) : null;
+          })()}
         </div>
       )}
 

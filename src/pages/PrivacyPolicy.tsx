@@ -62,6 +62,7 @@ export default function PrivacyPolicy() {
 - Billing information and payment details when you engage our services
 - Resume or CV information when applying for employment positions
 - Any other information you voluntarily provide to us
+- When you use our free SEO audit tool: the website address and keyword you enter and the audit results; if you unlock the full report, the name, email and optional phone and company you provide. To prevent abuse we keep a one-way, non-reversible fingerprint of your IP address, not the address itself
 
 **Information We Collect Automatically:**
 - Device information including IP address, browser type, operating system, and device identifiers
@@ -188,7 +189,7 @@ We will respond to your inquiry as soon as possible.`
     },
   ];
 
-  const lastUpdated = "November 30, 2026";
+  const lastUpdated = "December 15, 2026";
 
   return (
     <>

@@ -27,6 +27,7 @@ import {
   Users,
   X,
   type LucideIcon,
+  ScanSearch,
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -53,6 +54,7 @@ const NAV: { section: string; items: NavItem[] }[] = [
       { name: 'Search performance', href: '/admin/search', icon: Search },
       { name: 'Website traffic', href: '/admin/traffic', icon: LineChart },
       { name: 'Site health', href: '/admin/site-health', icon: HeartPulse },
+      { name: 'SEO analyzer', href: '/admin/seo-analyzer', icon: ScanSearch },
       { name: 'Connections', href: '/admin/connections', icon: Plug },
     ],
   },

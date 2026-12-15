@@ -453,13 +453,13 @@ export const restaurant: IndustryTheme = {
   fixes: [0, 1, 5, 4],
   problemLabel: (i) => ["The menu", "Commissions", "Listings", "Events"][i] ?? "",
   labels: {
-    problems: { kicker: "What's costing you covers", title: "Where restaurant websites lose guests", intro: "Four leaks between a hungry search and a seated table. Select one to see the fix." },
-    capabilities: { kicker: "On the menu", title: "Everything guests need, in two taps", intro: "Menus, ordering, reservations and events, designed around your food and built to work on a phone at 6 PM." },
+    problems: { kicker: "What's costing you covers", title: "Where hospitality websites lose guests", intro: "Four leaks between a hungry search and a seated table, a booked room or a confirmed event. Select one to see the fix." },
+    capabilities: { kicker: "On the menu", title: "Everything guests need, in two taps", intro: "Menus, ordering, reservations, rooms and events, designed around your food and your space, and built to work on a phone at 6 PM." },
     research: "What diners do before they book",
     work: "From our kitchen",
     pricing: { kicker: "Prix fixe", title: "Clear starting prices" },
-    faq: "Questions owners and chefs ask",
-    cta: { title: "Ready to fill more tables?", body: "Book a free consultation. We'll review your current site and send a clear written plan and fixed price, with no obligation." },
+    faq: "Questions owners, chefs and GMs ask",
+    cta: { title: "Ready to fill more tables and rooms?", body: "Book a free consultation. We'll review your current site and send a clear written plan and fixed price, with no obligation." },
   },
   CtaArt: () => (
     <>

@@ -35,7 +35,6 @@ import {
   actionText,
   FEATURES,
   followUp,
-  INTEGRATIONS,
   KPI,
   PORTALS,
   toNumber,
@@ -252,111 +251,69 @@ export function Craft() {
         {/* Heading */}
         <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-16">
           <div>
-            <Eyebrow className="mb-4">
-              How we think
-            </Eyebrow>
+            <Eyebrow className="mb-4">Beyond the website</Eyebrow>
             <h2
               id="craft-title"
-              className="font-display text-[2rem] leading-[1.05] tracking-tight sm:text-4xl lg:text-[3.25rem]"
+              className="font-display text-[2rem] leading-[1.1] tracking-tight sm:text-4xl lg:text-[3.25rem] lg:leading-[1.08]"
             >
               <RevealText text="Not just websites." />{" "}
-              <span className="text-primary">
-                <RevealText text="Websites wired into" delay={0.1} />
-              </span>{" "}
-              <RevealText
-                text="the systems that run your business."
-                delay={0.15}
-              />
+              <span className="block text-primary">
+                <RevealText text="The systems that run your business." delay={0.1} />
+              </span>
             </h2>
           </div>
-          <div>
-            <p className="text-base leading-relaxed text-gray-600 sm:text-lg">
-              Your website wins the customer. A custom portal handles everything
-              after: booking, payments, paperwork and updates. Your customers
-              get a smoother experience, and you see it all in one dashboard.
-            </p>
-            <ul className="mt-5 grid gap-2 text-sm font-medium text-gray-700 sm:grid-cols-3 sm:gap-3 lg:grid-cols-1 xl:grid-cols-3">
-              {[
-                "Built around how you work",
-                "Only the features you need",
-                "Works on every device",
-              ].map((t) => (
-                <li key={t} className="flex items-center gap-2">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-50">
-                    <Check className="h-3 w-3 text-primary" strokeWidth={3} />
-                  </span>
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <p className="text-base leading-relaxed text-gray-600 sm:text-lg">
+            Your website wins the customer. The portal we build behind it
+            handles everything after: booking, payments, paperwork and updates,
+            in one app for them and one dashboard for you.
+          </p>
         </div>
 
-        {/* 1 · Who it's for */}
-        <div className="mt-10 lg:mt-14">
-          <StepLabel n={1}>Choose who it's for</StepLabel>
+        {/* Controls: who it's for, and what it includes */}
+        <div className="mt-10 flex flex-col gap-3 lg:mt-14">
           <div
             role="tablist"
             aria-label="Portal type"
-            className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-2 overflow-x-auto px-4 py-1.5 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-5 [&::-webkit-scrollbar]:hidden"
+            className="-mx-4 flex gap-1 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
           >
-            {PORTALS.map((p) => {
-              const on = p.id === portal.id;
-              return (
-                <button
-                  key={p.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={on}
-                  onClick={() => choosePortal(p)}
-                  className={cn(
-                    "group relative flex min-h-[52px] shrink-0 snap-start items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-all duration-300",
-                    on
-                      ? "border-transparent bg-white text-gray-900"
-                      : "border-gray-200 bg-white/80 text-gray-600 shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:-translate-y-0.5 hover:border-gray-300 hover:text-gray-900 hover:shadow-[0_12px_24px_-18px_rgba(15,23,42,0.35)]",
-                  )}
-                  style={
-                    on
-                      ? {
-                          boxShadow: `0 0 0 2px ${p.accent}, 0 18px 40px -22px ${p.accent}`,
-                        }
-                      : undefined
-                  }
-                >
-                  <span
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors"
-                    style={
-                      on
-                        ? { background: p.accent, color: "#fff" }
-                        : { background: `${p.accent}14`, color: p.accent }
-                    }
+            <div className="flex shrink-0 gap-1 rounded-full border border-gray-200 bg-gray-50 p-1">
+              {PORTALS.map((p) => {
+                const on = p.id === portal.id;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={on}
+                    title={p.audience}
+                    onClick={() => choosePortal(p)}
+                    className={cn(
+                      "relative flex min-h-[40px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3.5 text-sm font-semibold transition-colors",
+                      on ? "text-gray-900" : "text-gray-500 hover:text-gray-900",
+                    )}
                   >
-                    <p.icon className="h-[18px] w-[18px]" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block whitespace-nowrap text-sm font-semibold">
-                      {p.tab}
-                    </span>
-                    <span
-                      className={cn(
-                        "hidden truncate text-xs sm:block",
-                        on ? "text-gray-500" : "text-gray-400",
-                      )}
-                    >
-                      {p.audience}
-                    </span>
-                  </span>
-                </button>
-              );
-            })}
+                    {on && (
+                      <motion.span
+                        layoutId="craft-portal-pill"
+                        className="absolute inset-0 rounded-full bg-white shadow-[0_2px_10px_-3px_rgba(15,23,42,0.25)]"
+                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      />
+                    )}
+                    <p.icon
+                      className="relative h-4 w-4"
+                      style={on ? { color: p.accent } : undefined}
+                    />
+                    <span className="relative">{p.tab}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
-
-        <div className="mt-6 flex flex-col gap-6 lg:mt-8">
-          {/* 2 · Features (above the stage on desktop, below it on phones) */}
-          <div className="order-3 lg:order-1">
-            <StepLabel n={2}>Add only the features you need</StepLabel>
-            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="hidden shrink-0 text-xs font-medium text-gray-400 sm:inline">
+              Includes
+            </span>
+            <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
               {FEATURES.map((f) => {
                 const on = features.includes(f.id);
                 return (
@@ -366,51 +323,40 @@ export function Craft() {
                     aria-pressed={on}
                     onClick={() => toggle(f.id)}
                     className={cn(
-                      "flex min-h-[44px] items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-[13px] font-medium transition-all duration-300 sm:gap-2.5 sm:px-3 sm:text-sm",
+                      "inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-[13px] font-medium transition-colors",
                       on
                         ? "text-gray-900"
-                        : "border-gray-200 bg-white/80 text-gray-500 hover:border-gray-300 hover:text-gray-800",
+                        : "border-dashed border-gray-300 text-gray-400 hover:border-gray-400 hover:text-gray-700",
                     )}
                     style={
                       on
                         ? {
-                            background: `${portal.accent}0d`,
-                            borderColor: `${portal.accent}59`,
+                            background: `${portal.accent}12`,
+                            borderColor: `${portal.accent}55`,
                           }
                         : undefined
                     }
                   >
-                    <f.icon
-                      className={cn(
-                        "h-4 w-4 shrink-0",
-                        on ? "" : "text-gray-400",
-                      )}
-                      style={on ? { color: portal.accent } : undefined}
-                    />
-                    <span className="min-w-0 flex-1 leading-tight">
-                      {f.label}
-                    </span>
-                    <span
-                      className={cn(
-                        "flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition-all",
-                        on ? "text-white" : "border border-gray-300",
-                      )}
-                      style={on ? { background: portal.accent } : undefined}
-                    >
-                      {on ? (
-                        <Check className="h-3 w-3" strokeWidth={3} />
-                      ) : (
-                        <Plus className="h-3 w-3 text-gray-400" />
-                      )}
-                    </span>
+                    {on ? (
+                      <Check
+                        className="h-3.5 w-3.5"
+                        strokeWidth={3}
+                        style={{ color: portal.accent }}
+                      />
+                    ) : (
+                      <Plus className="h-3.5 w-3.5" />
+                    )}
+                    {f.label}
                   </button>
                 );
               })}
             </div>
           </div>
+        </div>
 
+        <div className="mt-6 lg:mt-8">
           {/* Stage */}
-          <div className="order-2 min-w-0">
+          <div className="min-w-0">
             {/* Phones & tablets: one view at a time */}
             <div className="mb-5 flex flex-col items-center gap-3 lg:hidden">
               <LayoutGroup id="craft-switch">
@@ -554,68 +500,35 @@ export function Craft() {
         </div>
 
         {/* Conversion */}
-        <div className="mt-10 overflow-hidden rounded-2xl border border-gray-200 bg-gradient-to-br from-white to-gray-50 p-5 shadow-[0_30px_60px_-40px_rgba(15,23,42,0.35)] sm:p-6 lg:mt-12 lg:p-7">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
-            <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
-                Your system
-              </p>
-              <p className="mt-2 font-display text-xl leading-snug sm:text-2xl">
-                {portal.tab} with {listOf(features)}
-              </p>
-              <p className="mt-2 text-sm text-gray-500">
-                Fixed-price quote in writing · Free consultation · Reply within
-                24 hours
-              </p>
-            </div>
-            <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center">
-              <Link
-                to={quoteHref}
-                className="group inline-flex min-h-[52px] items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-primary px-5 text-[15px] font-semibold sm:px-6 sm:text-base text-white shadow-[0_18px_40px_-18px_rgba(204,36,58,0.6)] transition-all hover:-translate-y-0.5 hover:bg-brand-500"
-              >
-                Get a quote for this system{" "}
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-              <Link
-                to="/portfolio"
-                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-4 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900"
-              >
-                See systems we've built <ChevronRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-          <div className="mt-6 flex flex-col gap-3 border-t border-gray-200 pt-5 sm:flex-row sm:items-center sm:gap-4">
-            <p className="shrink-0 text-xs font-medium text-gray-500">
-              Connects with the tools you already use
+        <div className="mt-10 flex flex-col gap-5 border-t border-gray-200 pt-8 lg:mt-12 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+          <div className="min-w-0">
+            <p className="font-display text-xl leading-snug sm:text-2xl">
+              {portal.tab} with {listOf(features)}
             </p>
-            <ul className="flex flex-wrap gap-1.5">
-              {INTEGRATIONS.map((i) => (
-                <li
-                  key={i}
-                  className="rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs text-gray-600"
-                >
-                  {i}
-                </li>
-              ))}
-              <li className="rounded-full border border-dashed border-gray-300 px-2.5 py-1 text-xs text-gray-400">
-                + any API
-              </li>
-            </ul>
+            <p className="mt-1.5 text-sm text-gray-500">
+              Fixed-price quote in writing. Connects with QuickBooks, Stripe,
+              Google Calendar, Microsoft 365, HubSpot and almost any tool with
+              an API.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center">
+            <Link
+              to={quoteHref}
+              className="group inline-flex min-h-[52px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 text-[15px] font-semibold text-white shadow-[0_18px_40px_-18px_rgba(204,36,58,0.6)] transition-colors hover:bg-brand-500 sm:text-base"
+            >
+              Get a quote for this system{" "}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+            <Link
+              to="/portfolio"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900"
+            >
+              See systems we've built <ChevronRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </Container>
     </section>
-  );
-}
-
-function StepLabel({ n, children }: { n: number; children: ReactNode }) {
-  return (
-    <p className="mb-3 flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-gray-500">
-      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gray-900 text-[10px] text-white">
-        {n}
-      </span>
-      {children}
-    </p>
   );
 }
 

@@ -21,8 +21,9 @@ const PAGES: Record<string, string> = {
   "/careers": "2026-10-30",
   "/pricing": "2026-12-10",
   "/website-cost-calculator": "2026-11-25",
+  "/seo-audit": "2026-12-15",
   "/review": "2026-11-25",
-  "/privacy-policy": "2026-11-30",
+  "/privacy-policy": "2026-12-15",
   "/terms-of-service": "2026-11-01",
   "/print": "2026-12-10",
 };

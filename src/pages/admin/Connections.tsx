@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowUpRight, BarChart3, Check, CheckCircle2, Copy, ExternalLink, Loader2, LogOut, Plug, RefreshCw, Search, ShieldCheck } from "lucide-react";
 import { googleApi, useGoogleStatus, useSync, type GoogleStatus } from "@/lib/search-intel/client";
 import { Notice, Panel, Spinner } from "@/components/admin/intel/ui";
+import { FirecrawlKeyPanel } from "@/components/admin/FirecrawlKeyPanel";
 import { timeAgo } from "@/lib/admin";
 import { cn } from "@/lib/utils";
 
@@ -197,7 +198,7 @@ export function AdminConnections() {
     <div className="space-y-6">
       <div>
         <p className="font-display text-2xl font-semibold text-foreground">Connections</p>
-        <p className="mt-1 text-sm text-muted-foreground">Google Search Console and Google Analytics, synced into this admin automatically every morning.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Google Search Console and Google Analytics, synced into this admin automatically every morning, plus Firecrawl for the SEO analyzer.</p>
       </div>
 
       {result === "error" && (
@@ -345,6 +346,8 @@ export function AdminConnections() {
           </div>
         </>
       )}
+
+      <FirecrawlKeyPanel />
     </div>
   );
 }

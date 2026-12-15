@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, BookOpen, ChevronDown, Clock, Info, LayoutGrid, Mail, Menu, Phone, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, Clock, Info, LayoutGrid, Mail, Menu, Phone, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { serviceGroups, services } from "@/lib/services-catalog";
 import { industries } from "@/lib/industries";
-import { houstonLinks } from "@/lib/landing-pages";
+import { contactHref } from "@/lib/contact-intent";
 import { PRINT_SHOP_PUBLIC } from "@/lib/features";
 import { ScrollProgress } from "@/components/site/motion";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
@@ -16,6 +16,7 @@ type PanelId = "services" | "industries" | "company";
 const simpleLinks = [
   ...(PRINT_SHOP_PUBLIC ? [{ label: "Print shop", href: "/print" }] : []),
   { label: "Pricing", href: "/pricing" },
+  { label: "Free SEO audit", href: "/seo-audit" },
 ];
 const companyLinks = [
   { label: "About", href: "/about", icon: Info, blurb: "Who we are and how we work" },
@@ -23,13 +24,10 @@ const companyLinks = [
   { label: "Insights", href: "/blog", icon: BookOpen, blurb: "Guides on web, SEO, AI and growth" },
   { label: "Contact", href: "/contact", icon: Mail, blurb: "Start a conversation with our team" },
 ];
-// Houston pages that aren't already in the industries list
-const industryHrefs = new Set(industries.map((i) => i.href));
-const houstonSpecialties = houstonLinks.filter((l) => !industryHrefs.has(l.href));
 const PANEL_LABEL: Record<PanelId, string> = { services: "Services", industries: "Industries", company: "Company" };
 const PANEL_ROOT: Record<PanelId, string[]> = {
   services: ["/services"],
-  industries: ["/industry", "/houston-"],
+  industries: industries.map((i) => i.href),
   company: companyLinks.map((l) => l.href),
 };
 
@@ -115,24 +113,51 @@ function ServicesPanel({ onNavigate }: { onNavigate: () => void }) {
   );
 }
 
+/** Industries only: each sector in its own accent color, with a quiet "not listed?" column. */
 function IndustriesPanel({ onNavigate }: { onNavigate: () => void }) {
   return (
     <>
-      <div className="grid grid-cols-4 gap-10 px-10 py-8">
-        <MenuGroup title="Industries" className="col-span-2">
-          <div className="grid grid-cols-2 gap-x-10">
+      <div className="grid grid-cols-[minmax(0,1fr)_300px]">
+        <div className="px-8 py-7">
+          <p className="mb-3 px-3 text-[13px] font-semibold text-muted-foreground">Industries we serve</p>
+          <ul className="grid grid-cols-3 gap-1">
             {industries.map((ind) => (
-              <MenuLink key={ind.href} href={ind.href} title={ind.name} blurb={ind.blurb} onNavigate={onNavigate} />
+              <li key={ind.href}>
+                <Link
+                  to={ind.href}
+                  onClick={onNavigate}
+                  style={{ "--acc": ind.accent, "--acc-dark": ind.accentDark } as CSSProperties}
+                  className="ind-tile group flex items-start gap-3.5 rounded-xl p-3 transition-colors hover:bg-secondary focus-visible:bg-secondary focus-visible:outline-none"
+                >
+                  <span className="ind-acc-text relative flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] transition-transform duration-300 group-hover:-translate-y-0.5">
+                    <span aria-hidden className="ind-acc-bg absolute inset-0 rounded-[10px] opacity-[0.1] transition-opacity group-hover:opacity-[0.16]" />
+                    <ind.icon className="relative h-[19px] w-[19px]" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center gap-1 text-[15px] font-medium leading-snug text-foreground">
+                      {ind.name}
+                      <ArrowUpRight aria-hidden className="ind-acc-text h-3.5 w-3.5 shrink-0 -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
+                    </span>
+                    <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{ind.blurb}</span>
+                  </span>
+                </Link>
+              </li>
             ))}
+          </ul>
+        </div>
+        <div className="flex flex-col border-l border-border bg-secondary/60 px-8 py-8">
+          <p className="text-[13px] font-semibold text-muted-foreground">Don't see your industry?</p>
+          <p className="mt-3 font-display text-[19px] leading-snug text-foreground">Every business gets its own playbook.</p>
+          <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">We learn how your customers choose, then build the pages, integrations and details your industry expects.</p>
+          <div className="mt-auto space-y-2 pt-6">
+            <Link to={contactHref({ from: "/menu/industries" })} onClick={onNavigate} className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-foreground px-4 text-[14px] font-semibold text-background transition-opacity hover:opacity-90">
+              Tell us about yours <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link to="/portfolio" onClick={onNavigate} className="flex h-10 items-center justify-center gap-1.5 rounded-full px-4 text-[14px] font-semibold text-foreground hover:bg-background">
+              See work by industry
+            </Link>
           </div>
-        </MenuGroup>
-        <MenuGroup title="Houston" className="col-span-2 border-l border-border pl-10">
-          <div className="grid grid-cols-2 gap-x-10">
-            {houstonSpecialties.map((l) => (
-              <MenuLink key={l.href} href={l.href} title={l.label} onNavigate={onNavigate} />
-            ))}
-          </div>
-        </MenuGroup>
+        </div>
       </div>
       <MenuFooter onNavigate={onNavigate} />
     </>
@@ -372,16 +397,29 @@ export function Header() {
                     <ChevronDown className={cn("h-5 w-5 transition-transform", mobileSection === id && "rotate-180")} />
                   </button>
                   {mobileSection === id && (
-                    <ul className="space-y-3 pb-5">
-                      {(id === "services"
-                        ? [{ label: "All services", href: "/services" }, ...services.map((s) => ({ label: s.name, href: s.path }))]
-                        : [...industries.map((i) => ({ label: i.name, href: i.href })), ...houstonSpecialties]
-                      ).map((item) => (
-                        <li key={item.href}>
-                          <Link to={item.href} className="block text-text-secondary hover:text-primary">{item.label}</Link>
-                        </li>
-                      ))}
-                    </ul>
+                    id === "services" ? (
+                      <ul className="space-y-3 pb-5">
+                        {[{ label: "All services", href: "/services" }, ...services.map((s) => ({ label: s.name, href: s.path }))].map((item) => (
+                          <li key={item.href}>
+                            <Link to={item.href} className="block text-text-secondary hover:text-primary">{item.label}</Link>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <ul className="space-y-1 pb-4">
+                        {industries.map((ind) => (
+                          <li key={ind.href}>
+                            <Link to={ind.href} style={{ "--acc": ind.accent, "--acc-dark": ind.accentDark } as CSSProperties} className="ind-tile flex min-h-11 items-center gap-3 rounded-lg py-1.5 text-text-secondary hover:text-primary">
+                              <span className="ind-acc-text relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg">
+                                <span aria-hidden className="ind-acc-bg absolute inset-0 rounded-lg opacity-[0.1]" />
+                                <ind.icon className="relative h-4 w-4" />
+                              </span>
+                              {ind.name}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )
                   )}
                 </div>
               ))}

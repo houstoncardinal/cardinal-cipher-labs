@@ -140,7 +140,7 @@ export default function About() {
                     Cardinal Consulting was founded in Houston in 2020 with a clear mission: give organizations the same caliber of digital strategy and engineering that the largest companies rely on. What began as a boutique consultancy has delivered more than 750 websites, apps, and growth programs.
                   </p>
                   <p>
-                    Today we partner with organizations in healthcare, legal, financial services, technology, and construction — industries where security, compliance, and trust aren't optional. Every engagement is measured against business outcomes: leads, revenue, efficiency, and customer experience.
+                    Today we partner with organizations in healthcare, legal, financial services, technology, construction, real estate, hospitality and e-commerce — from regulated firms where security and trust aren't optional to restaurants and online stores where every visit has to turn into a sale. Every engagement is measured against business outcomes: leads, revenue, efficiency, and customer experience.
                   </p>
                   <p>
                     Whether you need a single high-performing website or a multi-year digital program, you work directly with senior people who own the result.

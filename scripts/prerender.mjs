@@ -200,6 +200,7 @@ const llms = [
   "## More",
   `- Pricing guide: ${SITE}/pricing`,
   `- Website cost calculator (estimate by pages and features): ${SITE}/website-cost-calculator`,
+  `- Free SEO audit tool (score any website on 70+ checks, including AI search readiness): ${SITE}/seo-audit`,
   `- About: ${SITE}/about`,
   `- Contact: ${SITE}/contact`,
   "",
